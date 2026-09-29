@@ -10,7 +10,8 @@ use App\Livewire\SinglePostPage;
 use App\Http\Controllers\FlexPayController;
 
 
-Route::get('/', HomePage::class)->name('home');
+//Route::get('/', HomePage::class)->name('home');
+Route::redirect('/', 'https://upac.ac.cd',301)->name('home');
 Route::get('/blog', BlogPage::class)->name('blog');
 Route::get('/contact', ContactPage::class)->name('contact');
 Route::get('/faq', FaqPage::class)->name('faq');
