@@ -141,16 +141,7 @@
                                 </a>
                             </div>
                            
-                            <div class="rs-feature-item">
-                                <a href="{{ route('evaluation-jour2') }}" >
-                                    Evaluation Jour 2
-                                </a>
-                            </div>
-                            <div class="rs-feature-item">
-                                <a href="{{ route('evaluation-jour3') }}" >
-                                    Evaluation Jour 3
-                                </a>
-                            </div>
+                        
                         </div>
                     </div>
                    
