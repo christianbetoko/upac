@@ -140,7 +140,11 @@
                                     Admission et inscription
                                 </a>
                             </div>
-                           
+                           <div class="rs-feature-item">
+                                <a href="{{ route('contact') }}" >
+                                    Contact
+                                </a>
+                            </div>
                         
                         </div>
                     </div>
