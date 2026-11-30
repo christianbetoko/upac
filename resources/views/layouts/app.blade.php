@@ -28,6 +28,93 @@
     <link rel="stylesheet" href="{{asset('assets/css/vendor/spacing.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/vendor/remixicon.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
+    <style>
+        #pre-load .upac-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(280px, calc(100% - 40px));
+            transform: translate(-50%, -50%);
+            color: var(--rs-theme-blue, #003a65);
+            text-align: center;
+        }
+
+        .upac-loader__emblem {
+            display: grid;
+            place-items: center;
+            width: 92px;
+            height: 92px;
+            margin-bottom: 20px;
+            border: 1px solid #ebebec;
+            border-radius: 28px 28px 28px 8px;
+            animation: upac-emblem 2.4s ease-in-out infinite;
+        }
+
+        .upac-loader__emblem img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+
+        .upac-loader__name {
+            margin: 0;
+            color: var(--rs-theme-blue, #003a65);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            line-height: 1.2;
+        }
+
+        .upac-loader__subtitle {
+            margin: 8px 0 22px;
+            color: #777b80;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        .upac-loader__track {
+            width: 100%;
+            height: 3px;
+            overflow: hidden;
+            border-radius: 3px;
+            background: #ebebec;
+        }
+
+        .upac-loader__progress {
+            width: 42%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--rs-theme-blue, #003a65);
+            animation: upac-progress 1.5s ease-in-out infinite;
+        }
+
+        @keyframes upac-emblem {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes upac-progress {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(250%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .upac-loader__emblem,
+            .upac-loader__progress {
+                animation: none;
+            }
+
+            .upac-loader__progress {
+                width: 100%;
+            }
+        }
+    </style>
 	@if(View::hasSection('meta_tags'))
         @yield('meta_tags')
     @else
@@ -45,9 +132,14 @@
     <body class="rs-smoother-yes">
          <!-- preloader start -->
     <div id="pre-load">
-        <div id="loader" class="loader">
-            <div class="loader-container has-theme-blue">
-                <div class="loader-icon"><img src="{{asset('assets/images/logo.png')}}" alt=""></div>
+        <div id="loader" class="upac-loader" role="status" aria-label="Chargement de l'Université Panafricaine du Congo">
+            <div class="upac-loader__emblem" aria-hidden="true">
+                <img src="{{ asset('assets/images/logo.png') }}" alt="">
+            </div>
+            <p class="upac-loader__name">U.PA.C.</p>
+            <p class="upac-loader__subtitle">Université Panafricaine du Congo</p>
+            <div class="upac-loader__track" aria-hidden="true">
+                <div class="upac-loader__progress"></div>
             </div>
         </div>
     </div>
