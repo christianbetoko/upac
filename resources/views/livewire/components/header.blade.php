@@ -84,11 +84,11 @@
                             <!-- hamburger start -->
                             <div class="header-hamburger">
                                 <div class="sidebar-toggle">
-                                    <a class="header-bar-icon" href="javascript:void(0)">
+                                    <button class="header-bar-icon upac-hamburger" type="button" aria-label="Ouvrir le menu" aria-controls="upac-offcanvas" aria-expanded="false">
                                         <span></span>
                                         <span></span>
                                         <span></span>
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
                             <!-- hamburger end -->
@@ -167,11 +167,11 @@
                             <!-- hamburger start -->
                             <div class="header-hamburger">
                                 <div class="sidebar-toggle">
-                                    <a class="header-bar-icon" href="javascript:void(0)">
+                                    <button class="header-bar-icon upac-hamburger" type="button" aria-label="Ouvrir le menu" aria-controls="upac-offcanvas" aria-expanded="false">
                                         <span></span>
                                         <span></span>
                                         <span></span>
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
                             <!-- hamburger end -->
@@ -215,7 +215,7 @@
 
        <!-- Offcanvas area start -->
     <div class="fix">
-        <div class="offcanvas-area has-theme-red" data-lenis-prevent>
+        <div id="upac-offcanvas" class="offcanvas-area has-theme-red" data-lenis-prevent>
             <div class="offcanvas-wrapper">
                 <div class="offcanvas-content">
                     <div class="offcanvas-top d-flex justify-content-between align-items-center mb-20">
@@ -312,4 +312,101 @@
     <div class="offcanvas-overlay"></div>
     <div class="offcanvas-overlay-white"></div>
     <!-- Offcanvas area start -->
+    <style>
+        .header-hamburger .upac-hamburger {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 46px;
+            height: 46px;
+            padding: 11px;
+            border: 1px solid rgba(128, 128, 128, .2);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            cursor: pointer;
+            transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+
+        .header-hamburger .upac-hamburger span {
+            display: block;
+            width: 21px;
+            height: 2px;
+            margin: 0;
+            border-radius: 2px;
+            background: var(--rs-theme-red, #a0233d);
+            transform-origin: center;
+            transition: width .25s ease, opacity .2s ease, transform .25s ease, background-color .25s ease;
+        }
+
+        .header-hamburger .upac-hamburger span:nth-child(2) {
+            width: 14px;
+        }
+
+        .header-hamburger .upac-hamburger:hover,
+        .header-hamburger .upac-hamburger:focus-visible {
+            border-color: var(--rs-theme-red, #a0233d);
+            background: rgba(160, 35, 61, .08);
+            box-shadow: 0 5px 16px rgba(32, 24, 28, .12);
+        }
+
+        .header-hamburger .upac-hamburger:hover span,
+        .header-hamburger .upac-hamburger:focus-visible span {
+            animation: none;
+            width: 21px;
+        }
+
+        .header-hamburger .upac-hamburger:focus-visible {
+            outline: 3px solid rgba(160, 35, 61, .25);
+            outline-offset: 3px;
+        }
+
+        .header-hamburger .upac-hamburger.is-open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .header-hamburger .upac-hamburger.is-open span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(7px);
+        }
+
+        .header-hamburger .upac-hamburger.is-open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .header-hamburger .upac-hamburger,
+            .header-hamburger .upac-hamburger span {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+    <script>
+        (() => {
+            const offcanvas = document.getElementById('upac-offcanvas');
+
+            if (!offcanvas) {
+                return;
+            }
+
+            const syncHamburgerState = () => {
+                const isOpen = offcanvas.classList.contains('info-open');
+
+                document.querySelectorAll('.upac-hamburger').forEach((button) => {
+                    button.classList.toggle('is-open', isOpen);
+                    button.setAttribute('aria-expanded', String(isOpen));
+                    button.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+                });
+            };
+
+            new MutationObserver(syncHamburgerState).observe(offcanvas, {
+                attributes: true,
+                attributeFilter: ['class'],
+            });
+
+            syncHamburgerState();
+        })();
+    </script>
 </div>
