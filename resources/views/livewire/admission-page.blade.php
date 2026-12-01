@@ -1,5 +1,5 @@
   <!-- Body main wrapper start -->
-   <main class="bg-primary">
+   <main class="bg-primary upac-admission">
 
           <!-- breadcrumb area start -->
         <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
@@ -63,12 +63,17 @@
                 <div class="row g-5">
                     <div class="col-xl-8 col-lg-8">
                         <div class="rs-contact-three">
-                            <div class="rs-contact-form-wrapper">
+                            <div class="rs-contact-form-wrapper upac-admission__form-card">
+                                <div class="upac-admission__form-intro">
+                                    <span class="upac-admission__eyebrow">Candidature en ligne</span>
+                                    <h2>Constituez votre dossier d’admission</h2>
+                                    <p>Complétez les informations ci-dessous. Les champs marqués d’un astérisque (*) sont obligatoires.</p>
+                                </div>
                                
-                               <form wire:submit.prevent='envoyer' >
+                               <form wire:submit.prevent='envoyer' class="upac-admission__form">
     
    
-     <h5 class="form-title rs-split-text-enable split-in-left mb-20">
+     <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mb-20">
                                     Informations personnelles
                                 </h5>
     <div class="row justify-content-center mb-4">
@@ -78,7 +83,7 @@
         </label>
         
         <div class="mb-3 d-flex justify-content-center">
-            <div style="width: 150px; height: 150px; border-radius: 50%; border: 3px solid #d1d5db; overflow: hidden; background-color: #f3f4f6;" class="d-flex align-items-center justify-content-center shadow-sm position-relative">
+            <div class="upac-admission__photo-preview d-flex align-items-center justify-content-center shadow-sm position-relative">
                 @if ($photo)
                     <img src="{{ $photo->temporaryUrl() }}" alt="Aperçu" style="width: 100%; height: 100%; object-fit: cover;">
                 @else
@@ -99,7 +104,7 @@
         </div>
         
         <div class="form-text text-muted mt-1" style="font-size: 12px;">
-            Formats acceptés : JPG, PNG (Max. 2 Mo)
+            Image de profil (max. 10 Mo)
         </div>
     </div>
 </div>
@@ -169,10 +174,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="birth_date">Date de Naissance<span>*</span></label>
+                    <label for="rs-date">Date de naissance<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="rs-date" wire:model.live="birth_date" name="date" type="text" placeholder="Select Date*" autocomplete="off">
+                    <input id="rs-date" wire:model.live="birth_date" name="date" type="text" placeholder="Sélectionnez votre date de naissance" autocomplete="off">
                
                 </div>
                 @error('birth_date') <span class="text-danger small">{{ $message }}</span> @enderror
@@ -186,8 +191,7 @@
     <div class="position-relative">
         <select id="gender" 
                 wire:model="gender" 
-                class="form-select form-select-lg py-2.5 px-3 @error('gender') is-invalid @enderror"
-                style="font-size: 15px; border-radius: 6px; border: 1px solid #d1d5db; background-color: #f9fafb; color: #374151; transition: all 0.2s ease;">
+                class="form-select @error('gender') is-invalid @enderror">
             <option value="">Sélectionner le genre</option>
             <option value="M">Masculin</option>
             <option value="F">Féminin</option>
@@ -203,7 +207,7 @@
     
     <div class="row">
         <div class="col-md-12" >
-            <h5 class="form-title rs-split-text-enable split-in-left mt-20 mb-20">
+            <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
         Informations scolaires
     </h5>
             <div class="row">
@@ -222,7 +226,7 @@
          <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="school_name">Option<span>*</span></label>
+                    <label for="school_option">Option<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
                     <input id="school_option" wire:model="school_option" type="text" placeholder="Option suivie à l'école secondaire">
@@ -267,7 +271,7 @@
         </div>
         <hr></hr>
         <div class="col-md-12" >
-            <h5 class="form-title rs-split-text-enable split-in-left mt-20 mb-20">
+            <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
         Informations académiques si applicable
     </h5>
             <div class="row">
@@ -312,9 +316,8 @@
     </label>
     <div class="position-relative">
         <select id="university_mention" 
-                wire:model="university_mention" 
-                class="form-select form-select-lg py-2.5 px-3 @error('university_mention') is-invalid @enderror"
-                style="font-size: 15px; border-radius: 6px; border: 1px solid #d1d5db; background-color: #f9fafb; color: #374151; transition: all 0.2s ease;">
+                    wire:model="university_mention"
+                    class="form-select @error('university_mention') is-invalid @enderror">
             <option value="">Sélectionner la mention</option>
             <option value="Grande Distinction">Grande Distinction</option>
             <option value="Distinction">Distinction</option>
@@ -350,7 +353,7 @@
         </div>
     </div>
 
-    <h5 class="form-title rs-split-text-enable split-in-left mt-20 mb-20">
+    <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
         Programme d'Études Choisi
     </h5>
     
@@ -362,8 +365,7 @@
         <div class="position-relative">
             <select id="selected_program" 
                     wire:model.live="selected_program" 
-                    class="form-select form-select-lg py-2.5 px-3 @error('selected_program') is-invalid @enderror"
-                    style="font-size: 15px; border-radius: 6px; border: 1px solid #d1d5db; background-color: #f9fafb; color: #374151; transition: all 0.2s ease;">
+                    class="form-select @error('selected_program') is-invalid @enderror">
                
                     <option value="">Sélectionnez une filière</option>
                 @foreach ($this->departments as $department)
@@ -385,9 +387,8 @@
         <div class="position-relative">
             <select id="selected_level" 
                     wire:model="selected_level" 
-                    class="form-select form-select-lg py-2.5 px-3 @error('selected_level') is-invalid @enderror"
-                    {{ count($this->levels) == 0 ? 'disabled' : '' }}
-                    style="font-size: 15px; border-radius: 6px; border: 1px solid #d1d5db; background-color: {{ count($this->levels) == 0 ? '#f3f4f6' : '#f9fafb' }}; color: #374151; transition: all 0.2s ease;">
+                    class="form-select @error('selected_level') is-invalid @enderror"
+                    {{ count($this->levels) == 0 ? 'disabled' : '' }}>
                 <option value="">
                     {{ count($this->levels) == 0 ? 'Veuillez d\'abord choisir une filière' : 'Sélectionnez le niveau' }}
                 </option>
@@ -404,7 +405,7 @@
     </div>
 </div>
 
-     <h5 class="form-title rs-split-text-enable split-in-left mt-20 mb-20">
+     <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
        Autres documents 
     </h5>
      <div class="row">
@@ -525,6 +526,294 @@
             </div>
         </section>
         <!-- scholarship area end -->
+
+        <style>
+            .upac-admission {
+                --admission-blue: var(--rs-theme-blue, #003a65);
+                --admission-ink: #1d2c43;
+                --admission-muted: #69778c;
+                --admission-border: #e2e8f0;
+            }
+
+            .upac-admission .rs-scholarships-area {
+                background: #f4f7fb;
+            }
+
+            .upac-admission .rs-contact-three .rs-contact-form-wrapper {
+                padding: clamp(22px, 3.5vw, 42px);
+                border: 1px solid rgba(226, 232, 240, .9);
+                border-radius: 18px;
+                background: #fff;
+                box-shadow: 0 18px 55px rgba(24, 45, 74, .08);
+            }
+
+            .upac-admission__form-intro {
+                margin-bottom: 30px;
+                padding: 0 0 24px;
+                border-bottom: 1px solid #edf1f6;
+            }
+
+            .upac-admission__eyebrow {
+                display: inline-block;
+                margin-bottom: 8px;
+                color: var(--admission-blue);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: .14em;
+                text-transform: uppercase;
+            }
+
+            .upac-admission__form-intro h2 {
+                margin: 0 0 8px;
+                color: var(--admission-ink);
+                font-size: clamp(24px, 3vw, 32px);
+                font-weight: 700;
+                line-height: 1.25;
+            }
+
+            .upac-admission__form-intro p {
+                margin: 0;
+                color: var(--admission-muted);
+                font-size: 14px;
+                line-height: 1.65;
+            }
+
+            .upac-admission__form {
+                counter-reset: admission-section;
+            }
+
+            .upac-admission__section-title {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                margin: 28px 0 18px;
+                padding: 15px 17px;
+                border: 1px solid #e8eef5;
+                border-left: 3px solid var(--admission-blue);
+                border-radius: 0 10px 10px 0;
+                background: linear-gradient(100deg, #f3f8fc, #fff 85%);
+                color: var(--admission-ink);
+                font-size: 17px;
+                font-weight: 700;
+                line-height: 1.4;
+            }
+
+            .upac-admission__section-title::before {
+                counter-increment: admission-section;
+                content: counter(admission-section, decimal-leading-zero);
+                display: inline-grid;
+                flex: 0 0 34px;
+                width: 34px;
+                height: 34px;
+                place-items: center;
+                border-radius: 9px;
+                background: #e4eff8;
+                color: var(--admission-blue);
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: .03em;
+            }
+
+            .upac-admission__form .rs-contact-input-box {
+                margin-bottom: 17px;
+            }
+
+            .upac-admission__form .rs-contact-input-title label,
+            .upac-admission__form > .row label,
+            .upac-admission__form .form-group label {
+                color: #34445c;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .upac-admission__form .rs-contact-input-title label span,
+            .upac-admission__form .text-danger {
+                color: #c23a48;
+            }
+
+            .upac-admission__form .rs-contact-input input,
+            .upac-admission__form .form-select,
+            .upac-admission__form .form-control,
+            .upac-admission__form .file-input {
+                width: 100%;
+                min-height: 50px;
+                padding: 12px 15px;
+                border: 1px solid #dce3ec;
+                border-radius: 9px;
+                background-color: #fbfcfe;
+                color: var(--admission-ink);
+                font-size: 14px;
+                line-height: 1.4;
+                transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+            }
+
+            .upac-admission__form .rs-contact-input input::placeholder,
+            .upac-admission__form .form-control::placeholder {
+                color: #9aa5b5;
+            }
+
+            .upac-admission__form .rs-contact-input input:focus,
+            .upac-admission__form .form-select:focus,
+            .upac-admission__form .form-control:focus,
+            .upac-admission__form .file-input:focus {
+                border-color: #7aa9cd;
+                background-color: #fff;
+                box-shadow: 0 0 0 4px rgba(0, 90, 156, .1);
+                outline: 0;
+            }
+
+            .upac-admission__form .form-select:disabled {
+                background-color: #f0f3f7;
+                color: #8a96a7;
+                cursor: not-allowed;
+            }
+
+            .upac-admission__form .nice-select {
+                min-height: 50px;
+                border: 1px solid #dce3ec;
+                border-radius: 9px;
+                background-color: #fbfcfe;
+                color: var(--admission-ink);
+                line-height: 48px;
+            }
+
+            .upac-admission__form .nice-select:focus,
+            .upac-admission__form .nice-select.open {
+                border-color: #7aa9cd;
+                box-shadow: 0 0 0 4px rgba(0, 90, 156, .1);
+            }
+
+            .upac-admission__photo-preview {
+                width: 142px;
+                height: 142px;
+                overflow: hidden;
+                border: 4px solid #fff;
+                border-radius: 50%;
+                background: #eef3f8;
+                box-shadow: 0 0 0 1px #dce4ee, 0 8px 22px rgba(25, 45, 70, .12);
+            }
+
+            .upac-admission__form .form-group {
+                flex: 0 0 100%;
+                max-width: 100%;
+                margin-bottom: 18px;
+                padding: 16px;
+                border: 1px dashed #d4dfeb;
+                border-radius: 10px;
+                background: #f9fbfd;
+            }
+
+            .upac-admission__form .form-group label {
+                display: block;
+                margin-bottom: 9px;
+            }
+
+            .upac-admission__form .form-group input[type="file"],
+            .upac-admission__form input[type="file"].form-control,
+            .upac-admission__form input[type="file"].file-input {
+                min-height: auto;
+                padding: 9px;
+                background: #fff;
+                cursor: pointer;
+            }
+
+            .upac-admission__form input[type="file"]::file-selector-button {
+                margin: -4px 12px -4px -4px;
+                padding: 9px 13px;
+                border: 0;
+                border-radius: 6px;
+                background: #e8f1f8;
+                color: var(--admission-blue);
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .upac-admission__form .form-text {
+                color: var(--admission-muted) !important;
+                font-size: 12px;
+            }
+
+            .upac-admission__form .text-danger.small {
+                display: inline-block;
+                margin-top: 5px;
+                font-weight: 500;
+            }
+
+            .upac-admission__form .rs-contact-btn {
+                margin-top: 26px;
+                padding-top: 22px;
+                border-top: 1px solid #edf1f6;
+            }
+
+            .upac-admission__form .rs-contact-btn .rs-btn {
+                min-height: 56px;
+                border-radius: 10px;
+                font-size: 15px;
+                font-weight: 700;
+                box-shadow: 0 8px 20px rgba(0, 58, 101, .16);
+            }
+
+            .upac-admission__form .rs-contact-btn .rs-btn:disabled {
+                cursor: wait;
+                opacity: .7;
+                box-shadow: none;
+            }
+
+            .upac-admission .rs-sidebar-sticky {
+                position: sticky;
+                top: 24px;
+            }
+
+            .upac-admission .rs-cta-two {
+                min-height: 420px;
+                overflow: hidden;
+                border-radius: 16px;
+                box-shadow: 0 18px 45px rgba(17, 38, 64, .16);
+            }
+
+            @media (max-width: 991px) {
+                .upac-admission .rs-sidebar-sticky {
+                    position: static;
+                }
+
+                .upac-admission .rs-cta-two {
+                    min-height: 340px;
+                }
+            }
+
+            @media (max-width: 575px) {
+                .upac-admission .rs-contact-three .rs-contact-form-wrapper {
+                    padding: 20px 16px;
+                    border-radius: 14px;
+                }
+
+                .upac-admission__form-intro {
+                    margin-bottom: 22px;
+                    padding-bottom: 18px;
+                }
+
+                .upac-admission__section-title {
+                    gap: 10px;
+                    padding: 12px;
+                    font-size: 15px;
+                }
+
+                .upac-admission__photo-preview {
+                    width: 122px;
+                    height: 122px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .upac-admission__form *,
+                .upac-admission__form *::before,
+                .upac-admission__form *::after {
+                    transition-duration: .01ms !important;
+                    animation-duration: .01ms !important;
+                    animation-iteration-count: 1 !important;
+                }
+            }
+        </style>
  
     </main>
     <!-- Body main wrapper end -->
