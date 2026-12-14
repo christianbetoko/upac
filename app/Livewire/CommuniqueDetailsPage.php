@@ -43,7 +43,9 @@ class CommuniqueDetailsPage extends Component
             ->take(5)
             ->get();
 
-        return view('livewire.communique-details-page', compact('communique', 'recent'))
+        $enterprise = \App\Models\Enterprise::current();
+
+        return view('livewire.communique-details-page', compact('communique', 'recent', 'enterprise'))
             ->title($communique->title . ' - U.PA.C');
     }
 }

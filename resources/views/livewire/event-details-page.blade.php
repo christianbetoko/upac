@@ -8,6 +8,23 @@
     <meta name="twitter:title" content="{{ $event->title }}">
     <meta name="twitter:description" content="{{ $event->excerpt(160) }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="{{ $event->excerpt(160) }}">
+    <script type="application/ld+json">{!! json_encode(array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'Event',
+        'name' => $event->title,
+        'description' => $event->excerpt(300),
+        'image' => [$event->coverUrl()],
+        'startDate' => $event->startsAt()?->toIso8601String(),
+        'endDate' => $event->endsAt()?->toIso8601String(),
+        'eventAttendanceMode' => $event->is_online ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+        'eventStatus' => 'https://schema.org/EventScheduled',
+        'location' => $event->is_online
+            ? ['@type' => 'VirtualLocation', 'url' => route('event-details', $event->slug)]
+            : ['@type' => 'Place', 'name' => $event->placeLabel(), 'address' => $event->location ?: 'Kinshasa, RD Congo'],
+        'offers' => ['@type' => 'Offer', 'price' => $event->isFree() ? 0 : (float) $event->ticket_price, 'priceCurrency' => $event->money ?: 'USD', 'url' => route('event-details', $event->slug)],
+        'organizer' => ['@type' => 'Organization', 'name' => 'Université Panafricaine du Congo', 'url' => route('home')],
+    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 @endsection
 
 @php
@@ -16,13 +33,12 @@
     $remaining = $event->remainingTickets();
     $keynotes = $event->speakers->where('pivot.role', 'keynote');
     $others = $event->speakers->where('pivot.role', '!=', 'keynote');
-    $shareUrl = urlencode(route('event-details', $event->slug));
-    $shareText = urlencode($event->title);
+    $pageUrl = route('event-details', $event->slug);
 @endphp
 
     <!-- Body main wrapper start -->
-    <main>
-
+    <main class="upac-art upac-evd">
+        <div class="upac-art-progress" aria-hidden="true"></div>
         <!-- hero start -->
         <section class="upac-evd-hero">
             <div class="upac-evd-hero-media">
@@ -31,7 +47,7 @@
             </div>
             <div class="container">
                 <nav class="upac-evd-crumbs" aria-label="Fil d'Ariane">
-                    <a href="{{ route('home') }}">Accueil</a>
+                    <a href="{{ route('home') }}"><i class="ri-home-5-line" aria-hidden="true"></i> Accueil</a>
                     <i class="ri-arrow-right-s-line"></i>
                     <a href="{{ route('events') }}">Événements</a>
                     <i class="ri-arrow-right-s-line"></i>
@@ -85,6 +101,7 @@
                     </div>
                 </div>
             </div>
+            <svg class="upac-evd-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40C240 0 480 0 720 30s480 50 720 10v40z"/></svg>
         </section>
         <!-- hero end -->
 
@@ -124,11 +141,11 @@
         <section class="upac-evd-body bg-primary">
             <div class="container">
                 <div class="row g-5">
-                    <div class="col-xl-8 col-lg-8">
+                    <div class="col-xl-8 col-lg-8" data-upac-article>
 
                         <div class="upac-evd-card">
                             <h4 class="upac-evd-section-title"><span>01</span> À propos de l'événement</h4>
-                            <div class="rs-desc-text upac-event-description">
+                            <div class="upac-prose upac-event-description">
                                 {!! $event->description !!}
                             </div>
                         </div>
@@ -378,14 +395,7 @@
                                     <a class="upac-ticket-link" href="{{ route('event-document', $event->slug) }}"><i class="ri-download-2-line"></i> Télécharger : {{ $event->documentLabel() }}</a>
                                     @endif
 
-                                    <div class="upac-share">
-                                        <span>Partager</span>
-                                        <a href="https://wa.me/?text={{ $shareText }}%20{{ $shareUrl }}" target="_blank" rel="noopener" title="WhatsApp" class="is-wa"><i class="ri-whatsapp-line"></i></a>
-                                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener" title="Facebook" class="is-fb"><i class="ri-facebook-fill"></i></a>
-                                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener" title="LinkedIn" class="is-in"><i class="ri-linkedin-fill"></i></a>
-                                        <a href="https://twitter.com/intent/tweet?text={{ $shareText }}&url={{ $shareUrl }}" target="_blank" rel="noopener" title="X" class="is-x"><i class="ri-twitter-x-line"></i></a>
-                                        <button type="button" title="Copier le lien" data-copy-link="{{ route('event-details', $event->slug) }}"><i class="ri-link"></i></button>
-                                    </div>
+                                    <x-upac-share class="upac-evd-share" :url="$pageUrl" :title="$event->title" />
                                 </div>
                             </div>
 
@@ -397,22 +407,6 @@
                                     <iframe src="https://maps.google.com/maps?q={{ urlencode($event->location) }}&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : {{ $event->location }}"></iframe>
                                 </div>
                                 <a class="upac-ticket-link" href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode($event->location) }}" target="_blank" rel="noopener"><i class="ri-route-line"></i> Itinéraire</a>
-                            </div>
-                            @endif
-
-                            @if($otherEvents->isNotEmpty())
-                            <div class="upac-evd-side-card">
-                                <h5 class="upac-evd-side-title"><i class="ri-calendar-event-line"></i> À ne pas manquer</h5>
-                                @foreach($otherEvents as $other)
-                                <a class="upac-mini-event" href="{{ route('event-details', $other->slug) }}" wire:key="other-{{ $other->id }}">
-                                    <img src="{{ $other->coverUrl() }}" alt="{{ $other->title }}" loading="lazy">
-                                    <span>
-                                        <small>{{ $other->event_date?->translatedFormat('d M Y') }}</small>
-                                        <strong>{{ $other->title }}</strong>
-                                    </span>
-                                </a>
-                                @endforeach
-                                <a class="upac-ticket-link" href="{{ route('events') }}">Tout l'agenda <i class="ri-arrow-right-line"></i></a>
                             </div>
                             @endif
 
@@ -432,6 +426,37 @@
             </div>
         </section>
         <!-- event details area end -->
+        @if($otherEvents->isNotEmpty())
+        <section class="upac-art-more">
+            <div class="container">
+                <div class="upac-art-more-head">
+                    <div>
+                        <span>À ne pas manquer</span>
+                        <h2>Nos prochains rendez-vous</h2>
+                    </div>
+                    <a href="{{ route('events') }}">Tout l'agenda <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="upac-art-grid">
+                    @foreach($otherEvents as $other)
+                        <a href="{{ route('event-details', $other->slug) }}" class="upac-art-mini" wire:key="other-{{ $other->id }}">
+                            <div class="upac-art-mini-media">
+                                <img src="{{ $other->coverUrl() }}" alt="" loading="lazy">
+                                <span class="upac-art-mini-badge">{{ $other->priceLabel() }}</span>
+                                @if($other->event_date)
+                                    <span class="upac-art-mini-date"><b>{{ $other->event_date->format('d') }}</b><small>{{ $other->event_date->translatedFormat('M') }}</small></span>
+                                @endif
+                            </div>
+                            <div class="upac-art-mini-body">
+                                <small><i class="{{ $other->is_online ? 'ri-live-line' : 'ri-map-pin-2-line' }}" aria-hidden="true"></i> {{ $other->placeLabel() }}@if($other->timeRange()) · {{ $other->timeRange() }}@endif</small>
+                                <strong>{{ $other->title }}</strong>
+                                <em>Voir l'événement <i class="ri-arrow-right-up-line" aria-hidden="true"></i></em>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        @endif
 
         @if($event->canRegister() && ! $confirmedReference)
         <!-- barre d'inscription mobile -->
@@ -580,15 +605,6 @@
         .upac-ticket-closed { padding: 14px; border-radius: 10px; background: var(--rs-bg-primary, #F6F4EE); text-align: center; font-weight: 700; color: var(--rs-text-secondary, #656565); }
         .upac-ticket-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 14.5px; color: var(--rs-theme-blue, #003A65); }
         .upac-ticket-link:hover { color: #c99700; }
-        .upac-share { display: flex; align-items: center; gap: 6px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rs-border-primary, #eee); }
-        .upac-share > span { margin-right: auto; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--rs-text-secondary, #656565); }
-        .upac-share a, .upac-share button { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); font-size: 16px; transition: transform .25s, background .25s, color .25s; }
-        .upac-share a:hover, .upac-share button:hover { transform: translateY(-3px); color: #fff; }
-        .upac-share .is-wa:hover { background: #25D366; }
-        .upac-share .is-fb:hover { background: #1877F2; }
-        .upac-share .is-in:hover { background: #0A66C2; }
-        .upac-share .is-x:hover { background: #000; }
-        .upac-share button:hover, .upac-share button.is-copied { background: var(--rs-theme-blue, #003A65); color: #fff; }
         .upac-evd-side-card { padding: 26px; background: #fff; border-radius: 18px; }
         .upac-evd-side-title { display: flex; align-items: center; gap: 8px; font-size: 18px; margin-bottom: 16px; }
         .upac-evd-side-title i { color: var(--rs-theme-blue, #003A65); }
@@ -615,13 +631,30 @@
         @media (prefers-reduced-motion: reduce) {
             .upac-evd-hero-bg, .upac-speaker:hover .upac-speaker-photo, .upac-speaker:hover .upac-speaker-photo img { animation: none; }
         }
+        /* ---------- Harmonisation 2026 (même style que les actualités) ---------- */
+        .upac-evd .upac-evd-hero { padding-bottom: 170px; }
+        .upac-evd .upac-evd-hero-overlay { background: linear-gradient(100deg, rgba(0, 20, 45, .95) 0%, rgba(0, 40, 85, .86) 48%, rgba(0, 58, 101, .5) 100%); }
+        .upac-evd .upac-evd-crumbs { display: inline-flex; padding: 7px 16px; border-radius: 30px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); }
+        .upac-evd .upac-evd-crumbs a { display: inline-flex; align-items: center; gap: 5px; }
+        .upac-evd-wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 0; width: 100%; height: 70px; fill: #F6F4EE; }
+        .upac-evd .upac-evd-strip { margin-top: -100px; }
+        .upac-evd .upac-evd-strip-grid { border-radius: 24px; }
+        .upac-evd .upac-evd-body { margin-top: 0; padding: 60px 0 100px; background: transparent; }
+        .upac-evd .upac-evd-card, .upac-evd .upac-event-registration { border-radius: 28px; padding: clamp(26px, 4vw, 46px); box-shadow: 0 30px 60px -50px rgba(0,31,56,.5); }
+        .upac-evd .upac-speaker, .upac-evd .upac-evd-side-card, .upac-evd .upac-evd-file { border-radius: 24px; }
+        .upac-evd .upac-ticket { border-radius: 24px; }
+        .upac-evd .upac-evd-section-title span { border-radius: 12px; }
+        .upac-evd-share { margin-top: 20px; padding-top: 18px; border-top: 1px solid #edf1f6; justify-content: space-between; }
+        .upac-evd-share .upac-share-btns a, .upac-evd-share .upac-share-btns button { width: 36px; height: 36px; font-size: 16px; }
+        @media (max-width: 767px) { .upac-evd .upac-evd-body .row.g-5 { --bs-gutter-x: 1.5rem; } }
     </style>
+    @include('partials.upac-article-styles')
 
     <script>
-        // Menu « Ajouter à mon agenda » et copie du lien (délégation : survit aux mises à jour Livewire)
+        // Menu « Ajouter à mon agenda » (délégation : survit aux mises à jour Livewire)
         if (!window.upacEventDetailsReady) {
             window.upacEventDetailsReady = true;
-            document.addEventListener('click', async (e) => {
+            document.addEventListener('click', (e) => {
                 const toggle = e.target.closest('[data-cal-toggle]');
                 document.querySelectorAll('.upac-evd-cal.is-open').forEach((menu) => {
                     if (!toggle || !menu.contains(toggle)) menu.classList.remove('is-open');
@@ -630,14 +663,6 @@
                     const wrap = toggle.closest('.upac-evd-cal');
                     wrap.classList.toggle('is-open');
                     toggle.setAttribute('aria-expanded', wrap.classList.contains('is-open'));
-                }
-
-                const copy = e.target.closest('[data-copy-link]');
-                if (copy && navigator.clipboard) {
-                    await navigator.clipboard.writeText(copy.dataset.copyLink);
-                    copy.classList.add('is-copied');
-                    copy.innerHTML = '<i class="ri-check-line"></i>';
-                    setTimeout(() => { copy.classList.remove('is-copied'); copy.innerHTML = '<i class="ri-link"></i>'; }, 2000);
                 }
             });
         }
