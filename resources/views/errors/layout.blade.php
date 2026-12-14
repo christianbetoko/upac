@@ -120,7 +120,7 @@
         </main>
 
         <footer class="upac-err-foot">
-            © {{ date('Y') }} Université Panafricaine du Congo · Élitisme · Innovation · Établissement
+            © {{ date('Y') }} Université Panafricaine du Congo · Élitisme · Innovation · Épanouissement
             @if($code !== '')<br><small>Code d'erreur {{ $code }}</small>@endif
         </footer>
     </div>
