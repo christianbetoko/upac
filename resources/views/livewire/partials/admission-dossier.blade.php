@@ -1,6 +1,6 @@
 {{-- Écran de suivi après l'envoi d'un dossier : code, état du paiement des frais, paiement ultérieur. --}}
 @php($dossier = $this->dossier)
-<div class="upac-dossier" @if($waitingPayment && ! $this->waitingExpired) wire:poll.5s="checkPayment" @endif>
+<div class="upac-dossier" @if($waitingPayment && ! $this->waitingExpired) wire:poll.10s="checkPayment" @endif>
     @if(! $dossier)
         <div class="upac-dossier-head">
             <span class="upac-dossier-icon is-warn"><i class="ri-error-warning-line"></i></span>

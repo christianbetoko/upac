@@ -43,8 +43,8 @@ class AdmissionPage extends Component
     #[Locked]
     public int $pollCount = 0;
 
-    /** Vérifications automatiques (toutes les 5 s) avant d'arrêter d'attendre : ~3 min. */
-    protected const MAX_POLLS = 36;
+    /** Vérifications automatiques (toutes les 10 s) avant d'arrêter d'attendre : ~3 min. */
+    protected const MAX_POLLS = 18;
     // 1. Informations Personnelles & Photo
     #[Validate('nullable|image|max:10240')] 
     public $photo;
@@ -377,7 +377,7 @@ class AdmissionPage extends Component
             ->show();
     }
 
-    /** Appelée toutes les 5 s pendant l'attente de validation Mobile Money. */
+    /** Appelée toutes les 10 s pendant l'attente de validation Mobile Money. */
     public function checkPayment(AdmissionPaymentService $payments): void
     {
         $admission = $this->dossier;

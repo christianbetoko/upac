@@ -7,8 +7,9 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Traite la file d'attente (envois de la newsletter, etc.) chaque minute.
+// Traite la file d'attente (envois de la newsletter, etc.) toutes les 5 minutes.
+// Pas plus souvent : l'hébergeur limite les connexions MySQL à 500 par heure, et chaque passage en ouvre.
 // Sur l'hébergement, une seule tâche cron suffit : * * * * * php artisan schedule:run
 \Illuminate\Support\Facades\Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')
-    ->everyMinute()
+    ->everyFiveMinutes()
     ->withoutOverlapping();

@@ -237,7 +237,7 @@
 
                             @elseif($pendingReference)
                                 @if(! $this->waitingExpired)
-                                <div class="upac-event-notice is-pending" wire:poll.5s="checkPayment">
+                                <div class="upac-event-notice is-pending" wire:poll.10s="checkPayment">
                                     <div class="upac-spinner"></div>
                                     <h5>En attente de votre paiement…</h5>
                                     <p>Une demande de paiement de <strong>{{ $event->priceLabel() }}</strong> a été envoyée sur votre téléphone. Validez-la en saisissant votre code PIN Mobile Money.</p>
