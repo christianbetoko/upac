@@ -67,14 +67,9 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title"><i class="ri-graduation-cap-line" aria-hidden="true"></i>Cursus LMD</a>
                                                 <ul>
-                                                    <li><a href="{{ route('filiere', 'genie-informatique-ia') }}">Génie Informatique & IA</a></li>
-                                                    <li><a href="#">Architecture</a></li>
-                                                        <li><a href="#">Economie</a></li>
-                                                            <li><a href="#">Droit</a></li>
-                                                                <li><a href="#">Relations Internationales</a></li>
-                                                                    <li><a href="#">Communication</a></li>
-                                                                        <li><a href="#">Sciences de santé</a></li>
-                                                                            <li><a href="#">Médecine</a></li>
+                                                    @foreach(\App\Models\Department::where('status', true)->orderBy('sort')->orderBy('name')->get(['name', 'slug']) as $filiere)
+                                                    <li class="{{ request()->routeIs('filiere') && request()->route('slug') === $filiere->slug ? 'active' : '' }}"><a href="{{ route('filiere', $filiere->slug) }}">{{ $filiere->name }}</a></li>
+                                                    @endforeach
 
                                                 </ul>
                                             </li>

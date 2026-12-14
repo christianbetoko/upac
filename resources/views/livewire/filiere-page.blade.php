@@ -15,6 +15,8 @@
     $partners = collect($department->partners ?? []);
     $steps = collect($department->admission_steps ?? []);
     $careerIcons = ['ri-briefcase-4-line', 'ri-server-line', 'ri-database-2-line', 'ri-shield-keyhole-line', 'ri-user-star-line', 'ri-graduation-cap-line', 'ri-code-s-slash-line', 'ri-team-line'];
+    // Le « terminal » convient aux filières numériques ; les autres ont une carte de synthèse.
+    $isTech = \Illuminate\Support\Str::contains($department->slug, ['informatique', 'numerique', 'reseau']);
     $terminal = collect([
         '$ upac --filiere ' . $department->slug,
         '> ' . $department->name,
@@ -69,6 +71,22 @@
                     </div>
                 </div>
                 <div class="col-lg-5">
+                    @if(! $isTech)
+                    <div class="upac-fil-summary upac-reveal" aria-label="Résumé de la filière">
+                        <span class="upac-fil-summary-icon"><i class="{{ $department->icon ?: 'ri-graduation-cap-line' }}" aria-hidden="true"></i></span>
+                        <strong>{{ $department->name }}</strong>
+                        @if($department->faculty)<small>{{ $department->faculty->name }}</small>@endif
+                        <ul>
+                            @forelse($programs as $p)
+                                <li><i class="ri-check-line" aria-hidden="true"></i>{{ $p->label() }}{{ $p->duration_years ? ' · ' . $p->duration_years . ' ans' : '' }}{{ $p->credits ? ' · ' . $p->credits . ' crédits' : '' }}</li>
+                            @empty
+                                <li><i class="ri-check-line" aria-hidden="true"></i>Formation en système LMD</li>
+                            @endforelse
+                            <li><i class="ri-check-line" aria-hidden="true"></i>Cours de jour et du soir</li>
+                            <li><i class="ri-check-line" aria-hidden="true"></i>Diplôme agréé par l'État congolais</li>
+                        </ul>
+                    </div>
+                    @else
                     <div class="upac-fil-terminal upac-reveal" aria-label="Résumé de la filière">
                         <div class="upac-fil-terminal-bar">
                             <span></span><span></span><span></span>
@@ -80,6 +98,7 @@
                             @endforeach
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
 
@@ -560,6 +579,13 @@
     .upac-fil-ghost:hover { background: #fff; color: var(--blue); }
 
     .upac-fil-terminal { border-radius: 16px; overflow: hidden; background: rgba(0, 14, 28, .78); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(43,143,214,.15), 0 0 60px -10px rgba(43,143,214,.35); backdrop-filter: blur(10px); transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); transition: transform .6s; }
+    .upac-fil-summary { position: relative; padding: 34px 32px; border-radius: 24px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); color: #fff; }
+    .upac-fil-summary-icon { display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 18px; background: var(--yellow); color: #0b1b33; font-size: 30px; margin-bottom: 18px; }
+    .upac-fil-summary strong { display: block; font-family: var(--rs-ff-title); font-size: 26px; line-height: 1.25; }
+    .upac-fil-summary small { display: block; margin-top: 6px; color: rgba(255,255,255,.65); font-size: 14px; }
+    .upac-fil-summary ul { margin: 22px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 12px; }
+    .upac-fil-summary li { display: flex; align-items: center; gap: 10px; font-size: 15.5px; color: rgba(255,255,255,.9); }
+    .upac-fil-summary li i { display: inline-flex; width: 26px; height: 26px; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: rgba(94,224,138,.18); color: #5ee08a; }
     .upac-fil-terminal:hover { transform: perspective(1200px) rotateY(0) rotateX(0); }
     .upac-fil-terminal-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(255,255,255,.05); border-bottom: 1px solid rgba(255,255,255,.08); }
     .upac-fil-terminal-bar > span { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }

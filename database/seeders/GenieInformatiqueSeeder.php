@@ -37,7 +37,7 @@ class GenieInformatiqueSeeder extends Seeder
                 'key_figures' => [
                     ['value' => '5', 'suffix' => '', 'label' => 'années, de la L1 au M2'],
                     ['value' => '300', 'suffix' => '', 'label' => 'crédits ECTS'],
-                    ['value' => '2', 'suffix' => '', 'label' => 'diplômes : Licence & Master'],
+                    ['value' => '3', 'suffix' => '', 'label' => 'parcours : 1 Licence & 2 Masters'],
                     ['value' => '4', 'suffix' => '', 'label' => 'stages en entreprise'],
                 ],
                 'highlights' => [
@@ -61,7 +61,7 @@ class GenieInformatiqueSeeder extends Seeder
                 'contact_phone' => null, // à défaut, la page affiche le téléphone de l'université
                 'contact_email' => null, // à défaut, la page affiche l'email de l'université
                 'location' => 'Rue Mpese n° 1, Q/ Maman Mobutu, commune de Mont-Ngafula (en diagonale de la SNEL, 5e rue Cité verte), Kinshasa — 1er site de l\'U.PA.C',
-                'meta_description' => 'Licence en Génie Informatique et Master en Ingénierie de Sécurité Informatique à l\'Université Panafricaine du Congo : programme, débouchés et admission.',
+                'meta_description' => 'Licence en Génie Informatique, Master en Ingénierie de Sécurité Informatique et Master en Ingénierie logicielle à l\'Université Panafricaine du Congo : programmes, débouchés et admission.',
                 'status' => true,
             ],
         );
@@ -76,6 +76,7 @@ class GenieInformatiqueSeeder extends Seeder
 
         $this->seedLicence($department);
         $this->seedMaster($department);
+        $this->call(MasterIngenierieLogicielleSeeder::class);
     }
 
     protected function seedLicence(Department $department): void

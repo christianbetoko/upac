@@ -117,7 +117,7 @@
                                         <div class="rs-footer-copyright-item">
                                             <div class="rs-footer-copyright">
                                                 <p class="underline">Copyright © <span id="year">2026</span> Université Panafricaine du Congo.
-                                                    {{-- Propulsé par <a target="_blank" href="https://christianbetoko.dev">CB Dev</a>  --}} </p>
+                                                     Propulsé par <a target="_blank" href="https://christianbetoko.dev">Christian Betoko</a>  </p>
                                             </div>
                                         </div>
                                     </div>
