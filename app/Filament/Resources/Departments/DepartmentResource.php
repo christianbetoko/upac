@@ -9,6 +9,8 @@ use BackedEnum;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Tables;
@@ -16,6 +18,9 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Models\Department;
+use App\Filament\Resources\Departments\RelationManagers\ProgramsRelationManager;
+use Filament\Actions\Action;
+use Filament\Actions\EditAction;
 use Illuminate\Support\Str;
 use UnitEnum;
 class DepartmentResource extends Resource
@@ -30,59 +35,176 @@ class DepartmentResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Détails du Département')
-                ->schema([
-                    Forms\Components\Select::make('faculty_id')
-                        ->label('Faculté d\'appartenance')
-                        ->relationship('faculty', 'name')
-                        ->searchable()
-                        ->preload()
-                        ->required(),
+            Tabs::make('Filière')
+                ->columnSpanFull()
+                ->persistTabInQueryString()
+                ->tabs([
+                    Tab::make('Informations')
+                        ->icon('heroicon-o-identification')
+                        ->schema([
+                            Section::make('Détails du Département')
+                                ->schema([
+                                    Forms\Components\Select::make('faculty_id')
+                                        ->label('Faculté d\'appartenance')
+                                        ->relationship('faculty', 'name')
+                                        ->searchable()
+                                        ->preload()
+                                        ->required(),
 
-                    Forms\Components\TextInput::make('name')
-                        ->label('Nom du département')
-                        ->required()
-                        ->maxLength(255)
-                        ->live(onBlur: true)
-                        ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                                    Forms\Components\TextInput::make('name')
+                                        ->label('Nom du département / de la filière')
+                                        ->required()
+                                        ->maxLength(255)
+                                        ->live(onBlur: true)
+                                        ->afterStateUpdated(fn (string $operation, Set $set, ?string $state) =>
+                                            $operation === 'create' ? $set('slug', Str::slug($state)) : null
+                                        ),
 
-                    Forms\Components\TextInput::make('slug')
-                        ->label('Slug / URL unique')
-                        ->required()
-                        ->maxLength(191)
-                        ->unique(ignoreRecord: true)
-                        ->hint('Généré automatiquement depuis le nom.'),
+                                    Forms\Components\TextInput::make('slug')
+                                        ->label('Slug / URL unique')
+                                        ->required()
+                                        ->maxLength(191)
+                                        ->unique(ignoreRecord: true)
+                                        ->helperText(fn (?string $state) => $state ? 'Page publique : ' . url('/formations/' . $state) : 'Généré automatiquement depuis le nom.'),
 
-                    Forms\Components\Textarea::make('description')
-                        ->label('Description / Présentation')
-                        ->rows(4)
-                        ->maxLength(65535)
-                        ->columnSpanFull(),
-                ])->columns(2),
+                                    Forms\Components\TextInput::make('tagline')
+                                        ->label('Accroche (sous le titre de la page)')
+                                        ->placeholder('Ex : Former les ingénieurs du numérique de demain')
+                                        ->maxLength(255),
 
-            Section::make('Médias & Style')
-                ->schema([
-                    Forms\Components\FileUpload::make('image')
-                        ->label('Image de couverture / Bannière')
-                        ->image()
-                        ->disk('public')
-                        ->directory('departments/covers')
-                        ->imageEditor(),
+                                    Forms\Components\Textarea::make('description')
+                                        ->label('Description courte / introduction')
+                                        ->rows(4)
+                                        ->maxLength(65535)
+                                        ->columnSpanFull(),
+                                ])->columns(2),
 
-                    Forms\Components\TextInput::make('icon')
-                        ->label('Icône (Classe CSS ou Nom)')
-                        ->maxLength(255)
-                        ->nullable()
-                        ->hint('Ex: ri-computer-line ou heroicon-o-cpu'),
-                ])->columns(2),
+                            Section::make('Médias & Style')
+                                ->schema([
+                                    Forms\Components\FileUpload::make('image')
+                                        ->label('Image de couverture / Bannière')
+                                        ->image()
+                                        ->disk('public')
+                                        ->directory('departments/covers')
+                                        ->imageEditor(),
 
-            Section::make('Statut & Paramètres')
-                ->schema([
-                    Forms\Components\Toggle::make('status')
-                        ->label('Rendre ce département actif et visible')
-                        ->default(true)
-                        ->required(),
-                ])->columns(1),
+                                    Forms\Components\TextInput::make('icon')
+                                        ->label('Icône (Classe CSS ou Nom)')
+                                        ->maxLength(255)
+                                        ->nullable()
+                                        ->hint('Ex: ri-computer-line ou heroicon-o-cpu'),
+                                ])->columns(2),
+
+                            Section::make('Statut & Paramètres')
+                                ->schema([
+                                    Forms\Components\Toggle::make('status')
+                                        ->label('Rendre ce département actif et visible')
+                                        ->default(true)
+                                        ->required(),
+
+                                    Forms\Components\TextInput::make('sort')
+                                        ->label('Ordre d\'affichage')
+                                        ->numeric()
+                                        ->default(0),
+                                ])->columns(2),
+                        ]),
+
+                    Tab::make('Page de la filière')
+                        ->icon('heroicon-o-window')
+                        ->schema([
+                            Forms\Components\RichEditor::make('content')
+                                ->label('Présentation détaillée')
+                                ->columnSpanFull(),
+
+                            Forms\Components\Repeater::make('key_figures')
+                                ->label('Chiffres clés (bandeau en haut de la page)')
+                                ->schema([
+                                    Forms\Components\TextInput::make('value')->label('Valeur')->placeholder('300')->required()->maxLength(20),
+                                    Forms\Components\TextInput::make('suffix')->label('Suffixe')->placeholder('+ ou %')->maxLength(10),
+                                    Forms\Components\TextInput::make('label')->label('Libellé')->placeholder('crédits ECTS')->required()->maxLength(60),
+                                ])
+                                ->columns(3)
+                                ->maxItems(6)
+                                ->reorderable()
+                                ->defaultItems(0)
+                                ->addActionLabel('Ajouter un chiffre clé')
+                                ->itemLabel(fn (array $state) => trim(($state['value'] ?? '') . ($state['suffix'] ?? '') . ' ' . ($state['label'] ?? ''))),
+
+                            Forms\Components\Repeater::make('highlights')
+                                ->label('Atouts de la filière (« Pourquoi nous choisir »)')
+                                ->schema([
+                                    Forms\Components\TextInput::make('icon')
+                                        ->label('Icône Remix')
+                                        ->placeholder('ri-robot-2-line')
+                                        ->helperText('Choisir sur remixicon.com')
+                                        ->maxLength(60),
+                                    Forms\Components\TextInput::make('title')->label('Titre')->required()->maxLength(120),
+                                    Forms\Components\Textarea::make('text')->label('Texte')->rows(2)->maxLength(400)->columnSpanFull(),
+                                ])
+                                ->columns(2)
+                                ->reorderable()
+                                ->collapsible()
+                                ->defaultItems(0)
+                                ->addActionLabel('Ajouter un atout')
+                                ->itemLabel(fn (array $state) => $state['title'] ?? null),
+
+                            Forms\Components\Repeater::make('partners')
+                                ->label('Partenaires')
+                                ->schema([
+                                    Forms\Components\TextInput::make('name')->label('Nom')->required()->maxLength(150),
+                                    Forms\Components\TextInput::make('url')->label('Site web')->url()->maxLength(255),
+                                    Forms\Components\FileUpload::make('logo')
+                                        ->label('Logo')
+                                        ->image()
+                                        ->disk('public')
+                                        ->directory('departments/partners'),
+                                    Forms\Components\TextInput::make('description')->label('Description courte')->maxLength(200),
+                                ])
+                                ->columns(2)
+                                ->reorderable()
+                                ->collapsible()
+                                ->defaultItems(0)
+                                ->addActionLabel('Ajouter un partenaire')
+                                ->itemLabel(fn (array $state) => $state['name'] ?? null),
+                        ]),
+
+                    Tab::make('Admission & contact')
+                        ->icon('heroicon-o-clipboard-document-check')
+                        ->schema([
+                            Forms\Components\Repeater::make('admission_steps')
+                                ->label('Étapes d\'admission')
+                                ->schema([
+                                    Forms\Components\TextInput::make('title')->label('Étape')->required()->maxLength(120),
+                                    Forms\Components\Textarea::make('text')->label('Détail')->rows(2)->maxLength(400),
+                                ])
+                                ->reorderable()
+                                ->collapsible()
+                                ->defaultItems(0)
+                                ->addActionLabel('Ajouter une étape')
+                                ->itemLabel(fn (array $state) => $state['title'] ?? null),
+
+                            Section::make('Contact de la filière')
+                                ->schema([
+                                    Forms\Components\TextInput::make('contact_phone')
+                                        ->label('Téléphone(s)')
+                                        ->placeholder('+243 81 34 84 748 / +243 89 51 60 953')
+                                        ->maxLength(255),
+                                    Forms\Components\TextInput::make('contact_email')
+                                        ->label('Email')
+                                        ->email()
+                                        ->maxLength(255),
+                                    Forms\Components\TextInput::make('location')
+                                        ->label('Lieu de formation')
+                                        ->maxLength(255)
+                                        ->columnSpanFull(),
+                                ])->columns(2),
+
+                            Forms\Components\Textarea::make('meta_description')
+                                ->label('Description pour Google et les réseaux sociaux')
+                                ->rows(2)
+                                ->maxLength(300),
+                        ]),
+                ]),
         ]);
     }
 
@@ -135,13 +257,22 @@ class DepartmentResource extends Resource
                     ->label('Statut du département')
                     ->trueLabel('Uniquement les départements actifs')
                     ->falseLabel('Uniquement les départements inactifs'),
+            ])
+            ->recordActions([
+                Action::make('voir')
+                    ->label('Voir la page')
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->color('gray')
+                    ->url(fn (Department $record) => route('filiere', $record->slug), shouldOpenInNewTab: true)
+                    ->visible(fn (Department $record) => $record->status),
+                EditAction::make(),
             ]);
     }
 
     public static function getRelations(): array
     {
         return [
-            //
+            ProgramsRelationManager::class,
         ];
     }
 

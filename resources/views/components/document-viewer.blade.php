@@ -41,7 +41,7 @@
     </div>
 
     @if($type === 'pdf')
-        <div class="upac-doc-pages" data-doc-pages data-src="{{ $url }}">
+        <div class="upac-doc-pages" data-doc-pages data-src="{{ $url }}" data-lenis-prevent>
             <div class="upac-doc-loading">
                 <div class="upac-doc-spinner"></div>
                 Chargement du document…
