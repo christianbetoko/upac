@@ -5,11 +5,12 @@ use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\Enterprise;
 use Livewire\Attributes\Validate;
-use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use Livewire\Attributes\Title;
 #[Title('Contact - U.PA.C')]
 class ContactPage extends Component
 {
+    use \App\Livewire\Concerns\WithUpacAlerts;
+
      #[Validate('required|string|max:255')]
     public $first_name;
 
@@ -75,9 +76,12 @@ class ContactPage extends Component
         }
         // Afficher un message de succès
        // $this->alert('success', 'Votre message a été envoyé avec succès !');
-LivewireAlert::title('Message envoyé !')
-        ->success()
-        ->show();
+$this->alertSuccess(
+            'Message envoyé !',
+            null,
+            'Merci <b>' . e($this->first_name) . '</b>, votre message est bien parvenu à l\'UPAC. Nous vous répondrons très vite à l\'adresse <b>' . e($this->email) . '</b>.',
+            8000,
+        );
         // Réinitialiser les champs du formulaire
   $this->reset(['first_name', 'last_name', 'email', 'message', 'terms']);
         $this->sent = true;

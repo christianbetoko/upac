@@ -9,7 +9,6 @@ use App\Services\EventPaymentService;
 use App\Services\FlexPayService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
-use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Validate;
@@ -18,6 +17,8 @@ use Livewire\Component;
 #[Title('Événement - U.PA.C')]
 class EventDetailsPage extends Component
 {
+    use \App\Livewire\Concerns\WithUpacAlerts;
+
     #[Locked]
     public string $slug;
 
@@ -87,7 +88,7 @@ class EventDetailsPage extends Component
         }
 
         if ($retour === 'cancel') {
-            LivewireAlert::title('Le paiement a été annulé.')->text('Vous pouvez réessayer quand vous le souhaitez.')->warning()->show();
+            $this->livewireAlert()->title('Le paiement a été annulé.')->text('Vous pouvez réessayer quand vous le souhaitez.')->warning()->show();
 
             return;
         }
@@ -96,8 +97,9 @@ class EventDetailsPage extends Component
 
         if ($status === 'paid') {
             $this->confirmedReference = $participant->reference;
+            $this->alertRegistered($event, $participant->reference, true);
         } elseif ($status === 'failed' || $retour === 'decline') {
-            LivewireAlert::title('Le paiement a échoué.')->text('Veuillez réessayer ou choisir un autre moyen de paiement.')->error()->show();
+            $this->livewireAlert()->title('Le paiement a échoué.')->text('Veuillez réessayer ou choisir un autre moyen de paiement.')->error()->show();
         } else {
             // Paiement accepté côté banque mais pas encore confirmé par FlexPay : on continue de vérifier
             $this->pendingReference = $participant->reference;
@@ -116,7 +118,7 @@ class EventDetailsPage extends Component
         $this->validate();
 
         if (! $event->canRegister()) {
-            LivewireAlert::title('Les inscriptions pour cet événement sont fermées.')->error()->show();
+            $this->livewireAlert()->title('Les inscriptions pour cet événement sont fermées.')->error()->show();
 
             return;
         }
@@ -149,13 +151,14 @@ class EventDetailsPage extends Component
             $eventPayment->sendConfirmation($participant);
             $this->confirmedReference = $participant->reference;
             $this->resetForm();
+            $this->alertRegistered($event, $participant->reference, false);
 
             return;
         }
 
         // --- Événement payant : paiement FlexPay ---
         if (! $flexPay->isConfigured()) {
-            LivewireAlert::title('Le paiement en ligne est momentanément indisponible.')->text('Veuillez contacter l\'université.')->error()->show();
+            $this->livewireAlert()->title('Le paiement en ligne est momentanément indisponible.')->text('Veuillez contacter l\'université.')->error()->show();
 
             return;
         }
@@ -175,6 +178,7 @@ class EventDetailsPage extends Component
                     $participant->update(['order_number' => $response['orderNumber']]);
                     $this->pendingReference = $participant->reference;
                     $this->pollCount = 0;
+                    $this->alertInfo('Validez le paiement sur votre téléphone', null, 'Une demande de <b>' . e($event->priceLabel()) . '</b> vient d\'être envoyée au <b>' . e($this->phone) . '</b>. Saisissez votre code PIN Mobile Money : votre place sera confirmée automatiquement.');
 
                     return;
                 }
@@ -205,7 +209,7 @@ class EventDetailsPage extends Component
         }
 
         $participant->update(['payment_status' => 'failed']);
-        LivewireAlert::title('La demande de paiement n\'a pas pu être envoyée.')
+        $this->livewireAlert()->title('La demande de paiement n\'a pas pu être envoyée.')
             ->text(data_get($response, 'message') ?: 'Vérifiez votre numéro et réessayez.')
             ->error()
             ->show();
@@ -232,10 +236,22 @@ class EventDetailsPage extends Component
             $this->confirmedReference = $participant->reference;
             $this->pendingReference = null;
             $this->resetForm();
+            $this->alertRegistered($this->event(), $participant->reference, true);
         } elseif ($status === 'failed') {
             $this->pendingReference = null;
-            LivewireAlert::title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
+            $this->livewireAlert()->title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
         }
+    }
+
+    protected function alertRegistered(Event $event, string $reference, bool $paid): void
+    {
+        $this->alertSuccess(
+            $paid ? 'Paiement reçu, place réservée !' : 'Inscription confirmée !',
+            null,
+            'Rendez-vous le <b>' . e(ucfirst($event->event_date?->copy()->locale('fr')->translatedFormat('l d F Y') ?? '')) . '</b>' . ($event->timeRange() ? ' · ' . e($event->timeRange()) : '')
+                . '<br>Votre référence :<br><span class="upac-swal-code">' . e($reference) . '</span><br><small>Présentez-la à l\'accueil. Un email de confirmation vous a été envoyé.</small>',
+            10000,
+        );
     }
 
     public function cancelWaiting(): void

@@ -17,6 +17,13 @@ use Livewire\Component;
  */
 class NewsletterForm extends Component
 {
+    use \App\Livewire\Concerns\WithUpacAlerts;
+
+    protected function invalidFormTitle(): string
+    {
+        return 'Adresse email à vérifier';
+    }
+
     #[Locked]
     public string $variant = 'footer';
 
@@ -65,6 +72,7 @@ class NewsletterForm extends Component
         $key = 'newsletter:' . request()->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
             $this->addError('email', 'Trop de tentatives. Réessayez dans quelques minutes.');
+            $this->alertWarning('Un peu de patience…', 'Trop de tentatives depuis votre connexion. Réessayez dans quelques minutes.');
 
             return;
         }
@@ -75,6 +83,7 @@ class NewsletterForm extends Component
 
         if ($subscriber->exists && $subscriber->isConfirmed()) {
             $this->state = 'already';
+            $this->alertInfo('Vous êtes déjà abonné(e) !', null, 'L\'adresse <b>' . e($email) . '</b> reçoit déjà les nouvelles de l\'UPAC. Merci de votre fidélité.');
 
             return;
         }
@@ -91,12 +100,14 @@ class NewsletterForm extends Component
             } catch (\Throwable $e) {
                 Log::error('Newsletter : envoi de la confirmation impossible', ['subscriber' => $subscriber->id, 'error' => $e->getMessage()]);
                 $this->addError('email', 'L\'email de confirmation n\'a pas pu être envoyé. Réessayez plus tard.');
+                $this->alertError('Envoi impossible pour le moment', 'L\'email de confirmation n\'a pas pu partir. Réessayez dans quelques minutes.');
 
                 return;
             }
         }
 
         $this->state = 'sent';
+        $this->alertSuccess('Plus qu\'une étape !', null, 'Un email de confirmation vient d\'être envoyé à <b>' . e($email) . '</b>. Cliquez sur le lien qu\'il contient pour valider votre abonnement.', 9000);
     }
 
     public function again(): void

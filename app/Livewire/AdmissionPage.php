@@ -13,7 +13,6 @@ use Livewire\WithFileUploads;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
-use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use App\Services\AdmissionPaymentService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -22,6 +21,7 @@ use Livewire\Attributes\Locked;
 #[Title('Admission - U.PA.C')]
 class AdmissionPage extends Component
 {
+    use \App\Livewire\Concerns\WithUpacAlerts;
     use WithFileUploads;
 
     // --- Envoi du dossier et paiement des frais d'inscription ---
@@ -147,7 +147,7 @@ class AdmissionPage extends Component
 
         $admission = Admission::where('code', $code)->first();
         if (! $admission) {
-            LivewireAlert::title('Dossier introuvable.')->text('Vérifiez le lien reçu par email.')->warning()->show();
+            $this->livewireAlert()->title('Dossier introuvable.')->text('Vérifiez le lien reçu par email.')->warning()->show();
 
             return;
         }
@@ -157,7 +157,7 @@ class AdmissionPage extends Component
         $retour = request()->query('retour');
 
         if ($retour === 'cancel') {
-            LivewireAlert::title('Le paiement a été annulé.')->text('Votre dossier est bien enregistré : vous pouvez payer quand vous le souhaitez.')->warning()->show();
+            $this->livewireAlert()->title('Le paiement a été annulé.')->text('Votre dossier est bien enregistré : vous pouvez payer quand vous le souhaitez.')->warning()->show();
 
             return;
         }
@@ -167,8 +167,10 @@ class AdmissionPage extends Component
         if ($retour && $status === 'pending' && $admission->order_number) {
             // Paiement accepté par la banque mais pas encore confirmé par FlexPay : on continue de vérifier
             $this->waitingPayment = true;
+        } elseif ($retour && $status === 'paid') {
+            $this->alertSuccess('Paiement confirmé !', null, 'Les frais d\'inscription de votre dossier <b>' . e($admission->code) . '</b> sont réglés. Un reçu vous a été envoyé par email.');
         } elseif ($retour === 'decline' || $status === 'failed') {
-            LivewireAlert::title('Le paiement a échoué.')->text('Réessayez ou choisissez un autre moyen de paiement.')->error()->show();
+            $this->livewireAlert()->title('Le paiement a échoué.')->text('Réessayez ou choisissez un autre moyen de paiement.')->error()->show();
         }
     }
 
@@ -327,6 +329,13 @@ class AdmissionPage extends Component
         $this->sendDossierMail($admission->fresh());
 
         if ($result === null) {
+            $this->alertSuccess(
+                'Dossier envoyé !',
+                null,
+                'Votre candidature est bien enregistrée. Conservez votre code de dossier :<br><span class="upac-swal-code">' . e($admission->code) . '</span><br><small>Un email de confirmation vous a été envoyé.</small>',
+                9000,
+            );
+
             return;
         }
 
@@ -357,11 +366,12 @@ class AdmissionPage extends Component
         if ($result['type'] === 'push') {
             $this->waitingPayment = true;
             $this->pollCount = 0;
+            $this->alertInfo('Validez le paiement sur votre téléphone', null, 'Une demande de <b>' . e(\App\Models\Admission::feeLabel()) . '</b> vient d\'être envoyée sur votre numéro Mobile Money. Saisissez votre code PIN : cette page se mettra à jour toute seule.');
 
             return;
         }
 
-        LivewireAlert::title('Le paiement n\'a pas abouti.')
+        $this->livewireAlert()->title('Le paiement n\'a pas abouti.')
             ->text($result['message'] ?? 'Réessayez dans un instant.')
             ->error()
             ->show();
@@ -383,9 +393,10 @@ class AdmissionPage extends Component
 
         if ($status === 'paid') {
             $this->waitingPayment = false;
+            $this->alertSuccess('Paiement confirmé !', null, 'Merci ! Les frais d\'inscription du dossier <b>' . e($admission->code) . '</b> sont réglés. Votre reçu arrive par email.');
         } elseif ($status === 'failed') {
             $this->waitingPayment = false;
-            LivewireAlert::title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
+            $this->livewireAlert()->title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
         }
     }
 
