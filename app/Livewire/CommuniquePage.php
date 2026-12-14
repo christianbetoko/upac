@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\Communique;
+use Carbon\Carbon;
+use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+#[Title('Communiqués officiels - U.PA.C')]
+class CommuniquePage extends Component
+{
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
+    #[Url(as: 'q')]
+    public string $search = '';
+
+    #[Url(as: 'categorie')]
+    public string $category = '';
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function setCategory(string $category): void
+    {
+        $this->category = array_key_exists($category, Communique::CATEGORIES) ? $category : '';
+        $this->resetPage();
+    }
+
+    public function render()
+    {
+        Carbon::setLocale('fr');
+
+        $communiques = Communique::published()
+            ->when($this->search !== '', function ($query) {
+                $term = '%' . $this->search . '%';
+                $query->where(fn ($q) => $q->where('title', 'like', $term)
+                    ->orWhere('reference', 'like', $term)
+                    ->orWhere('summary', 'like', $term));
+            })
+            ->when($this->category !== '', fn ($query) => $query->where('category', $this->category))
+            ->ordered()
+            ->paginate(10);
+
+        // Catégories qui ont au moins un communiqué publié
+        $categories = Communique::published()
+            ->select('category')
+            ->distinct()
+            ->pluck('category')
+            ->mapWithKeys(fn ($key) => [$key => Communique::CATEGORIES[$key] ?? $key]);
+
+        return view('livewire.communique-page', compact('communiques', 'categories'));
+    }
+}

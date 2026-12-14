@@ -16,6 +16,13 @@ class EventSpeakerRelation extends Model
 protected $casts = [
         'status' => 'boolean',
     ];
+    public const ROLES = [
+        'keynote' => 'Orateur principal',
+        'panelist' => 'Panéliste',
+        'moderator' => 'Modérateur',
+        'guest' => 'Invité',
+    ];
+
     public function event()
     {
         return $this->belongsTo(Event::class, 'event_id');

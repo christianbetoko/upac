@@ -7,6 +7,11 @@ use App\Livewire\ContactPage;
 use App\Livewire\FaqPage;
 use App\Livewire\AdmissionPage;
 use App\Livewire\SinglePostPage;
+use App\Livewire\EventPage;
+use App\Livewire\EventDetailsPage;
+use App\Livewire\CommuniquePage;
+use App\Livewire\CommuniqueDetailsPage;
+use App\Http\Controllers\CommuniqueController;
 use App\Http\Controllers\FlexPayController;
 
 
@@ -16,6 +21,11 @@ Route::get('/blog', BlogPage::class)->name('blog');
 Route::get('/contact', ContactPage::class)->name('contact');
 Route::get('/faq', FaqPage::class)->name('faq');
 Route::get('/admission', AdmissionPage::class)->name('admission');
+Route::get('/evenements', EventPage::class)->name('events');
+Route::get('/evenements/{slug}', EventDetailsPage::class)->name('event-details');
+Route::get('/communiques', CommuniquePage::class)->name('communiques');
+Route::get('/communiques/{slug}', CommuniqueDetailsPage::class)->name('communique-details');
+Route::get('/communiques/{slug}/telecharger', [CommuniqueController::class, 'download'])->name('communique-download');
 Route::get('/{subCategory}/{slug}', SinglePostPage::class)->name('single-post');
 
 

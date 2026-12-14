@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'flexpay' => [
+        'token' => env('FLEXPAY_TOKEN'),
+        'merchant' => env('FLEXPAY_MERCHANT', 'UPAC'),
+    ],
+
 ];

@@ -129,8 +129,8 @@
                                         <a href="javascript:void(0)">Actualités</a>
                                         <ul class="submenu last-children">
                                              <li class="{{ request()->routeIs('blog') ? 'active' : '' }}"><a href="{{ route('blog') }}">À la une (Toutes les infos)</a></li>
-        <li><a href="#">Communiqués Officiels</a></li>
-        <li><a href="#">Agenda & Événements</a></li>
+        <li class="{{ request()->routeIs('communiques', 'communique-details') ? 'active' : '' }}"><a href="{{ route('communiques') }}">Communiqués Officiels</a></li>
+        <li class="{{ request()->routeIs('events', 'event-details') ? 'active' : '' }}"><a href="{{ route('events') }}">Agenda & Événements</a></li>
 
                                         </ul>
                                     </li>

@@ -294,7 +294,7 @@
         <!-- campus life area end -->
 <!-- blog area end -->
           <!-- event area start -->
-        {{-- <section class="rs-event-area section-space rs-event-two rs-swiper">
+        <section class="rs-event-area section-space rs-event-two rs-swiper">
             <div class="container">
                 <div class="row align-items-center g-5 section-title-space">
                     <div class="col-xl-7 col-lg-7">
@@ -308,18 +308,18 @@
                               d="M22.6467 11.9993L24 11.2716L22.6467 10.5222V10.1666C22.6467 10.1666 23.0278 8.23413 20.862 9.24464C20.7517 9.30465 20.6924 9.36542 20.6684 9.42468L11.7367 4.47119L0 11.1884L4.43211 13.2019V12.5485C4.43211 12.5485 8.15079 10.4607 11.9625 10.4607C15.7734 10.4607 19.6092 12.4899 19.6092 12.4899V13.631L22.0563 12.3167V17.6377H21.2416V19.529L22.3248 18.7803L23.5274 19.529V17.637H22.6467V11.9993ZM22.0555 9.83803V10.1944L21.3413 9.79827C21.6017 9.62573 22.0555 9.38642 22.0555 9.83803ZM21.814 11.9251C21.737 11.9279 21.6603 11.9152 21.5883 11.8877C21.5164 11.8602 21.4507 11.8185 21.3952 11.7651C21.3398 11.7117 21.2956 11.6476 21.2655 11.5768C21.2353 11.5059 21.2198 11.4297 21.2197 11.3527C21.2197 11.2757 21.2351 11.1994 21.2652 11.1285C21.2953 11.0576 21.3393 10.9935 21.3947 10.94C21.4501 10.8865 21.5157 10.8447 21.5876 10.8172C21.6595 10.7896 21.7362 10.7768 21.8132 10.7795C21.9615 10.7848 22.102 10.8474 22.2051 10.9542C22.3082 11.0609 22.3659 11.2035 22.366 11.3519C22.3661 11.5003 22.3086 11.643 22.2056 11.7499C22.1027 11.8568 21.9623 11.9196 21.814 11.9251Z">
                            </path>
                         </svg>
-                        Upcoming Events
+                        Événements à venir
                      </span>
-                            <h2 class="section-title rs-split-text-enable split-in-left">Join Our Latest Events
+                            <h2 class="section-title rs-split-text-enable split-in-left">Participez à nos prochains événements
                             </h2>
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5">
                         <div class="rs-event-more-btn d-flex justify-content-lg-end">
-                            <a class="rs-btn has-icon has-bg-primary hover-red" href="event.html">
+                            <a class="rs-btn has-icon has-bg-primary hover-red" href="{{ route('events') }}">
                                 <span class="btn-text-wrap">
-                           <span class="text-default">View More Events</span>
-                                <span class="text-hover">View More Events</span>
+                           <span class="text-default">Voir tous les événements</span>
+                                <span class="text-hover">Voir tous les événements</span>
                                 </span>
                                 <span class="icon-box has-rotate">
                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 15">
@@ -344,116 +344,40 @@
                         </div>
                     </div>
                 </div>
+                @if($events->isNotEmpty())
                 <div class="row">
                     <div class="rs-event-wrapper">
-                        <div class="swiper" data-clone-slides="false" data-loop="true" data-speed="1500" data-autoplay="true" data-dots-dynamic="false" data-effect="false" data-delay="2000" data-item="3" data-item-xl="2" data-item-lg="2" data-item-md="2" data-item-sm="1" data-item-xs="1" data-margin="30">
+                        <div class="swiper" data-clone-slides="false" data-loop="{{ $events->count() > 3 ? 'true' : 'false' }}" data-speed="1500" data-autoplay="{{ $events->count() > 3 ? 'true' : 'false' }}" data-dots-dynamic="false" data-effect="false" data-delay="2000" data-item="3" data-item-xl="2" data-item-lg="2" data-item-md="2" data-item-sm="1" data-item-xs="1" data-margin="30">
                             <div class="swiper-wrapper">
+                                @foreach($events as $event)
                                 <div class="swiper-slide">
                                     <div class="rs-event-item">
                                         <div class="rs-event-thumb">
-                                            <a href="event-details.html"><img src="assets/images/event/event-thumb-05.webp" alt="image"></a>
+                                            <a href="{{ route('event-details', $event->slug) }}"><img src="{{ $event->image_cover ? asset('storage/'.$event->image_cover) : asset('assets/upacvue.jpg') }}" alt="{{ $event->title }}"></a>
                                             <div class="rs-event-tag">
-                                                MIOT, USA
+                                                {{ $event->placeLabel() }}
                                             </div>
                                         </div>
                                         <div class="rs-event-content">
                                             <div class="rs-event-meta">
                                                 <span class="rs-event-meta-item">
-                                       August 4, 2025
+                                       {{ $event->event_date?->translatedFormat('d F Y') }}
                                     </span>
+                                                @if($event->timeRange())
                                                 <span class="meta-divider"></span>
                                                 <span class="rs-event-meta-item">
-                                       09:00 AM - 03:40 PM
+                                       {{ $event->timeRange() }}
                                     </span>
+                                                @endif
                                             </div>
-                                            <h5 class="rs-event-title"><a href="event-details.html">Academic Excellence &
-                                                    Intellectual
-                                                    Development.</a></h5>
+                                            <h5 class="rs-event-title"><a href="{{ route('event-details', $event->slug) }}">{{ $event->title }}</a></h5>
                                             <div class="rs-event-btn">
-                                                <a class="rs-btn is-transparent" href="event-details.html">View Details</a>
+                                                <a class="rs-btn is-transparent" href="{{ route('event-details', $event->slug) }}">Voir les détails</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
-                                    <div class="rs-event-item">
-                                        <div class="rs-event-thumb">
-                                            <a href="event-details.html"><img src="assets/images/event/event-thumb-06.webp" alt="image"></a>
-                                            <div class="rs-event-tag">
-                                                MIOT, USA
-                                            </div>
-                                        </div>
-                                        <div class="rs-event-content">
-                                            <div class="rs-event-meta">
-                                                <span class="rs-event-meta-item">
-                                       August 4, 2025
-                                    </span>
-                                                <span class="meta-divider"></span>
-                                                <span class="rs-event-meta-item">
-                                       09:00 AM - 03:40 PM
-                                    </span>
-                                            </div>
-                                            <h5 class="rs-event-title"><a href="event-details.html">Innovative Research &
-                                                    Scientific Advancement.</a></h5>
-                                            <div class="rs-event-btn">
-                                                <a class="rs-btn is-transparent" href="event-details.html">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="rs-event-item">
-                                        <div class="rs-event-thumb">
-                                            <a href="event-details.html"><img src="assets/images/event/event-thumb-07.webp" alt="image"></a>
-                                            <div class="rs-event-tag">
-                                                MIOT, USA
-                                            </div>
-                                        </div>
-                                        <div class="rs-event-content">
-                                            <div class="rs-event-meta">
-                                                <span class="rs-event-meta-item">
-                                       August 4, 2025
-                                    </span>
-                                                <span class="meta-divider"></span>
-                                                <span class="rs-event-meta-item">
-                                       09:00 AM - 03:40 PM
-                                    </span>
-                                            </div>
-        
-                                            <h5 class="rs-event-title"><a href="event-details.html">Digital Transformation,
-                                                    Technology & Future.</a></h5>
-                                            <div class="rs-event-btn">
-                                                <a class="rs-btn is-transparent" href="event-details.html">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="rs-event-item">
-                                        <div class="rs-event-thumb">
-                                            <a href="event-details.html"><img src="assets/images/event/event-thumb-08.webp" alt="image"></a>
-                                            <div class="rs-event-tag">
-                                                MIOT, USA
-                                            </div>
-                                        </div>
-                                        <div class="rs-event-content">
-                                            <div class="rs-event-meta">
-                                                <span class="rs-event-meta-item">
-                                       August 4, 2025
-                                    </span>
-                                                <span class="meta-divider"></span>
-                                                <span class="rs-event-meta-item">
-                                       09:00 AM - 03:40 PM
-                                    </span>
-                                            </div>
-                                            <h5 class="rs-event-title"><a href="event-details.html">Future-Ready Skills & Workforce
-                                                    Transformation.</a></h5>
-                                            <div class="rs-event-btn">
-                                                <a class="rs-btn is-transparent" href="event-details.html">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                             <!-- if we need pagination -->
                             <div class="rs-event-pagination">
@@ -463,8 +387,25 @@
                         </div>
                     </div>
                 </div>
+                @else
+                <div class="row">
+                    <div class="col-12">
+                        <div class="upac-home-no-event">
+                            <i class="ri-calendar-event-line"></i>
+                            <p>Aucun événement prévu pour le moment.</p>
+                            <span>Revenez bientôt ou consultez nos <a href="{{ route('events', ['periode' => 'passes']) }}">événements passés</a>.</span>
+                        </div>
+                    </div>
+                </div>
+                @endif
             </div>
-        </section> --}}
+        </section>
+        <style>
+            .upac-home-no-event { text-align: center; padding: 50px 20px; background: var(--rs-white, #fff); border: 1px dashed var(--rs-border-primary, #ddd); border-radius: 15px; }
+            .upac-home-no-event i { font-size: 42px; color: var(--rs-theme-blue, #003A65); display: block; margin-bottom: 10px; }
+            .upac-home-no-event p { font-size: 20px; font-weight: 600; color: var(--rs-title-tertiary, #051435); margin-bottom: 6px; }
+            .upac-home-no-event a { color: var(--rs-theme-blue, #003A65); text-decoration: underline; }
+        </style>
         <!-- event area end -->
         
  
