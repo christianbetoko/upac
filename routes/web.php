@@ -33,6 +33,8 @@ Route::get('/communiques', CommuniquePage::class)->name('communiques');
 Route::get('/communiques/{slug}', CommuniqueDetailsPage::class)->name('communique-details');
 Route::get('/communiques/{slug}/telecharger', [CommuniqueController::class, 'download'])->name('communique-download');
 Route::get('/formations/{slug}', FilierePage::class)->name('filiere');
+Route::get('/newsletter/confirmer/{token}', \App\Livewire\NewsletterPage::class)->name('newsletter.confirm');
+Route::get('/newsletter/desinscription/{token}', \App\Livewire\NewsletterPage::class)->name('newsletter.unsubscribe');
 Route::get('/universite/{slug}', StaticPage::class)->name('page');
 Route::get('/formations/parcours/{slug}/brochure', [ProgramController::class, 'document'])->name('program-document');
 Route::get('/{subCategory}/{slug}', SinglePostPage::class)->name('single-post');

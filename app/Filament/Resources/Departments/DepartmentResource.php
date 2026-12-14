@@ -168,6 +168,45 @@ class DepartmentResource extends Resource
                                 ->itemLabel(fn (array $state) => $state['name'] ?? null),
                         ]),
 
+                    Tab::make('Photos')
+                        ->icon('heroicon-o-photo')
+                        ->badge(fn (?Department $record) => count($record?->gallery ?? []) ?: null)
+                        ->schema([
+                            Forms\Components\Repeater::make('gallery')
+                                ->label('Photos de la page de la filière')
+                                ->helperText('Chaque photo s\'affiche dans la section choisie : à côté de la présentation, en bandeau « cours & pratique », dans les débouchés ou dans la galerie. Tant qu\'une section n\'a pas de photo, des photos du campus s\'affichent à la place. L\'image de couverture (onglet Informations) sert de fond à l\'en-tête.')
+                                ->schema([
+                                    Forms\Components\FileUpload::make('image')
+                                        ->label('Photo')
+                                        ->image()
+                                        ->disk('public')
+                                        ->directory('departments/gallery')
+                                        ->imageEditor()
+                                        ->maxSize(4096)
+                                        ->required()
+                                        ->columnSpan(1),
+                                    \Filament\Schemas\Components\Group::make([
+                                        Forms\Components\Select::make('context')
+                                            ->label('Où l\'afficher ?')
+                                            ->options(Department::PHOTO_CONTEXTS)
+                                            ->default('vie')
+                                            ->native(false)
+                                            ->required(),
+                                        Forms\Components\TextInput::make('caption')
+                                            ->label('Légende')
+                                            ->placeholder('Ex : Travaux pratiques en laboratoire d\'anatomie')
+                                            ->maxLength(150),
+                                    ])->columnSpan(1),
+                                ])
+                                ->columns(2)
+                                ->grid(2)
+                                ->reorderable()
+                                ->collapsible()
+                                ->defaultItems(0)
+                                ->addActionLabel('Ajouter une photo')
+                                ->itemLabel(fn (array $state) => ($state['caption'] ?? null) ?: (Department::PHOTO_CONTEXTS[$state['context'] ?? ''] ?? 'Photo')),
+                        ]),
+
                     Tab::make('Admission & contact')
                         ->icon('heroicon-o-clipboard-document-check')
                         ->schema([

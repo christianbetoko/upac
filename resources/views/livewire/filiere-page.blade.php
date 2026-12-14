@@ -24,11 +24,24 @@
     ])->merge($programs->map(fn ($p) => '✔ ' . $p->label() . ($p->duration_years ? ' · ' . $p->duration_years . ' ans' : '') . ($p->credits ? ' · ' . $p->credits . ' crédits' : '')))
       ->push('$ ./candidater')
       ->filter()->values();
+    // Photos selon le contexte (admin > Départements > onglet Photos), avec photos du campus par défaut
+    $presentationPhotos = $department->photosOrDefault('presentation', 2);
+    $practicePhotos = $department->photosOrDefault('pratique', 3);
+    $careerPhoto = $department->photos('debouches')->first();
+    $heroPhoto = $department->image ? $department->coverUrl() : ($presentationPhotos->first()['url'] ?? null);
+    $galleryPhotos = $department->photos('vie');
+    $galleryIsCampus = false;
+    if ($galleryPhotos->isEmpty()) {
+        $galleryIsCampus = true;
+        $galleryPhotos = \App\Models\CampusLifePhoto::where('status', true)->whereNotNull('image_path')->latest()->take(8)->get()
+            ->map(fn ($p) => ['url' => asset('storage/' . $p->image_path), 'caption' => $p->title, 'context' => 'vie']);
+    }
     $nav = collect([
         'presentation' => 'Présentation',
         'parcours' => $programs->isNotEmpty() ? 'Parcours' : null,
         'programme' => $programs->isNotEmpty() ? 'Programme des cours' : null,
         'debouches' => $programs->isNotEmpty() ? 'Compétences & débouchés' : null,
+        'galerie' => $galleryPhotos->isNotEmpty() ? 'En images' : null,
         'admission' => 'Admission',
         'contact' => 'Contact',
     ])->filter();
@@ -38,6 +51,9 @@
 
     <!-- ============ HERO ============ -->
     <section class="upac-fil-hero">
+        @if($heroPhoto)
+        <div class="upac-fil-hero-photo" style="background-image: url('{{ $heroPhoto }}')" aria-hidden="true"></div>
+        @endif
         <canvas class="upac-fil-neural" data-neural aria-hidden="true"></canvas>
         <div class="upac-fil-hero-grid" aria-hidden="true"></div>
         <div class="container position-relative">
@@ -143,6 +159,17 @@
                     @if($department->content)
                         <div class="upac-fil-richtext upac-reveal">{!! $department->content !!}</div>
                     @endif
+                    @if($presentationPhotos->isNotEmpty())
+                    <div class="upac-fil-collage upac-reveal {{ $presentationPhotos->count() > 1 ? 'is-duo' : '' }}">
+                        @foreach($presentationPhotos as $photo)
+                        <figure>
+                            <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                            @if($photo['caption'])<figcaption>{{ $photo['caption'] }}</figcaption>@endif
+                        </figure>
+                        @endforeach
+                        <span class="upac-fil-collage-badge"><i class="{{ $department->icon ?: 'ri-graduation-cap-line' }}" aria-hidden="true"></i></span>
+                    </div>
+                    @endif
                 </div>
                 <div class="col-lg-7">
                     @if($highlights->isNotEmpty())
@@ -229,7 +256,26 @@
             </div>
         </div>
     </section>
+    @endif
 
+    @if($practicePhotos->isNotEmpty())
+    <!-- ============ EN PRATIQUE (photos) ============ -->
+    <section class="upac-fil-practice" aria-label="La formation en pratique">
+        <div class="upac-fil-practice-grid count-{{ $practicePhotos->count() }}">
+            @foreach($practicePhotos as $photo)
+            <figure class="upac-reveal" style="--d: {{ $loop->index * 110 }}ms">
+                <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                <figcaption>
+                    @if($loop->first)<span>En pratique</span>@endif
+                    {{ $photo['caption'] ?? $department->name }}
+                </figcaption>
+            </figure>
+            @endforeach
+        </div>
+    </section>
+    @endif
+
+    @if($programs->isNotEmpty())
     <!-- ============ PROGRAMME DES COURS ============ -->
     <section id="programme" class="upac-fil-section bg-primary"
              x-data="filiereExplorer(@js($explorer))"
@@ -381,6 +427,12 @@
                     <span class="upac-fil-eyebrow upac-reveal">Après la formation</span>
                     <h2 class="upac-fil-h2 upac-reveal">Ce que vous saurez faire, et où vous l'exercerez</h2>
                 </div>
+                @if($careerPhoto)
+                <figure class="upac-fil-career-photo upac-reveal">
+                    <img src="{{ $careerPhoto['url'] }}" alt="{{ $careerPhoto['caption'] ?? 'Débouchés' }}" loading="lazy">
+                    @if($careerPhoto['caption'])<figcaption><i class="ri-briefcase-4-line" aria-hidden="true"></i> {{ $careerPhoto['caption'] }}</figcaption>@endif
+                </figure>
+                @endif
                 @if($programs->count() > 1)
                 <div class="upac-fil-programs-switch mb-0" role="tablist">
                     @foreach($programs as $program)
@@ -438,6 +490,53 @@
             </div>
             @endforeach
         </div>
+    </section>
+    @endif
+
+    @if($galleryPhotos->isNotEmpty())
+    <!-- ============ EN IMAGES ============ -->
+    <section id="galerie" class="upac-fil-section upac-fil-gallery"
+             x-data="{ photos: @js($galleryPhotos->values()), open: null,
+                       show(i) { this.open = i; document.documentElement.style.overflow = 'hidden'; },
+                       close() { this.open = null; document.documentElement.style.overflow = ''; },
+                       move(step) { this.open = (this.open + step + this.photos.length) % this.photos.length; } }"
+             x-on:keydown.escape.window="open !== null && close()"
+             x-on:keydown.arrow-right.window="open !== null && move(1)"
+             x-on:keydown.arrow-left.window="open !== null && move(-1)">
+        <div class="container">
+            <div class="text-center mb-50">
+                <span class="upac-fil-eyebrow upac-reveal">{{ $galleryIsCampus ? 'Vie étudiante' : 'La filière en images' }}</span>
+                <h2 class="upac-fil-h2 upac-reveal">{{ $galleryIsCampus ? 'Le campus en images' : 'Au cœur de la filière' }}</h2>
+            </div>
+            <div class="upac-fil-mosaic count-{{ min($galleryPhotos->count(), 6) }}">
+                @foreach($galleryPhotos->take(6) as $photo)
+                <button type="button" class="upac-fil-mosaic-item upac-reveal" style="--d: {{ $loop->index * 70 }}ms" x-on:click="show({{ $loop->index }})" aria-label="Agrandir : {{ $photo['caption'] ?? 'photo ' . $loop->iteration }}">
+                    <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                    @if($photo['caption'])<span>{{ $photo['caption'] }}</span>@endif
+                    <i class="ri-zoom-in-line" aria-hidden="true"></i>
+                </button>
+                @endforeach
+            </div>
+        </div>
+
+        <template x-teleport="body">
+            <div class="upac-fil-lightbox" :class="{ 'is-open': open !== null }" :aria-hidden="open === null" x-on:click.self="close()" role="dialog" aria-modal="true" aria-label="Visionneuse de photos">
+                <button type="button" class="upac-fil-lb-close" x-on:click="close()" aria-label="Fermer"><i class="ri-close-line"></i></button>
+                <template x-if="photos.length > 1">
+                    <button type="button" class="upac-fil-lb-nav is-prev" x-on:click="move(-1)" aria-label="Photo précédente"><i class="ri-arrow-left-s-line"></i></button>
+                </template>
+                <figure>
+                    <img :src="open !== null ? photos[open].url : ''" :alt="open !== null ? (photos[open].caption || '') : ''">
+                    <figcaption>
+                        <span x-text="open !== null ? (photos[open].caption || '') : ''"></span>
+                        <small x-text="(open + 1) + ' / ' + photos.length"></small>
+                    </figcaption>
+                </figure>
+                <template x-if="photos.length > 1">
+                    <button type="button" class="upac-fil-lb-nav is-next" x-on:click="move(1)" aria-label="Photo suivante"><i class="ri-arrow-right-s-line"></i></button>
+                </template>
+            </div>
+        </template>
     </section>
     @endif
 
@@ -809,6 +908,86 @@
         .upac-reveal, .upac-fil-path-step { opacity: 1; transform: none; transition: none; }
         .upac-fil-marquee-track { animation: none; flex-wrap: wrap; width: auto; }
         .upac-fil-course, .upac-fil-skills li, .upac-fil-career { animation: none; }
+    }
+    /* Photos */
+    .upac-fil-hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .2; mix-blend-mode: luminosity; filter: saturate(.6); mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, #000 60%); -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, #000 60%); pointer-events: none; }
+    .upac-fil-collage { position: relative; display: grid; gap: 14px; margin-top: 34px; }
+    .upac-fil-collage.is-duo { grid-template-columns: 1.25fr 1fr; align-items: end; }
+    .upac-fil-collage figure { position: relative; margin: 0; overflow: hidden; border-radius: 22px; box-shadow: 0 30px 50px -34px rgba(0,31,56,.6); }
+    .upac-fil-collage figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+    .upac-fil-collage.is-duo figure:first-child img { aspect-ratio: 3 / 4; }
+    .upac-fil-collage.is-duo figure:last-child { margin-bottom: 40px; }
+    .upac-fil-collage figure:hover img { transform: scale(1.06); }
+    .upac-fil-collage figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 7px 12px; border-radius: 12px; background: rgba(0,31,56,.72); backdrop-filter: blur(6px); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+    .upac-fil-collage-badge { position: absolute; right: -8px; top: -16px; display: flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 28px; box-shadow: 0 14px 28px -14px rgba(0,0,0,.5); }
+
+    .upac-fil-practice { padding: 0; background: #001f38; }
+    .upac-fil-practice-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+    .upac-fil-practice-grid.count-1 { grid-template-columns: 1fr; }
+    .upac-fil-practice-grid.count-1 figure { height: 420px; }
+    .upac-fil-practice-grid.count-1 figcaption { left: max(26px, calc((100% - 1290px) / 2 + 12px)); font-size: 24px; }
+    .upac-fil-practice-grid.count-2 { grid-template-columns: 1.3fr 1fr; }
+    .upac-fil-practice figure { position: relative; margin: 0; height: 360px; overflow: hidden; }
+    .upac-fil-practice img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1), filter .6s; filter: saturate(.85); }
+    .upac-fil-practice figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,20,40,.85)); transition: opacity .5s; }
+    .upac-fil-practice figure:hover img { transform: scale(1.07); filter: saturate(1.05); }
+    .upac-fil-practice figcaption { position: absolute; left: 26px; right: 26px; bottom: 22px; z-index: 1; color: #fff; font-family: var(--rs-ff-title); font-size: 19px; font-weight: 600; line-height: 1.3; transform: translateY(6px); transition: transform .5s; }
+    .upac-fil-practice figure:hover figcaption { transform: none; }
+    .upac-fil-practice figcaption span { display: block; margin-bottom: 6px; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); }
+
+    .upac-fil-career-photo { position: relative; flex: 0 1 380px; margin: 0; overflow: hidden; border-radius: 20px; }
+    .upac-fil-career-photo img { display: block; width: 100%; height: 170px; object-fit: cover; }
+    .upac-fil-career-photo figcaption { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 13px; font-weight: 600; }
+    .upac-fil-career-photo figcaption i { color: var(--blue); }
+
+    .upac-fil-gallery { background: #fff; }
+    .upac-fil-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 14px; }
+    .upac-fil-mosaic-item { position: relative; padding: 0; border: 0; overflow: hidden; border-radius: 20px; background: #e9eef3; cursor: zoom-in; }
+    .upac-fil-mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+    .upac-fil-mosaic-item:hover img { transform: scale(1.07); }
+    .upac-fil-mosaic-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,20,40,.75)); opacity: .85; transition: opacity .4s; }
+    .upac-fil-mosaic-item > span { position: absolute; left: 16px; right: 50px; bottom: 14px; z-index: 1; color: #fff; font-size: 14px; font-weight: 600; text-align: left; line-height: 1.35; }
+    .upac-fil-mosaic-item > i { position: absolute; right: 14px; bottom: 12px; z-index: 1; display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 17px; transform: scale(.6); opacity: 0; transition: transform .35s, opacity .35s; }
+    .upac-fil-mosaic-item:hover > i, .upac-fil-mosaic-item:focus-visible > i { transform: none; opacity: 1; }
+    .upac-fil-mosaic.count-1 { grid-template-columns: 1fr; grid-auto-rows: 440px; }
+    .upac-fil-mosaic.count-2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 360px; }
+    .upac-fil-mosaic.count-3 { grid-template-columns: 2fr 1fr; }
+    .upac-fil-mosaic.count-3 .upac-fil-mosaic-item:first-child { grid-row: span 2; }
+    .upac-fil-mosaic.count-4 .upac-fil-mosaic-item:first-child,
+    .upac-fil-mosaic.count-5 .upac-fil-mosaic-item:first-child,
+    .upac-fil-mosaic.count-6 .upac-fil-mosaic-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .upac-fil-mosaic.count-4 .upac-fil-mosaic-item:nth-child(4) { grid-column: span 2; }
+    .upac-fil-mosaic.count-6 .upac-fil-mosaic-item:nth-child(6) { grid-column: span 2; }
+
+    .upac-fil-lightbox { position: fixed; inset: 0; z-index: 99999; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 30px 20px; background: rgba(0,12,24,.94); backdrop-filter: blur(6px); }
+    .upac-fil-lightbox.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+    .upac-fil-lightbox figure { margin: 0; max-width: min(1100px, 100%); }
+    .upac-fil-lightbox img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 14px; object-fit: contain; }
+    .upac-fil-lightbox figcaption { display: flex; justify-content: space-between; gap: 14px; margin-top: 14px; color: #fff; font-size: 15px; }
+    .upac-fil-lightbox figcaption small { color: rgba(255,255,255,.6); white-space: nowrap; }
+    .upac-fil-lb-close, .upac-fil-lb-nav { display: flex; flex: none; width: 50px; height: 50px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; transition: background .25s, color .25s; }
+    .upac-fil-lb-close:hover, .upac-fil-lb-nav:hover { background: var(--yellow); color: var(--ink); }
+    .upac-fil-lb-close { position: absolute; top: 18px; right: 18px; }
+
+    @media (max-width: 991px) {
+        .upac-fil-practice-grid { grid-template-columns: 1fr 1fr; }
+        .upac-fil-practice-grid.count-3 figure:first-child { grid-column: 1 / -1; }
+        .upac-fil-practice-grid.count-2 { grid-template-columns: 1fr 1fr; }
+        .upac-fil-practice figure { height: 280px; }
+        .upac-fil-mosaic, .upac-fil-mosaic.count-3, .upac-fil-mosaic.count-1 { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+        .upac-fil-mosaic .upac-fil-mosaic-item { grid-column: auto !important; grid-row: auto !important; }
+        .upac-fil-mosaic .upac-fil-mosaic-item:first-child { grid-column: 1 / -1 !important; grid-row: span 1 !important; }
+        .upac-fil-career-photo { flex-basis: 100%; }
+    }
+    @media (max-width: 575px) {
+        .upac-fil-practice-grid, .upac-fil-practice-grid.count-2 { grid-template-columns: 1fr; }
+        .upac-fil-practice figure, .upac-fil-practice-grid.count-1 figure { height: 230px; }
+        .upac-fil-mosaic, .upac-fil-mosaic.count-1, .upac-fil-mosaic.count-2, .upac-fil-mosaic.count-3 { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+        .upac-fil-collage-badge { width: 52px; height: 52px; font-size: 22px; right: 0; }
+        .upac-fil-lightbox { padding: 70px 10px 20px; gap: 4px; }
+        .upac-fil-lb-nav { position: absolute; bottom: 20px; }
+        .upac-fil-lb-nav.is-prev { left: 20px; }
+        .upac-fil-lb-nav.is-next { right: 20px; }
     }
 </style>
 

@@ -27,6 +27,13 @@
         </div>
     @endunless
 
+    <!-- Newsletter -->
+    <div class="container">
+        <div class="upac-ft-newsletter">
+            <livewire:components.newsletter-form variant="footer" source="footer" :key="'nl-footer'" />
+        </div>
+    </div>
+
     <div class="container">
         <div class="upac-ft-main">
             <div class="upac-ft-brand">
@@ -118,6 +125,7 @@
         .upac-ft a:hover { color: var(--yellow); }
 
         /* Appel à l'inscription */
+        .upac-ft-newsletter { padding-top: 60px; }
         .upac-ft-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 70px 0 60px; border-bottom: 1px solid rgba(255,255,255,.1); }
         .upac-ft-cta-badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 30px; background: rgba(255,255,255,.08); color: #fff; font-size: 13px; font-weight: 700; }
         .upac-ft-cta-badge span { width: 8px; height: 8px; border-radius: 50%; background: #3ee07f; box-shadow: 0 0 0 4px rgba(62,224,127,.2); }

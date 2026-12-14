@@ -112,10 +112,15 @@
                     </div>
                 @endif
             </div>
+
+            <div class="upac-blog-newsletter">
+                <livewire:components.newsletter-form variant="card" source="blog" :key="'nl-blog'" />
+            </div>
         </div>
     </main>
 
     <style>
+        .upac-blog-newsletter { margin-top: 70px; }
         .upac-blog-badge { position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 30px; background: var(--yellow); color: var(--navy); font-size: 12.5px; font-weight: 700; }
         .upac-blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
         .upac-blog-meta span { display: inline-flex; align-items: center; gap: 5px; }

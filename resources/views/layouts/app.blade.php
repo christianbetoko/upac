@@ -146,9 +146,9 @@
     <!-- preloader end -->
 
     <!-- cursor start -->
-    <div id="rs-mouse">
+    {{-- <div id="rs-mouse">
         <div id="cursor-ball"></div>
-    </div>
+    </div> --}}
 
     <!-- cursor end -->
     <livewire:components.header />
@@ -190,7 +190,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @livewireScripts
     @laravelPwa
-@pwaUpdateNotifier
+{{-- @pwaUpdateNotifier --}}
 @pwaInstallButton
     </body>
 </html>
