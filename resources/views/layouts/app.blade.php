@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/vendor/spacing.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/vendor/remixicon.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
+    @include('partials.upac-design')
     <style>
         #pre-load .upac-loader {
             position: absolute;

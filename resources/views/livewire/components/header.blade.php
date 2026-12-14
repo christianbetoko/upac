@@ -231,7 +231,7 @@
             font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: var(--rs-theme-red, #d7141a);
+            color: var(--rs-theme-red, var(--upac-red));
             border-top: 0;
         }
         .mean-container .mean-nav ul li.rs-menu-item > ul {

@@ -3,6 +3,8 @@
     <x-upac-hero kicker="Agenda" title="Nos événements" subtitle="..." :image="asset('...')" :crumbs="['Événements']">
         (contenu facultatif sous le sous-titre : chiffres, boutons...)
     </x-upac-hero>
+    Variantes : class="upac-hero--center" (texte centré), class="upac-hero--overlap" (cartes qui remontent dessus),
+    :wave="null" pour retirer la vague. Les styles de base sont dans partials/upac-design.
     Le titre accepte un mot mis en valeur : title="Nos <em>événements</em>" (HTML autorisé, à n'utiliser qu'avec du texte écrit dans le code).
 --}}
 @props([
@@ -11,7 +13,7 @@
     'subtitle' => null,
     'image' => null,
     'crumbs' => [],
-    'wave' => '#F6F4EE',
+    'wave' => 'var(--upac-cream)',
 ])
 
 <section {{ $attributes->merge(['class' => 'upac-hero']) }} wire:ignore>
@@ -41,37 +43,20 @@
             <div class="upac-hero-extra">{{ $slot }}</div>
         @endif
     </div>
-    <svg class="upac-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="fill: {{ $wave }}"><path d="M0 80V40C240 0 480 0 720 30s480 50 720 10v40z"/></svg>
+    @if($wave)
+        <svg class="upac-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="fill: {{ $wave }}"><path d="M0 80V40C240 0 480 0 720 30s480 50 720 10v40z"/></svg>
+    @endif
 </section>
 
 @once
 <style>
-    .upac-hero { --yellow: var(--rs-theme-yellow, #FDC72F); position: relative; overflow: hidden; padding: 170px 0 140px; color: #fff; background: #001f38; }
-    .upac-hero-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; animation: upac-hero-kenburns 18s ease-in-out infinite alternate; }
-    @keyframes upac-hero-kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate(-1%, -1%); } }
-    .upac-hero-shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0, 20, 45, .95) 0%, rgba(0, 40, 85, .84) 48%, rgba(0, 58, 101, .45) 100%); }
-    .upac-hero-ring { position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; border: 70px solid rgba(253, 199, 47, .09); pointer-events: none; }
-    .upac-hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; }
-    .upac-hero-crumbs { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; padding: 7px 16px; border-radius: 30px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(255,255,255,.65); animation: upac-hero-in .8s cubic-bezier(.2,.8,.2,1) both; }
-    .upac-hero-crumbs a { display: inline-flex; align-items: center; gap: 5px; color: rgba(255,255,255,.92); }
-    .upac-hero-crumbs a:hover { color: var(--yellow); }
-    .upac-hero-kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--yellow); animation: upac-hero-in .8s cubic-bezier(.2,.8,.2,1) .08s both; }
-    .upac-hero-kicker::before { content: ""; width: 34px; height: 2px; background: var(--yellow); }
-    .upac-hero-title { max-width: 900px; margin: 16px 0 18px; color: #fff; font-size: clamp(36px, 5vw, 64px); line-height: 1.08; text-wrap: balance; animation: upac-hero-in .8s cubic-bezier(.2,.8,.2,1) .14s both; }
-    .upac-hero-title em { font-style: italic; color: var(--yellow); }
-    .upac-hero-subtitle { max-width: 680px; margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: rgba(255,255,255,.8); animation: upac-hero-in .8s cubic-bezier(.2,.8,.2,1) .2s both; }
-    .upac-hero-extra { margin-top: 30px; animation: upac-hero-in .8s cubic-bezier(.2,.8,.2,1) .26s both; }
-    @keyframes upac-hero-in { from { opacity: 0; transform: translateY(22px); } }
-    @media (max-width: 767px) { .upac-hero { padding: 100px 0 110px; } }
-    @media (prefers-reduced-motion: reduce) { .upac-hero *, .upac-hero-bg { animation: none !important; } }
-
     /* Éléments partagés par les pages de liste (blog, événements, communiqués) */
     .upac-hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
     .upac-hero-stats span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 30px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); font-size: 14.5px; font-weight: 600; color: #fff; backdrop-filter: blur(6px); }
     .upac-hero-stats span strong { color: var(--yellow); font-size: 17px; }
     .upac-hero-stats i { color: var(--yellow); font-size: 17px; }
 
-    .upac-list { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --cream: #F6F4EE; --muted: #5f6b7a; padding: 70px 0 110px; background: var(--cream); }
+    .upac-list { --blue: var(--rs-theme-blue, var(--upac-blue)); --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --red: var(--upac-red); --navy: var(--upac-navy); --ink: var(--rs-title-tertiary, var(--upac-ink)); --cream: var(--upac-cream); --muted: var(--upac-muted); padding: 70px 0 110px; background: var(--cream); }
     .upac-list-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; padding: 14px; border-radius: 24px; background: #fff; box-shadow: 0 20px 50px -36px rgba(0,31,56,.5); }
     .upac-list-search { position: relative; flex: 1 1 320px; max-width: 460px; }
     .upac-list-search i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--blue); font-size: 19px; pointer-events: none; }

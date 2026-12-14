@@ -149,7 +149,7 @@
         .upac-com .upac-art-side { margin-top: -110px; position: sticky; }
         .upac-com-paper { position: relative; z-index: 2; margin-top: -110px; padding: clamp(26px, 5vw, 60px); border-radius: 30px; background: #fff; box-shadow: 0 40px 80px -50px rgba(0,31,56,.6); overflow: hidden; }
         .upac-com-paper::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--blue) 0 70%, var(--yellow) 70%); }
-        .upac-com-letterhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 24px; margin-bottom: 34px; border-bottom: 2px solid #edf1f6; }
+        .upac-com-letterhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 24px; margin-bottom: 34px; border-bottom: 2px solid var(--upac-mist); }
         .upac-com-brand { display: flex; align-items: center; gap: 14px; }
         .upac-com-brand img { flex: none; object-fit: contain; }
         .upac-com-brand strong { display: block; color: var(--ink); font-family: var(--rs-ff-title); font-size: 18px; line-height: 1.25; }
@@ -176,7 +176,7 @@
         .upac-com-dl .upac-com-dl-link:hover { color: var(--yellow); }
 
         .upac-com-list { margin: 0; padding: 0; list-style: none; }
-        .upac-com-list li + li { border-top: 1px solid #edf1f6; }
+        .upac-com-list li + li { border-top: 1px solid var(--upac-mist); }
         .upac-com-list a { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; color: var(--ink); }
         .upac-com-list-date { flex: none; display: grid; place-items: center; width: 48px; padding: 5px 0; border-radius: 12px; background: var(--cream); line-height: 1.1; }
         .upac-com-list-date b { font-size: 17px; } .upac-com-list-date small { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--blue); }

@@ -22,9 +22,9 @@
     .upac-countdown-value { display: block; font-family: var(--rs-ff-title); font-size: 30px; font-weight: 700; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
     .upac-countdown-label { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
     .upac-countdown.is-compact { gap: 6px; }
-    .upac-countdown.is-compact .upac-countdown-box { min-width: 0; flex: 1; padding: 10px 4px 8px; background: var(--rs-bg-primary, #F6F4EE); border-color: transparent; }
-    .upac-countdown.is-compact .upac-countdown-value { font-size: 22px; color: var(--rs-theme-blue, #003A65); }
-    .upac-countdown.is-compact .upac-countdown-label { color: var(--rs-text-secondary, #656565); font-size: 10px; }
+    .upac-countdown.is-compact .upac-countdown-box { min-width: 0; flex: 1; padding: 10px 4px 8px; background: var(--rs-bg-primary, var(--upac-cream)); border-color: transparent; }
+    .upac-countdown.is-compact .upac-countdown-value { font-size: 22px; color: var(--rs-theme-blue, var(--upac-blue)); }
+    .upac-countdown.is-compact .upac-countdown-label { color: var(--rs-text-secondary, var(--upac-muted)); font-size: 10px; }
     @media (max-width: 575px) { .upac-countdown-box { min-width: 0; flex: 1; } .upac-countdown-value { font-size: 24px; } }
 </style>
 <script>

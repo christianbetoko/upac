@@ -1,7 +1,7 @@
 {{-- Styles communs aux pages de détail : actualité, événement, communiqué. --}}
 <style>
     [x-cloak] { display: none !important; }
-    .upac-art { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --muted: #5f6b7a; --cream: #F6F4EE; background: var(--cream); }
+    .upac-art { --blue: var(--rs-theme-blue, var(--upac-blue)); --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --navy: var(--upac-navy); --ink: var(--rs-title-tertiary, var(--upac-ink)); --muted: var(--upac-muted); --cream: var(--upac-cream); background: var(--cream); }
 
     /* Barre de progression de lecture */
     .upac-art-progress { position: fixed; top: 0; left: 0; z-index: 9999; height: 4px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--yellow), #ffb300); pointer-events: none; }
@@ -19,7 +19,7 @@
     .upac-art-cover img { display: block; width: 100%; max-height: 560px; object-fit: cover; }
     .upac-art-cover figcaption { position: absolute; left: 18px; bottom: 18px; padding: 7px 14px; border-radius: 30px; background: rgba(0,31,56,.75); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 600; }
     .upac-art-card { margin-top: 30px; padding: clamp(26px, 4vw, 54px); border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -50px rgba(0,31,56,.5); }
-    .upac-art-lead { margin: 0 0 30px; padding-bottom: 28px; border-bottom: 1px solid #edf1f6; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; font-weight: 500; color: var(--ink); }
+    .upac-art-lead { margin: 0 0 30px; padding-bottom: 28px; border-bottom: 1px solid var(--upac-mist); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; font-weight: 500; color: var(--ink); }
 
     /* Contenu riche (éditeur de l'admin) */
     .upac-prose { color: #374456; font-size: 17.5px; line-height: 1.85; overflow-wrap: anywhere; }
@@ -41,7 +41,7 @@
     .upac-prose th { background: var(--cream); color: var(--ink); }
     .upac-prose hr { margin: 2em 0; border: 0; border-top: 1px solid #e3e9f0; }
 
-    .upac-art-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 36px; padding-top: 26px; border-top: 1px solid #edf1f6; }
+    .upac-art-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--upac-mist); }
     .upac-art-tag { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 30px; background: var(--cream); color: var(--blue); font-weight: 700; font-size: 14px; }
     .upac-art-tag:hover { background: var(--blue); color: #fff; }
 
@@ -66,7 +66,7 @@
     .upac-art-box { padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -42px rgba(0,31,56,.55); }
     .upac-art-box h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
     .upac-art-box h3 i { color: var(--blue); font-size: 18px; }
-    .upac-art-toc { margin: 0; padding: 0; list-style: none; border-left: 2px solid #edf1f6; }
+    .upac-art-toc { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--upac-mist); }
     .upac-art-toc a { display: block; margin-left: -2px; padding: 7px 0 7px 16px; border-left: 2px solid transparent; color: #4d5b6d; font-size: 14.5px; font-weight: 600; line-height: 1.45; transition: color .2s, border-color .2s; }
     .upac-art-toc a.is-sub { padding-left: 30px; font-weight: 500; font-size: 14px; }
     .upac-art-toc a:hover { color: var(--blue); }
@@ -79,14 +79,14 @@
 
     /* Partage */
     .upac-share { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .upac-share-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted, #5f6b7a); }
+    .upac-share-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted, var(--upac-muted)); }
     .upac-share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .upac-share-btns a, .upac-share-btns button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #F6F4EE; color: #003A65; font-size: 18px; transition: transform .25s, background-color .25s, color .25s; }
+    .upac-share-btns a, .upac-share-btns button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--upac-cream); color: var(--upac-blue); font-size: 18px; transition: transform .25s, background-color .25s, color .25s; }
     .upac-share-btns a:hover, .upac-share-btns button:hover { transform: translateY(-3px); color: #fff; }
     .upac-share-btns .is-fb:hover { background: #1877f2; } .upac-share-btns .is-wa:hover { background: #25d366; }
     .upac-share-btns .is-in:hover { background: #0a66c2; } .upac-share-btns .is-x:hover { background: #111; }
-    .upac-share-btns button:hover, .upac-share-btns button.is-done { background: #003A65; color: #FDC72F; }
-    .upac-share-toast { position: absolute; top: -38px; right: 0; padding: 6px 12px; border-radius: 10px; background: #001f38; color: #fff; font-size: 12.5px; font-weight: 600; }
+    .upac-share-btns button:hover, .upac-share-btns button.is-done { background: var(--upac-blue); color: var(--upac-yellow); }
+    .upac-share-toast { position: absolute; top: -38px; right: 0; padding: 6px 12px; border-radius: 10px; background: var(--upac-navy); color: #fff; font-size: 12.5px; font-weight: 600; }
 
     /* À lire aussi */
     .upac-art-more { padding: 90px 0 100px; background: #fff; }

@@ -51,7 +51,7 @@
         subtitle="Inscriptions, frais, filières, examens, vie sur le campus : trouvez rapidement l'information dont vous avez besoin."
         :image="asset('storage/pages/seed/bibliotheque.jpg')"
         :crumbs="['Foire aux questions']"
-        wave="#F6F4EE">
+        wave="var(--upac-cream)">
         @if($total)
             <label class="upac-faq-search">
                 <i class="ri-search-line" aria-hidden="true"></i>
@@ -189,7 +189,7 @@
 
 <style>
     [x-cloak] { display: none !important; }
-    .upac-faq { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --muted: #5f6b7a; --cream: #F6F4EE; }
+    .upac-faq { --blue: var(--rs-theme-blue, var(--upac-blue)); --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --navy: var(--upac-navy); --ink: var(--rs-title-tertiary, var(--upac-ink)); --muted: var(--upac-muted); --cream: var(--upac-cream); }
 
     /* Recherche dans l'en-tête */
     .upac-faq-search { position: relative; display: block; max-width: 640px; }

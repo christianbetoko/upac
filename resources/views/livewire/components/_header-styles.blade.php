@@ -3,12 +3,12 @@
        Navbar UPAC — barre supérieure, navigation, méga-menus
        ========================================================= */
     .upac-header {
-        --nav-blue: var(--rs-theme-blue, #003A65);
-        --nav-navy: #001f38;
-        --nav-yellow: var(--rs-theme-yellow, #FDC72F);
-        --nav-red: #d7141a;
+        --nav-blue: var(--rs-theme-blue, var(--upac-blue));
+        --nav-navy: var(--upac-navy);
+        --nav-yellow: var(--rs-theme-yellow, var(--upac-yellow));
+        --nav-red: var(--upac-red);
         --nav-ink: #0b1b33;
-        --nav-cream: var(--rs-bg-primary, #F6F4EE);
+        --nav-cream: var(--rs-bg-primary, var(--upac-cream));
         --nav-gutter: max(20px, calc((100% - 1320px) / 2));
         position: relative;
         z-index: 100;
@@ -17,7 +17,7 @@
     /* ---------- Barre supérieure ---------- */
     .upac-topbar {
         position: relative;
-        background: linear-gradient(90deg, var(--nav-navy), var(--nav-blue) 55%, #0b5a94);
+        background: linear-gradient(90deg, var(--nav-navy), var(--nav-blue) 55%, var(--upac-blue-2));
         color: rgba(255, 255, 255, .82);
         font-size: 13.5px;
     }
@@ -457,17 +457,17 @@
         gap: 8px;
         padding: 12px 10px;
         border-radius: 14px;
-        background: var(--rs-bg-primary, #F6F4EE);
-        color: var(--rs-theme-blue, #003A65);
+        background: var(--rs-bg-primary, var(--upac-cream));
+        color: var(--rs-theme-blue, var(--upac-blue));
         font-size: 14px;
         font-weight: 700;
     }
     .upac-offcanvas-quick a.is-primary {
         grid-column: 1 / -1;
-        background: var(--rs-theme-blue, #003A65);
+        background: var(--rs-theme-blue, var(--upac-blue));
         color: #fff;
     }
-    .upac-offcanvas-quick a.is-primary i { color: var(--rs-theme-yellow, #FDC72F); }
+    .upac-offcanvas-quick a.is-primary i { color: var(--rs-theme-yellow, var(--upac-yellow)); }
 
     @media (prefers-reduced-motion: reduce) {
         .upac-header *, .upac-header *::before, .upac-header *::after { transition-duration: .01ms !important; }

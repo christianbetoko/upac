@@ -8,7 +8,7 @@
             subtitle="Constituez votre dossier en ligne en une quinzaine de minutes, réglez les frais d'inscription en toute sécurité et suivez votre candidature par email."
             :image="asset('storage/pages/seed/amphitheatre.jpg')"
             :crumbs="['Admission']"
-            wave="#f4f7fb">
+            wave="var(--upac-mist)">
             <div class="upac-hero-stats">
                 <span><i class="ri-computer-line"></i>Dossier 100 % en ligne</span>
                 <span><i class="ri-wallet-3-line"></i>Frais d'inscription : <strong>{{ $fee }}</strong></span>
@@ -594,14 +594,14 @@
 
         <style>
             .upac-admission {
-                --admission-blue: var(--rs-theme-blue, #003a65);
+                --admission-blue: var(--rs-theme-blue, var(--upac-blue));
                 --admission-ink: #1d2c43;
                 --admission-muted: #69778c;
                 --admission-border: #e2e8f0;
             }
 
             .upac-admission .rs-scholarships-area {
-                background: #f4f7fb;
+                background: var(--upac-mist);
             }
 
             .upac-admission .rs-contact-three .rs-contact-form-wrapper {
@@ -615,7 +615,7 @@
             .upac-admission__form-intro {
                 margin-bottom: 30px;
                 padding: 0 0 24px;
-                border-bottom: 1px solid #edf1f6;
+                border-bottom: 1px solid var(--upac-mist);
             }
 
             .upac-admission__eyebrow {
@@ -754,7 +754,7 @@
                 overflow: hidden;
                 border: 4px solid #fff;
                 border-radius: 50%;
-                background: #eef3f8;
+                background: var(--upac-mist);
                 box-shadow: 0 0 0 1px #dce4ee, 0 8px 22px rgba(25, 45, 70, .12);
             }
 
@@ -807,7 +807,7 @@
             .upac-admission__form .rs-contact-btn {
                 margin-top: 26px;
                 padding-top: 22px;
-                border-top: 1px solid #edf1f6;
+                border-top: 1px solid var(--upac-mist);
             }
 
             .upac-admission__form .rs-contact-btn .rs-btn {
@@ -885,11 +885,11 @@
             .upac-pay-mode:hover { border-color: #b9c9db; }
             .upac-pay-mode.is-active { border-color: var(--admission-blue); background: #f5f9fd; box-shadow: 0 0 0 4px rgba(0,58,101,.08); }
             .upac-pay-mode input, .upac-pay-method input { position: absolute; opacity: 0; pointer-events: none; }
-            .upac-pay-mode-icon { flex: none; display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: #eef3f8; color: var(--admission-blue); font-size: 23px; transition: background-color .25s, color .25s; }
-            .upac-pay-mode.is-active .upac-pay-mode-icon { background: var(--admission-blue); color: #FDC72F; }
+            .upac-pay-mode-icon { flex: none; display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: var(--upac-mist); color: var(--admission-blue); font-size: 23px; transition: background-color .25s, color .25s; }
+            .upac-pay-mode.is-active .upac-pay-mode-icon { background: var(--admission-blue); color: var(--upac-yellow); }
             .upac-pay-mode-text strong { display: block; color: var(--admission-ink); font-size: 16px; }
             .upac-pay-mode-text small { display: block; margin-top: 3px; color: var(--admission-muted); font-size: 13.5px; line-height: 1.5; }
-            .upac-pay-mode-badge { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 20px; background: #FDC72F; color: #001f38; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+            .upac-pay-mode-badge { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 20px; background: var(--upac-yellow); color: var(--upac-navy); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
             .upac-pay-box { margin-bottom: 26px; padding: 20px; border-radius: 16px; background: #f6f8fb; }
             .upac-pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
             .upac-pay-method { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--admission-border); border-radius: 14px; background: #fff; cursor: pointer; transition: border-color .25s, box-shadow .25s; }
@@ -899,7 +899,7 @@
             .upac-pay-method.is-active { border-color: var(--admission-blue); box-shadow: 0 0 0 3px rgba(0,58,101,.1); }
             .upac-pay-phone { margin-top: 16px; }
             .upac-pay-phone label { display: block; margin-bottom: 8px; color: var(--admission-ink); font-size: 14px; font-weight: 600; }
-            .upac-pay-phone label span { color: #d7141a; }
+            .upac-pay-phone label span { color: var(--upac-red); }
             .upac-pay-phone-field { position: relative; }
             .upac-pay-phone-field i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--admission-blue); }
             .upac-pay-phone-field input { width: 100%; height: 50px; padding: 0 14px 0 40px; border: 1px solid var(--admission-border); border-radius: 10px; background: #fff; }
@@ -912,10 +912,10 @@
             /* ---- Écran de suivi du dossier ---- */
             .upac-dossier { animation: upac-dossier-in .6s cubic-bezier(.2,.8,.2,1) both; }
             @keyframes upac-dossier-in { from { opacity: 0; transform: translateY(16px); } }
-            .upac-dossier-head { text-align: center; padding-bottom: 26px; border-bottom: 1px solid #edf1f6; }
+            .upac-dossier-head { text-align: center; padding-bottom: 26px; border-bottom: 1px solid var(--upac-mist); }
             .upac-dossier-icon { display: inline-flex; width: 86px; height: 86px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 50%; font-size: 40px; }
-            .upac-dossier-icon.is-ok { background: rgba(21,166,86,.12); color: #15A656; box-shadow: 0 0 0 10px rgba(21,166,86,.06); }
-            .upac-dossier-icon.is-sent { background: #eef3f8; color: var(--admission-blue); box-shadow: 0 0 0 10px rgba(0,58,101,.04); }
+            .upac-dossier-icon.is-ok { background: rgba(21,166,86,.12); color: var(--upac-green); box-shadow: 0 0 0 10px rgba(21,166,86,.06); }
+            .upac-dossier-icon.is-sent { background: var(--upac-mist); color: var(--admission-blue); box-shadow: 0 0 0 10px rgba(0,58,101,.04); }
             .upac-dossier-icon.is-warn { background: #fff4d6; color: #b7860a; }
             .upac-dossier-head .upac-admission__eyebrow { display: block; }
             .upac-dossier-head h2 { margin: 6px 0 10px; color: var(--admission-ink); font-size: clamp(24px, 3vw, 30px); }
@@ -929,8 +929,8 @@
             .upac-dossier-pay.is-failed { background: #fdeeee; border-color: #f5c6c7; }
             .upac-dossier-status { display: flex; align-items: flex-start; gap: 14px; }
             .upac-dossier-status > i { flex: none; font-size: 30px; color: #b7860a; }
-            .upac-dossier-pay.is-paid .upac-dossier-status > i { color: #15A656; }
-            .upac-dossier-pay.is-failed .upac-dossier-status > i { color: #d7141a; }
+            .upac-dossier-pay.is-paid .upac-dossier-status > i { color: var(--upac-green); }
+            .upac-dossier-pay.is-failed .upac-dossier-status > i { color: var(--upac-red); }
             .upac-dossier-status strong { display: block; margin-bottom: 3px; color: var(--admission-ink); font-size: 17px; }
             .upac-dossier-status span { display: block; color: #4d5b6d; font-size: 14px; line-height: 1.55; }
             .upac-dossier-spinner { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(0,58,101,.15); border-top-color: var(--admission-blue); animation: upac-dossier-spin .9s linear infinite; }
@@ -939,7 +939,7 @@
             .upac-dossier-form .upac-pay-box { background: #fff; margin-bottom: 14px; }
             .upac-dossier-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
             .upac-dossier-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border: 0; border-radius: 50px; background: var(--admission-blue); color: #fff; font-weight: 700; transition: background-color .25s, color .25s; }
-            .upac-dossier-btn:hover { background: #FDC72F; color: #001f38; }
+            .upac-dossier-btn:hover { background: var(--upac-yellow); color: var(--upac-navy); }
             .upac-dossier-btn.is-ghost { background: #fff; color: var(--admission-blue); border: 1px solid #d6e0ea; }
             .upac-dossier-btn.is-pay { width: 100%; padding: 16px; font-size: 16px; }
             .upac-dossier-btn:disabled { opacity: .7; }
@@ -953,7 +953,7 @@
             }
 
             /* =========== Refonte 2026 : en-tête, étapes, colonne latérale, FAQ =========== */
-            .upac-admission { background: #f4f7fb; }
+            .upac-admission { background: var(--upac-mist); }
             .upac-admission .upac-hero { padding-bottom: 190px; }
 
             /* Étapes, posées à cheval sur l'en-tête */
@@ -965,8 +965,8 @@
             .upac-adm-steps li::after { content: ""; position: absolute; top: 50%; right: -12px; width: 8px; height: 8px; border-top: 2px solid #c9d6e3; border-right: 2px solid #c9d6e3; transform: translateY(-50%) rotate(45deg); }
             .upac-adm-steps li:last-child::after { display: none; }
             .upac-adm-step-num { position: absolute; top: 18px; right: 20px; font-family: var(--rs-ff-title); font-size: 34px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px #c9d6e3; }
-            .upac-adm-steps li > i { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 16px; background: var(--admission-blue); color: #FDC72F; font-size: 24px; }
-            .upac-adm-steps li:nth-child(3) > i { background: #FDC72F; color: #001f38; }
+            .upac-adm-steps li > i { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 16px; background: var(--admission-blue); color: var(--upac-yellow); font-size: 24px; }
+            .upac-adm-steps li:nth-child(3) > i { background: var(--upac-yellow); color: var(--upac-navy); }
             .upac-adm-steps strong { display: block; color: var(--admission-ink); font-size: 17px; }
             .upac-adm-steps small { display: block; margin-top: 4px; color: var(--admission-muted); font-size: 13.5px; line-height: 1.5; }
 
@@ -980,22 +980,22 @@
             /* Colonne latérale */
             .upac-adm-side { position: sticky; top: 110px; display: grid; gap: 18px; }
             .upac-adm-card { padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -40px rgba(0,31,56,.5); }
-            .upac-adm-progress-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid #edf1f6; }
-            .upac-adm-ring { --p: 0; flex: none; position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(#15A656 calc(var(--p) * 1%), #e8eef5 0); transition: background .5s; }
+            .upac-adm-progress-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--upac-mist); }
+            .upac-adm-ring { --p: 0; flex: none; position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(var(--upac-green) calc(var(--p) * 1%), #e8eef5 0); transition: background .5s; }
             .upac-adm-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
             .upac-adm-ring span { position: relative; font-family: var(--rs-ff-title); font-size: 18px; font-weight: 700; color: var(--admission-ink); }
             .upac-adm-progress-head strong { display: block; color: var(--admission-ink); font-size: 18px; }
             .upac-adm-progress-head small { display: block; color: var(--admission-muted); font-size: 13.5px; }
             .upac-adm-progress ul { margin: 0; padding: 0; list-style: none; }
             .upac-adm-progress button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: 12px; background: none; text-align: left; color: var(--admission-ink); font-size: 14.5px; font-weight: 600; transition: background-color .2s; }
-            .upac-adm-progress button:hover { background: #f4f7fb; }
+            .upac-adm-progress button:hover { background: var(--upac-mist); }
             .upac-adm-progress button i { font-size: 19px; color: #c2cfdc; transition: color .3s, transform .3s; }
-            .upac-adm-progress button.is-done i { color: #15A656; transform: scale(1.1); }
+            .upac-adm-progress button.is-done i { color: var(--upac-green); transform: scale(1.1); }
             .upac-adm-progress button small { margin-left: auto; color: var(--admission-muted); font-size: 12.5px; font-weight: 600; }
             .upac-adm-progress button.is-optional span { color: var(--admission-muted); }
 
-            .upac-adm-fee { position: relative; overflow: hidden; background: radial-gradient(400px 220px at 100% 0%, rgba(253,199,47,.25), transparent 60%), linear-gradient(140deg, #001f38, #003A65); color: #fff; }
-            .upac-adm-fee-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #FDC72F; }
+            .upac-adm-fee { position: relative; overflow: hidden; background: radial-gradient(400px 220px at 100% 0%, rgba(253,199,47,.25), transparent 60%), linear-gradient(140deg, var(--upac-navy), var(--upac-blue)); color: #fff; }
+            .upac-adm-fee-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--upac-yellow); }
             .upac-adm-fee-amount { display: block; margin: 6px 0 8px; font-family: var(--rs-ff-title); font-size: 46px; line-height: 1; color: #fff; }
             .upac-adm-fee p { margin: 0 0 16px; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.6; }
             .upac-adm-fee-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -1006,7 +1006,7 @@
             .upac-adm-docs h3 i { color: var(--admission-blue); }
             .upac-adm-docs ul { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 9px; }
             .upac-adm-docs li { display: flex; align-items: center; gap: 9px; color: #3c4a5c; font-size: 14.5px; }
-            .upac-adm-docs li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 6px; background: #eef3f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23003A65' d='M10 15.17 19.19 6l1.42 1.41L10 18 3.39 11.39 4.8 9.98z'/%3E%3C/svg%3E") center / 13px no-repeat; }
+            .upac-adm-docs li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--upac-mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23003A65' d='M10 15.17 19.19 6l1.42 1.41L10 18 3.39 11.39 4.8 9.98z'/%3E%3C/svg%3E") center / 13px no-repeat; }
             .upac-adm-docs small { display: block; color: var(--admission-muted); font-size: 12.5px; line-height: 1.55; }
 
             .upac-adm-help-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -1016,22 +1016,22 @@
             .upac-adm-help > a { display: flex; align-items: center; gap: 8px; padding: 7px 0; color: #3c4a5c; font-size: 14.5px; font-weight: 600; word-break: break-word; }
             .upac-adm-help > a i { color: var(--admission-blue); }
             .upac-adm-help > a:hover { color: var(--admission-blue); }
-            .upac-adm-help > a.upac-adm-help-btn { justify-content: center; margin-top: 10px; padding: 13px; border-radius: 50px; background: #f4f7fb; color: var(--admission-blue); transition: background-color .25s, color .25s; }
+            .upac-adm-help > a.upac-adm-help-btn { justify-content: center; margin-top: 10px; padding: 13px; border-radius: 50px; background: var(--upac-mist); color: var(--admission-blue); transition: background-color .25s, color .25s; }
             .upac-adm-help > a.upac-adm-help-btn:hover { background: var(--admission-blue); color: #fff; }
-            .upac-adm-help > a.upac-adm-help-btn:hover i { color: #FDC72F; }
+            .upac-adm-help > a.upac-adm-help-btn:hover i { color: var(--upac-yellow); }
 
             /* FAQ */
             .upac-adm-faq { padding: 0 0 110px; }
             .upac-adm-faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; padding: 50px; border-radius: 30px; background: #fff; box-shadow: 0 40px 80px -60px rgba(0,31,56,.5); }
             .upac-adm-faq h2 { margin: 8px 0 12px; font-size: clamp(26px, 3vw, 36px); color: var(--admission-ink); }
             .upac-adm-faq-grid > div:first-child p { color: var(--admission-muted); }
-            .upac-adm-faq-grid > div:first-child a { font-weight: 700; color: var(--admission-blue); border-bottom: 2px solid #FDC72F; }
+            .upac-adm-faq-grid > div:first-child a { font-weight: 700; color: var(--admission-blue); border-bottom: 2px solid var(--upac-yellow); }
             .upac-adm-faq-list { display: grid; gap: 10px; }
             .upac-adm-faq details { border: 1px solid #e8eef5; border-radius: 16px; background: #fbfcfe; transition: background-color .25s, border-color .25s; }
             .upac-adm-faq details[open] { background: #fff; border-color: #cfdbe7; box-shadow: 0 16px 30px -26px rgba(0,31,56,.5); }
             .upac-adm-faq summary { position: relative; padding: 18px 52px 18px 20px; list-style: none; cursor: pointer; color: var(--admission-ink); font-weight: 700; font-size: 15.5px; }
             .upac-adm-faq summary::-webkit-details-marker { display: none; }
-            .upac-adm-faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eef3f8; color: var(--admission-blue); font-size: 18px; transform: translateY(-50%); transition: transform .3s, background-color .3s, color .3s; }
+            .upac-adm-faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--upac-mist); color: var(--admission-blue); font-size: 18px; transform: translateY(-50%); transition: transform .3s, background-color .3s, color .3s; }
             .upac-adm-faq details[open] summary::after { content: "–"; background: var(--admission-blue); color: #fff; }
             .upac-adm-faq details p { margin: 0; padding: 0 20px 18px; color: #4d5b6d; font-size: 14.5px; line-height: 1.7; }
 

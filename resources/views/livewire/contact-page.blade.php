@@ -8,17 +8,13 @@
     <main>
 
         {{-- ============ EN-TÊTE ============ --}}
-        <section class="upac-ct-hero" wire:ignore>
-            <div class="upac-ct-hero-bg" style="background-image: url('{{ asset('storage/pages/seed/facade-upac.jpg') }}')"></div>
-            <div class="container">
-                <nav class="upac-ct-crumbs upac-reveal" aria-label="Fil d'Ariane">
-                    <a href="{{ route('home') }}">Accueil</a><i class="ri-arrow-right-s-line" aria-hidden="true"></i><span>Contact</span>
-                </nav>
-                <span class="upac-ct-kicker upac-reveal" style="--d: 80ms">Contact</span>
-                <h1 class="upac-reveal" style="--d: 140ms">Parlons de <em>votre projet</em></h1>
-                <p class="upac-reveal" style="--d: 200ms">Une question sur nos formations, l'admission ou la vie à l'UPAC ? Notre équipe vous répond.</p>
-            </div>
-        </section>
+        <x-upac-hero
+            class="upac-hero--center upac-hero--overlap"
+            kicker="Contact"
+            title="Parlons de <em>votre projet</em>"
+            subtitle="Une question sur nos formations, l'admission ou la vie à l'UPAC ? Notre équipe vous répond."
+            :image="asset('storage/pages/seed/facade-upac.jpg')"
+            :crumbs="['Contact']" />
 
         {{-- ============ MOYENS DE CONTACT ============ --}}
         <div class="upac-ct-cards-wrap" wire:ignore>
@@ -166,25 +162,12 @@
     </main>
 
     <style>
-        .upac-ct { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --cream: #F6F4EE; --muted: #5f6b7a; overflow-x: clip; }
+        .upac-ct { --blue: var(--rs-theme-blue, var(--upac-blue)); --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --red: var(--upac-red); --navy: var(--upac-navy); --ink: var(--rs-title-tertiary, var(--upac-ink)); --cream: var(--upac-cream); --muted: var(--upac-muted); overflow-x: clip; }
         .upac-ct .upac-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
         .upac-ct .upac-reveal.is-visible { opacity: 1; transform: none; }
         .upac-ct #contact-form { scroll-margin-top: 120px; }
 
         /* En-tête */
-        .upac-ct-hero { position: relative; overflow: hidden; padding: 150px 0 190px; background: var(--navy); color: #fff; text-align: center; }
-        .upac-ct-hero-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; opacity: .3; animation: upac-ct-zoom 20s ease-in-out infinite alternate; }
-        .upac-ct-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,58,101,.35), transparent 60%), linear-gradient(180deg, rgba(0,31,56,.4), var(--navy)); }
-        .upac-ct-hero .container { position: relative; z-index: 1; }
-        @keyframes upac-ct-zoom { to { transform: scale(1.08); } }
-        .upac-ct-crumbs { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 26px; padding: 8px 16px; border-radius: 30px; background: rgba(255,255,255,.08); font-size: 14px; color: rgba(255,255,255,.7); }
-        .upac-ct-crumbs a { color: #fff; }
-        .upac-ct-crumbs a:hover { color: var(--yellow); }
-        .upac-ct-kicker { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--yellow); }
-        .upac-ct-kicker::before, .upac-ct-kicker::after { content: ""; width: 30px; height: 2px; background: var(--yellow); }
-        .upac-ct-hero h1 { margin: 16px auto 18px; max-width: 760px; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.08; color: #fff; }
-        .upac-ct-hero h1 em { color: var(--yellow); }
-        .upac-ct-hero p { max-width: 600px; margin: 0 auto; font-size: 18px; color: rgba(255,255,255,.75); }
 
         /* Moyens de contact */
         .upac-ct-cards-wrap { position: relative; z-index: 2; margin-top: -120px; }
@@ -273,7 +256,6 @@
             .upac-ct-aside { position: static; }
         }
         @media (max-width: 767px) {
-            .upac-ct-hero { padding: 90px 0 150px; }
             .upac-ct-cards-wrap { margin-top: -100px; }
             .upac-ct-cards { grid-template-columns: 1fr; gap: 14px; }
             .upac-ct-card { padding: 24px; }
@@ -286,7 +268,6 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .upac-ct .upac-reveal { opacity: 1; transform: none; transition: none; }
-            .upac-ct-hero-bg { animation: none; }
         }
     </style>
 

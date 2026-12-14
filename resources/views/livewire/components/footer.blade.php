@@ -117,7 +117,7 @@
     </div>
 
     <style>
-        .upac-ft { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --navy: #001f38; position: relative; overflow: hidden; background: var(--navy); color: rgba(255,255,255,.7); }
+        .upac-ft { --blue: var(--rs-theme-blue, var(--upac-blue)); --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --red: var(--upac-red); --navy: var(--upac-navy); position: relative; overflow: hidden; background: var(--navy); color: rgba(255,255,255,.7); }
         .upac-ft::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--blue) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--red) 66.6%); z-index: 2; }
         .upac-ft::after { content: ""; position: absolute; width: 700px; height: 700px; right: -260px; top: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(0,94,160,.4), transparent 65%); pointer-events: none; }
         .upac-ft .container { position: relative; z-index: 1; }

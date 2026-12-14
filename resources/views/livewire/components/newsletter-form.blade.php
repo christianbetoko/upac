@@ -51,19 +51,19 @@
 
     @once
     <style>
-        .upac-nl { --yellow: var(--rs-theme-yellow, #FDC72F); --blue: var(--rs-theme-blue, #003A65); display: grid; grid-template-columns: 1fr minmax(320px, 470px); align-items: center; gap: 28px 40px; }
+        .upac-nl { --yellow: var(--rs-theme-yellow, var(--upac-yellow)); --blue: var(--rs-theme-blue, var(--upac-blue)); display: grid; grid-template-columns: 1fr minmax(320px, 470px); align-items: center; gap: 28px 40px; }
         .upac-nl-text { display: flex; align-items: center; gap: 20px; }
-        .upac-nl-icon { flex: none; display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 20px; background: var(--yellow); color: #001f38; font-size: 30px; box-shadow: 0 16px 30px -14px rgba(253,199,47,.7); }
+        .upac-nl-icon { flex: none; display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 20px; background: var(--yellow); color: var(--upac-navy); font-size: 30px; box-shadow: 0 16px 30px -14px rgba(253,199,47,.7); }
         .upac-nl h3 { margin: 0 0 6px; font-size: clamp(20px, 2vw, 25px); line-height: 1.25; }
         .upac-nl p { margin: 0; font-size: 15px; line-height: 1.6; }
         .upac-nl-field { position: relative; display: flex; align-items: center; padding: 6px; border-radius: 60px; background: #fff; box-shadow: 0 18px 40px -26px rgba(0,0,0,.6); transition: box-shadow .25s; }
         .upac-nl-field:focus-within { box-shadow: 0 0 0 4px rgba(253,199,47,.45); }
         .upac-nl-field.has-error { box-shadow: 0 0 0 3px rgba(215,20,26,.55); }
         .upac-nl-field > i { padding: 0 6px 0 14px; color: var(--blue); font-size: 19px; }
-        .upac-nl-field input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; font-size: 15.5px; color: #051435; }
+        .upac-nl-field input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; font-size: 15.5px; color: var(--upac-ink); }
         .upac-nl-field input:focus { outline: none; }
         .upac-nl-field button { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border: 0; border-radius: 50px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; transition: background-color .3s, color .3s; }
-        .upac-nl-field button:hover { background: var(--yellow); color: #001f38; }
+        .upac-nl-field button:hover { background: var(--yellow); color: var(--upac-navy); }
         .upac-nl-field button:disabled { opacity: .7; }
         .upac-nl-spin { display: inline-block; animation: upac-nl-spin .8s linear infinite; }
         @keyframes upac-nl-spin { to { transform: rotate(360deg); } }
@@ -86,10 +86,10 @@
         .upac-nl.is-footer .upac-nl-done button { background: rgba(255,255,255,.1); color: #fff; }
 
         /* Variante carte (fond bleu, dans les pages) */
-        .upac-nl.is-card { position: relative; overflow: hidden; padding: 40px 44px; border-radius: 30px; background: radial-gradient(600px 300px at 100% 0%, rgba(253,199,47,.22), transparent 60%), linear-gradient(130deg, #001f38, #003A65); color: #fff; }
+        .upac-nl.is-card { position: relative; overflow: hidden; padding: 40px 44px; border-radius: 30px; background: radial-gradient(600px 300px at 100% 0%, rgba(253,199,47,.22), transparent 60%), linear-gradient(130deg, var(--upac-navy), var(--upac-blue)); color: #fff; }
         .upac-nl.is-card h3 { color: #fff; }
         .upac-nl.is-card p, .upac-nl.is-card .upac-nl-note { color: rgba(255,255,255,.72); }
-        .upac-nl.is-card .upac-nl-field button { background: var(--yellow); color: #001f38; }
+        .upac-nl.is-card .upac-nl-field button { background: var(--yellow); color: var(--upac-navy); }
         .upac-nl.is-card .upac-nl-field button:hover { background: #fff; }
         .upac-nl.is-card .upac-nl-done { background: rgba(255,255,255,.1); }
         .upac-nl.is-card .upac-nl-done span { color: rgba(255,255,255,.75); }

@@ -61,9 +61,9 @@
     .upac-doc-viewer { background: #fff; border-radius: 15px; overflow: hidden; border: 1px solid var(--rs-border-primary, #e5e5e5); box-shadow: 0 20px 50px -25px rgba(0, 58, 101, .35); }
     .upac-doc-viewer:fullscreen { border-radius: 0; display: flex; flex-direction: column; }
     .upac-doc-viewer:fullscreen .upac-doc-pages { max-height: none; flex: 1; }
-    .upac-doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; background: var(--rs-theme-blue, #003A65); color: #fff; flex-wrap: wrap; }
+    .upac-doc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; background: var(--rs-theme-blue, var(--upac-blue)); color: #fff; flex-wrap: wrap; }
     .upac-doc-title { font-weight: 600; display: flex; align-items: center; gap: 10px; line-height: 1.3; }
-    .upac-doc-title > i { font-size: 22px; color: var(--rs-theme-yellow, #FDC72F); }
+    .upac-doc-title > i { font-size: 22px; color: var(--rs-theme-yellow, var(--upac-yellow)); }
     .upac-doc-pages-count { font-weight: 400; opacity: .8; font-size: 14px; }
     .upac-doc-filename { display: block; font-weight: 400; opacity: .7; font-size: 12px; }
     .upac-doc-tools { display: flex; align-items: center; gap: 6px; }
