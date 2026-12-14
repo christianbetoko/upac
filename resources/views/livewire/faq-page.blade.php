@@ -1,528 +1,298 @@
-<main>
-    <!-- breadcrumb area start -->
-    <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-        <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{ asset('assets/upacvue.jpg') }}"></div>
-        <div class="rs-breadcrumb-shape">
-            <img src="{{ asset('assets/images/shape/arrow-shape-two.webp') }}" alt="image">
-        </div>
-        <div class="container-fluid g-0">
-            <div class="row">
-                <div class="col-xl-6 col-lg-10">
-                    <div class="rs-breadcrumb-wrapper">
-                        <div class="rs-breadcrumb-menu">
-                            <nav>
-                                <ul>
-                                    <li class="rs-breadcumb-item">
-                                        <a href="{{ route('home') }}">Accueil</a>
-                                        <span class="rs-breadcrumb-icon">
-                                            <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z"></path>
-                                            </svg>
-                                        </span>
-                                    </li>
-                                    <li class="rs-breadcumb-item">Foire aux Questions (FAQ)</li>
-                                </ul>
-                            </nav>
-                        </div>
-                        <div class="rs-breadcrumb-title-wrapper">
-                            <h1 class="rs-breadcrumb-title">Foire aux Questions (FAQ)</h1>
-                            <span class="rs-breadcrumb-line"></span>
-                        </div>
-                        <p class="rs-breadcrumb-desc">Questions fréquentes et réponses détaillées</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- breadcrumb area end -->
+@php
+    $phones = $enterprise?->phones() ?? [];
+@endphp
 
-    <!-- faq area start -->
-    <section class="rs-faq-area section-space bg-primary rs-faq-two upac-faq">
+<div>
+@section('meta_tags')
+    <meta name="description" content="Inscriptions, frais, filières, examens, vie étudiante : les réponses aux questions les plus fréquentes sur l'Université Panafricaine du Congo.">
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endsection
+
+<div class="upac-faq" wire:ignore
+     x-data="{
+        q: '',
+        cat: 'all',
+        open: null,
+        copied: null,
+        items: [],
+        init() {
+            this.items = [...this.$root.querySelectorAll('[data-faq]')].map((el) => ({ id: el.dataset.faq, cat: el.dataset.cat, text: el.dataset.search }));
+            const hash = location.hash.match(/^#question-(\d+)$/);
+            if (hash) {
+                this.open = hash[1];
+                this.$nextTick(() => setTimeout(() => this.scrollTo('question-' + hash[1]), 400));
+            }
+        },
+        norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); },
+        get terms() { return this.norm(this.q).split(/\s+/).filter((t) => t.length > 1); },
+        visible(id) {
+            const item = this.items.find((i) => i.id === String(id));
+            if (!item) return false;
+            if (this.cat !== 'all' && item.cat !== this.cat && this.terms.length === 0) return false;
+            return this.terms.every((t) => item.text.includes(t));
+        },
+        countIn(cat) { return this.items.filter((i) => i.cat === String(cat) && this.visible(i.id)).length; },
+        get results() { return this.items.filter((i) => this.visible(i.id)).length; },
+        toggle(id) { this.open = this.open === String(id) ? null : String(id); },
+        pick(cat) { this.cat = String(cat); this.q = ''; this.scrollTo('faq-list'); },
+        scrollTo(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' }); },
+        copy(id) {
+            const url = location.origin + location.pathname + '#question-' + id;
+            navigator.clipboard?.writeText(url);
+            history.replaceState(null, '', '#question-' + id);
+            this.copied = String(id);
+            setTimeout(() => this.copied = null, 1800);
+        },
+     }">
+
+    <x-upac-hero
+        kicker="Centre d'aide"
+        title="Des réponses à <em>vos questions</em>"
+        subtitle="Inscriptions, frais, filières, examens, vie sur le campus : trouvez rapidement l'information dont vous avez besoin."
+        :image="asset('storage/pages/seed/bibliotheque.jpg')"
+        :crumbs="['Foire aux questions']"
+        wave="#F6F4EE">
+        @if($total)
+            <label class="upac-faq-search">
+                <i class="ri-search-line" aria-hidden="true"></i>
+                <input type="search" x-model.debounce.150ms="q" @input="if (q) cat = 'all'" placeholder="Rechercher : inscription, frais, horaires…" aria-label="Rechercher dans la FAQ">
+                <button type="button" x-show="q" x-cloak @click="q = ''" aria-label="Effacer"><i class="ri-close-line"></i></button>
+            </label>
+            <p class="upac-faq-search-hint"><strong>{{ $total }}</strong> réponse{{ $total > 1 ? 's' : '' }} dans <strong>{{ $categories->count() }}</strong> thème{{ $categories->count() > 1 ? 's' : '' }}</p>
+        @endif
+    </x-upac-hero>
+
+    <main class="upac-faq-body">
         <div class="container">
-            <div class="upac-faq__intro">
-                <span class="upac-faq__eyebrow">Besoin d’aide ?</span>
-                <h2 class="upac-faq__title">Comment pouvons-nous vous aider&nbsp;?</h2>
-                <p class="upac-faq__description">Parcourez les thèmes ci-dessous pour trouver rapidement les réponses à vos questions.</p>
-            </div>
+            @if($categories->isNotEmpty())
+                <div class="upac-faq-layout">
+                    <!-- Thèmes -->
+                    <aside class="upac-faq-side" aria-label="Thèmes">
+                        <span class="upac-faq-side-title">Thèmes</span>
+                        <nav class="upac-faq-cats">
+                            <button type="button" @click="pick('all')" :class="{ 'is-active': cat === 'all' && !q }">
+                                <span class="upac-faq-cat-icon"><i class="ri-apps-2-line" aria-hidden="true"></i></span>
+                                <span>Toutes les questions</span>
+                                <small>{{ $total }}</small>
+                            </button>
+                            @foreach($categories as $category)
+                                <button type="button" @click="pick('{{ $category->id }}')" :class="{ 'is-active': cat === '{{ $category->id }}' && !q }">
+                                    <span class="upac-faq-cat-icon"><i class="{{ $category->icon ?: 'ri-question-line' }}" aria-hidden="true"></i></span>
+                                    <span>{{ $category->name }}</span>
+                                    <small x-text="q ? countIn('{{ $category->id }}') : {{ $category->faqs->count() }}">{{ $category->faqs->count() }}</small>
+                                </button>
+                            @endforeach
+                        </nav>
 
-            @php
-                $currentCategory = $categories->firstWhere('id', $activeCategoryId);
-            @endphp
+                        <div class="upac-faq-side-help">
+                            <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+                            <strong>Pas trouvé votre réponse ?</strong>
+                            <p>Notre équipe vous répond rapidement.</p>
+                            <a href="{{ route('contact') }}">Poser ma question <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                        </div>
+                    </aside>
 
-            @if ($categories->isNotEmpty())
-                <div class="row g-4 g-xl-5 align-items-start">
-                    <div class="col-xl-4 col-lg-5">
-                        <aside class="upac-faq__sidebar">
-                            <div class="upac-faq__sidebar-heading">
-                                <span class="upac-faq__sidebar-icon" aria-hidden="true"><i class="ri-list-check-2"></i></span>
-                                <div>
-                                    <h3>Parcourir par thème</h3>
-                                    <p>{{ $categories->count() }} {{ $categories->count() === 1 ? 'thème' : 'thèmes' }} disponibles</p>
-                                </div>
-                            </div>
-                            <nav aria-label="Thèmes des questions fréquentes">
-                                <ul class="nav nav-pills upac-faq__categories">
-                                    @foreach ($categories as $category)
-                                        <li class="nav-item" wire:key="cat-tab-{{ $category->id }}">
-                                            <button
-                                                class="nav-link {{ $activeCategoryId === $category->id ? 'active' : '' }}"
-                                                type="button"
-                                                aria-pressed="{{ $activeCategoryId === $category->id ? 'true' : 'false' }}"
-                                                wire:click="selectCategory({{ $category->id }})"
-                                                wire:loading.attr="disabled"
-                                                wire:target="selectCategory"
-                                            >
-                                                <span class="upac-faq__category-icon" aria-hidden="true">
-                                                    @if ($category->icon)
-                                                        <i class="{{ $category->icon }}"></i>
-                                                    @else
-                                                        <i class="ri-question-line"></i>
-                                                    @endif
-                                                </span>
-                                                <span class="upac-faq__category-name">{{ $category->name }}</span>
-                                                <span class="upac-faq__category-count">{{ $category->faqs->count() }}</span>
-                                            </button>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </nav>
-                        </aside>
-                    </div>
+                    <!-- Questions -->
+                    <div class="upac-faq-main" id="faq-list">
+                        <div class="upac-faq-result" x-show="q" x-cloak>
+                            <span x-show="results > 0"><strong x-text="results"></strong> résultat<span x-show="results > 1">s</span> pour « <span x-text="q"></span> »</span>
+                            <button type="button" @click="q = ''">Effacer la recherche</button>
+                        </div>
 
-                    <div class="col-xl-8 col-lg-7">
-                        @if ($currentCategory && $currentCategory->faqs->isNotEmpty())
-                            <div class="upac-faq__content" wire:key="faq-list-cat-{{ $currentCategory->id }}">
-                                <div class="upac-faq__content-heading">
-                                    <div>
-                                        <span class="upac-faq__content-eyebrow">Questions fréquentes</span>
-                                        <h3>{{ $currentCategory->name }}</h3>
-                                    </div>
-                                    <span class="upac-faq__total">{{ $currentCategory->faqs->count() }} {{ $currentCategory->faqs->count() === 1 ? 'question' : 'questions' }}</span>
-                                </div>
+                        @foreach($categories as $category)
+                            <section class="upac-faq-group" x-show="countIn('{{ $category->id }}') > 0" x-transition.opacity.duration.250ms>
+                                <h2 class="upac-faq-group-title">
+                                    <span class="upac-faq-cat-icon"><i class="{{ $category->icon ?: 'ri-question-line' }}" aria-hidden="true"></i></span>
+                                    {{ $category->name }}
+                                </h2>
 
-                                <div class="rs-accordion-three">
-                                    <div class="accordion-wrapper">
-                                        <div class="accordion" id="accordion-faq-{{ $currentCategory->id }}">
-                                            @foreach ($currentCategory->faqs as $faq)
-                                                <div class="rs-accordion-item {{ $loop->first ? 'active' : '' }}" wire:key="faq-item-{{ $faq->id }}">
-                                                    <h4 class="accordion-header" id="heading-{{ $faq->id }}">
-                                                        <button
-                                                            class="accordion-button {{ $loop->first ? '' : 'collapsed' }}"
-                                                            type="button"
-                                                            data-bs-toggle="collapse"
-                                                            data-bs-target="#collapse-{{ $faq->id }}"
-                                                            aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
-                                                            aria-controls="collapse-{{ $faq->id }}"
-                                                        >
-                                                            <span class="upac-faq__question-index" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                                                            <span class="upac-faq__question">{{ $faq->question }}</span>
-                                                            <span class="accordion-icon" aria-hidden="true">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 15">
-                                                                    <path d="M0.0175781 9.56403V8.72934C2.97994 8.56955 4.53369 10.3852 4.98798 11.3026V0.54895H5.89635V11.3026C7.11473 9.10081 9.47347 8.55811 10.907 8.73049V9.55706C7.3714 9.19949 5.90086 12.8809 5.89635 14.4554H4.99641C4.46504 9.88737 1.14729 9.38262 0.0175781 9.56403Z"></path>
-                                                                </svg>
-                                                            </span>
+                                <div class="upac-faq-items">
+                                    @foreach($category->faqs as $faq)
+                                        <article id="question-{{ $faq->id }}" class="upac-faq-item"
+                                                 data-faq="{{ $faq->id }}" data-cat="{{ $category->id }}"
+                                                 data-search="{{ $search($faq->question . ' ' . $plain($faq->answer) . ' ' . $category->name) }}"
+                                                 x-show="visible({{ $faq->id }})"
+                                                 :class="{ 'is-open': open === '{{ $faq->id }}' }">
+                                            <h3>
+                                                <button type="button" @click="toggle({{ $faq->id }})" :aria-expanded="open === '{{ $faq->id }}'" aria-controls="answer-{{ $faq->id }}">
+                                                    <span>{{ $faq->question }}</span>
+                                                    <i class="ri-add-line" aria-hidden="true"></i>
+                                                </button>
+                                            </h3>
+                                            <div class="upac-faq-answer" id="answer-{{ $faq->id }}" role="region">
+                                                <div>
+                                                    <div class="upac-faq-answer-body">{!! $faq->answer !!}</div>
+                                                    <div class="upac-faq-answer-foot">
+                                                        <button type="button" @click="copy({{ $faq->id }})">
+                                                            <i :class="copied === '{{ $faq->id }}' ? 'ri-check-line' : 'ri-link'" aria-hidden="true"></i>
+                                                            <span x-text="copied === '{{ $faq->id }}' ? 'Lien copié' : 'Copier le lien'">Copier le lien</span>
                                                         </button>
-                                                    </h4>
-                                                    <div
-                                                        id="collapse-{{ $faq->id }}"
-                                                        class="accordion-collapse collapse {{ $loop->first ? 'show' : '' }}"
-                                                        aria-labelledby="heading-{{ $faq->id }}"
-                                                        data-bs-parent="#accordion-faq-{{ $currentCategory->id }}"
-                                                    >
-                                                        <div class="accordion-body">
-                                                            {!! $faq->answer !!}
-                                                        </div>
                                                     </div>
                                                 </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
+                                            </div>
+                                        </article>
+                                    @endforeach
                                 </div>
+                            </section>
+                        @endforeach
+
+                        <div class="upac-faq-empty" x-show="results === 0" x-cloak>
+                            <span><i class="ri-question-answer-line" aria-hidden="true"></i></span>
+                            <h3>Aucune réponse pour « <span x-text="q"></span> »</h3>
+                            <p>Essayez un autre mot-clé, ou posez-nous directement votre question.</p>
+                            <div>
+                                <button type="button" @click="q = ''" class="upac-faq-btn is-ghost">Voir toutes les questions</button>
+                                <a href="{{ route('contact') }}" class="upac-faq-btn">Poser ma question</a>
                             </div>
-                        @else
-                            <div class="upac-faq__empty">
-                                <span class="upac-faq__empty-icon" aria-hidden="true"><i class="ri-chat-3-line"></i></span>
-                                <h3>{{ $currentCategory ? 'Aucune question pour le moment' : 'Choisissez un thème' }}</h3>
-                                <p>{{ $currentCategory ? 'Les réponses de cette catégorie seront bientôt disponibles.' : 'Sélectionnez un thème pour consulter les questions fréquentes.' }}</p>
-                            </div>
-                        @endif
+                        </div>
                     </div>
                 </div>
             @else
-                <div class="upac-faq__empty">
-                    <span class="upac-faq__empty-icon" aria-hidden="true"><i class="ri-chat-3-line"></i></span>
-                    <h3>Les réponses arrivent bientôt</h3>
-                    <p>Aucune question fréquente n’est disponible pour le moment. Notre équipe reste à votre écoute.</p>
-                    <a class="upac-faq__contact" href="{{ route('contact') }}">Contacter l’équipe <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <div class="upac-faq-empty">
+                    <span><i class="ri-question-answer-line" aria-hidden="true"></i></span>
+                    <h3>La FAQ arrive bientôt</h3>
+                    <p>En attendant, notre équipe répond à toutes vos questions.</p>
+                    <div><a href="{{ route('contact') }}" class="upac-faq-btn">Nous contacter</a></div>
                 </div>
             @endif
+
+            <!-- Toujours une question ? -->
+            <section class="upac-faq-cta" aria-label="Nous contacter">
+                <div class="upac-faq-cta-text">
+                    <span class="upac-faq-cta-kicker">Toujours une question ?</span>
+                    <h2>Parlons-en <em>directement</em></h2>
+                    <p>Le Service des Admissions et le secrétariat vous accompagnent du lundi au samedi.</p>
+                </div>
+                <div class="upac-faq-cta-cards">
+                    <a href="{{ route('contact') }}" class="upac-faq-cta-card">
+                        <i class="ri-mail-send-line" aria-hidden="true"></i>
+                        <strong>Écrivez-nous</strong>
+                        <small>{{ $enterprise?->email ?: 'Formulaire de contact' }}</small>
+                    </a>
+                    @if($phones)
+                        <a href="{{ $enterprise->telLink($phones[0]) }}" class="upac-faq-cta-card">
+                            <i class="ri-phone-line" aria-hidden="true"></i>
+                            <strong>Appelez-nous</strong>
+                            <small>{{ $phones[0] }}</small>
+                        </a>
+                    @endif
+                    <a href="{{ route('admission') }}" class="upac-faq-cta-card is-yellow">
+                        <i class="ri-graduation-cap-line" aria-hidden="true"></i>
+                        <strong>Déposer mon dossier</strong>
+                        <small>Candidature 100 % en ligne</small>
+                    </a>
+                </div>
+            </section>
         </div>
-    </section>
-    <!-- faq area end -->
+    </main>
+</div>
 
-    <style>
-        .upac-faq {
-            --faq-ink: #172b4d;
-            --faq-muted: #748094;
-            --faq-accent: var(--rs-theme-blue, #005a9c);
-            background: #f5f7fb;
-        }
+<style>
+    [x-cloak] { display: none !important; }
+    .upac-faq { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --muted: #5f6b7a; --cream: #F6F4EE; }
 
-        .upac-faq__intro {
-            max-width: 700px;
-            margin: 0 auto 48px;
-            text-align: center;
-        }
+    /* Recherche dans l'en-tête */
+    .upac-faq-search { position: relative; display: block; max-width: 640px; }
+    .upac-faq-search > i { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); color: var(--blue); font-size: 22px; pointer-events: none; }
+    .upac-faq-search input { width: 100%; height: 66px; padding: 0 60px 0 60px; border: 0; border-radius: 40px; background: #fff; font-size: 17px; color: var(--ink); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); transition: box-shadow .25s; }
+    .upac-faq-search input:focus { outline: none; box-shadow: 0 0 0 5px rgba(253,199,47,.5), 0 30px 60px -30px rgba(0,0,0,.6); }
+    .upac-faq-search input::-webkit-search-cancel-button { display: none; }
+    .upac-faq-search button { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--cream); color: var(--blue); font-size: 18px; }
+    .upac-faq-search-hint { margin: 14px 0 0 24px; font-size: 14px; color: rgba(255,255,255,.7); }
+    .upac-faq-search-hint strong { color: var(--yellow); }
 
-        .upac-faq__eyebrow,
-        .upac-faq__content-eyebrow {
-            display: inline-block;
-            margin-bottom: 10px;
-            color: var(--faq-accent);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-        }
+    /* Mise en page */
+    .upac-faq-body { padding: 70px 0 110px; background: var(--cream); }
+    .upac-faq-layout { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; }
 
-        .upac-faq__title {
-            margin-bottom: 12px;
-            color: var(--faq-ink);
-            font-size: clamp(28px, 4vw, 42px);
-            font-weight: 700;
-            line-height: 1.2;
-        }
+    .upac-faq-side { position: sticky; top: 110px; }
+    .upac-faq-side-title { display: block; margin: 0 0 12px 6px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .upac-faq-cats { display: grid; gap: 6px; padding: 10px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -40px rgba(0,31,56,.5); }
+    .upac-faq-cats button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 16px; background: none; text-align: left; color: var(--ink); font-weight: 600; font-size: 15px; transition: background-color .25s, color .25s; }
+    .upac-faq-cats button:hover { background: var(--cream); }
+    .upac-faq-cats button small { margin-left: auto; min-width: 28px; padding: 2px 8px; border-radius: 20px; background: var(--cream); text-align: center; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+    .upac-faq-cats button.is-active { background: var(--blue); color: #fff; }
+    .upac-faq-cats button.is-active small { background: var(--yellow); color: var(--navy); }
+    .upac-faq-cat-icon { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(0,58,101,.07); color: var(--blue); font-size: 19px; transition: background-color .25s, color .25s; }
+    .upac-faq-cats button.is-active .upac-faq-cat-icon { background: rgba(255,255,255,.12); color: var(--yellow); }
 
-        .upac-faq__description {
-            margin: 0;
-            color: var(--faq-muted);
-            font-size: 16px;
-            line-height: 1.7;
-        }
+    .upac-faq-side-help { margin-top: 18px; padding: 24px; border-radius: 24px; background: linear-gradient(140deg, var(--navy), var(--blue)); color: #fff; }
+    .upac-faq-side-help > i { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 12px; border-radius: 14px; background: var(--yellow); color: var(--navy); font-size: 22px; }
+    .upac-faq-side-help strong { display: block; font-size: 17px; }
+    .upac-faq-side-help p { margin: 4px 0 14px; color: rgba(255,255,255,.7); font-size: 14px; }
+    .upac-faq-side-help a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--yellow); }
 
-        .upac-faq__sidebar,
-        .upac-faq__content,
-        .upac-faq__empty {
-            border: 1px solid #e8edf4;
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 0 14px 40px rgba(23, 43, 77, .06);
-        }
+    /* Questions */
+    .upac-faq-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 22px; font-size: 15px; color: var(--muted); }
+    .upac-faq-result strong { color: var(--ink); }
+    .upac-faq-result button { border: 0; background: none; padding: 0; font-weight: 700; color: var(--blue); border-bottom: 2px solid var(--yellow); }
+    .upac-faq-group + .upac-faq-group { margin-top: 44px; }
+    .upac-faq-group-title { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: clamp(21px, 2vw, 26px); color: var(--ink); scroll-margin-top: 130px; }
+    .upac-faq-items { display: grid; gap: 12px; }
+    .upac-faq-item { border-radius: 20px; background: #fff; border: 1px solid transparent; scroll-margin-top: 130px; transition: border-color .3s, box-shadow .3s; }
+    .upac-faq-item:hover { border-color: rgba(0,58,101,.12); }
+    .upac-faq-item.is-open { border-color: rgba(0,58,101,.15); box-shadow: 0 26px 50px -38px rgba(0,31,56,.6); }
+    .upac-faq-item h3 { margin: 0; }
+    .upac-faq-item h3 button { display: flex; align-items: center; gap: 18px; width: 100%; padding: 22px 24px; border: 0; background: none; text-align: left; font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+    .upac-faq-item h3 button i { flex: none; margin-left: auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--blue); font-size: 20px; transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, color .3s; }
+    .upac-faq-item.is-open h3 button { color: var(--blue); }
+    .upac-faq-item.is-open h3 button i { transform: rotate(135deg); background: var(--blue); color: var(--yellow); }
+    /* Ouverture fluide (hauteur automatique animée) */
+    .upac-faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+    .upac-faq-item.is-open .upac-faq-answer { grid-template-rows: 1fr; }
+    .upac-faq-answer > div { overflow: hidden; }
+    .upac-faq-answer-body { margin: 0 24px; padding: 4px 0 6px 18px; border-left: 3px solid var(--yellow); color: #3c4a5c; font-size: 16px; line-height: 1.75; }
+    .upac-faq-answer-body p:last-child { margin-bottom: 0; }
+    .upac-faq-answer-body a { font-weight: 600; color: var(--blue); text-decoration: underline; }
+    .upac-faq-answer-body ul, .upac-faq-answer-body ol { padding-left: 20px; }
+    .upac-faq-answer-body li { list-style: disc; }
+    .upac-faq-answer-foot { display: flex; justify-content: flex-end; padding: 14px 24px 18px; }
+    .upac-faq-answer-foot button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .upac-faq-answer-foot button:hover { color: var(--blue); }
 
-        .upac-faq__sidebar {
-            position: sticky;
-            top: 24px;
-            padding: 24px;
-        }
+    .upac-faq-empty { padding: 60px 24px; border-radius: 28px; background: #fff; text-align: center; border: 1.5px dashed rgba(0,31,56,.14); }
+    .upac-faq-empty > span { display: inline-grid; place-items: center; width: 86px; height: 86px; margin-bottom: 18px; border-radius: 50%; background: var(--cream); color: var(--blue); font-size: 38px; }
+    .upac-faq-empty h3 { margin: 0 0 8px; font-size: 23px; color: var(--ink); }
+    .upac-faq-empty p { margin: 0 auto 22px; max-width: 460px; color: var(--muted); }
+    .upac-faq-empty > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .upac-faq-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border: 0; border-radius: 50px; background: var(--blue); color: #fff; font-weight: 700; transition: background-color .3s, color .3s; }
+    .upac-faq-btn:hover { background: var(--yellow); color: var(--navy); }
+    .upac-faq-btn.is-ghost { background: var(--cream); color: var(--blue); }
 
-        .upac-faq__sidebar-heading {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #edf0f5;
-        }
+    /* Contact */
+    .upac-faq-cta { display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 40px; margin-top: 80px; padding: 50px; border-radius: 32px; background: radial-gradient(700px 360px at 100% 0%, rgba(253,199,47,.2), transparent 60%), linear-gradient(130deg, var(--navy), var(--blue)); color: #fff; }
+    .upac-faq-cta-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); }
+    .upac-faq-cta h2 { margin: 10px 0; font-size: clamp(28px, 3.2vw, 40px); color: #fff; }
+    .upac-faq-cta h2 em { color: var(--yellow); }
+    .upac-faq-cta p { margin: 0; color: rgba(255,255,255,.72); }
+    .upac-faq-cta-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .upac-faq-cta-card { display: flex; flex-direction: column; gap: 4px; padding: 22px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: #fff; transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s; }
+    .upac-faq-cta-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.14); color: #fff; }
+    .upac-faq-cta-card i { margin-bottom: 10px; font-size: 26px; color: var(--yellow); }
+    .upac-faq-cta-card strong { font-size: 16.5px; }
+    .upac-faq-cta-card small { color: rgba(255,255,255,.7); font-size: 13.5px; word-break: break-word; }
+    .upac-faq-cta-card.is-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+    .upac-faq-cta-card.is-yellow i { color: var(--navy); }
+    .upac-faq-cta-card.is-yellow small { color: rgba(0,31,56,.7); }
+    .upac-faq-cta-card.is-yellow:hover { background: #fff; color: var(--navy); }
 
-        .upac-faq__sidebar-icon,
-        .upac-faq__category-icon,
-        .upac-faq__empty-icon {
-            display: inline-grid;
-            flex: 0 0 auto;
-            place-items: center;
-            color: var(--faq-accent);
-            background: #edf5fc;
-        }
-
-        .upac-faq__sidebar-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            font-size: 21px;
-        }
-
-        .upac-faq__sidebar-heading h3,
-        .upac-faq__content-heading h3,
-        .upac-faq__empty h3 {
-            margin: 0;
-            color: var(--faq-ink);
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .upac-faq__sidebar-heading p {
-            margin: 4px 0 0;
-            color: var(--faq-muted);
-            font-size: 13px;
-        }
-
-        .upac-faq__categories {
-            display: grid;
-            gap: 8px;
-        }
-
-        .upac-faq__categories .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            min-height: 54px;
-            padding: 9px 12px;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            background: transparent;
-            color: #43516a;
-            font-size: 14px;
-            font-weight: 600;
-            text-align: left;
-            transition: background .2s ease, color .2s ease, border-color .2s ease;
-        }
-
-        .upac-faq__categories .nav-link:hover,
-        .upac-faq__categories .nav-link:focus-visible {
-            border-color: #e4edf7;
-            background: #f6f9fc;
-            color: var(--faq-accent);
-        }
-
-        .upac-faq__categories .nav-link.active {
-            border-color: var(--faq-accent);
-            background: var(--faq-accent);
-            color: #fff;
-        }
-
-        .upac-faq__categories .nav-link:disabled {
-            cursor: wait;
-            opacity: .7;
-        }
-
-        .upac-faq__category-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            font-size: 17px;
-        }
-
-        .upac-faq__categories .active .upac-faq__category-icon {
-            background: rgba(255, 255, 255, .16);
-            color: #fff;
-        }
-
-        .upac-faq__category-name {
-            flex: 1;
-            line-height: 1.35;
-        }
-
-        .upac-faq__category-count {
-            display: inline-grid;
-            min-width: 26px;
-            height: 26px;
-            place-items: center;
-            padding: 0 7px;
-            border-radius: 20px;
-            background: #eef1f5;
-            color: #66748a;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .upac-faq__categories .active .upac-faq__category-count {
-            background: rgba(255, 255, 255, .18);
-            color: #fff;
-        }
-
-        .upac-faq__content {
-            padding: 28px 32px;
-        }
-
-        .upac-faq__content-heading {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 18px;
-            padding-bottom: 22px;
-            border-bottom: 1px solid #edf0f5;
-        }
-
-        .upac-faq__content-eyebrow {
-            margin-bottom: 6px;
-            font-size: 11px;
-        }
-
-        .upac-faq__content-heading h3 {
-            font-size: 24px;
-        }
-
-        .upac-faq__total {
-            flex: 0 0 auto;
-            padding: 7px 11px;
-            border-radius: 20px;
-            background: #edf5fc;
-            color: var(--faq-accent);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .upac-faq .rs-accordion-three .rs-accordion-item,
-        .upac-faq .rs-accordion-three .rs-accordion-item:first-child {
-            padding: 0;
-            border: 0;
-        }
-
-        .upac-faq .rs-accordion-three .rs-accordion-item:not(:last-child) {
-            margin-bottom: 10px;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-button {
-            position: relative;
-            min-height: 68px;
-            padding: 17px 52px 17px 16px;
-            border: 1px solid #edf0f5;
-            border-radius: 10px;
-            background: #fff;
-            color: var(--faq-ink);
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.5;
-            text-align: left;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-button:not(.collapsed) {
-            padding-bottom: 17px;
-            border-color: #dce9f5;
-            border-radius: 10px 10px 0 0;
-            background: #f8fbfe;
-            color: var(--faq-accent);
-        }
-
-        .upac-faq .rs-accordion-three .accordion-button:focus-visible {
-            outline: 3px solid rgba(0, 90, 156, .2);
-            outline-offset: 2px;
-        }
-
-        .upac-faq__question-index {
-            flex: 0 0 auto;
-            color: #a0aabb;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .04em;
-        }
-
-        .upac-faq__question {
-            flex: 1;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-icon {
-            inset-inline-end: 18px;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-icon svg {
-            width: 10px;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-icon svg path {
-            fill: currentColor;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-body {
-            padding: 8px 20px 20px 48px;
-            border: 1px solid #dce9f5;
-            border-top: 0;
-            color: #59677d;
-            font-size: 15px;
-            line-height: 1.8;
-            font-style: normal;
-        }
-
-        .upac-faq .rs-accordion-three .accordion-collapse.show .accordion-body {
-            border-radius: 0 0 10px 10px;
-        }
-
-        .upac-faq__empty {
-            padding: 48px 28px;
-            text-align: center;
-        }
-
-        .upac-faq__empty-icon {
-            width: 58px;
-            height: 58px;
-            margin-bottom: 16px;
-            border-radius: 18px;
-            font-size: 27px;
-        }
-
-        .upac-faq__empty p {
-            max-width: 460px;
-            margin: 9px auto 0;
-            color: var(--faq-muted);
-            line-height: 1.7;
-        }
-
-        .upac-faq__contact {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 20px;
-            color: var(--faq-accent);
-            font-weight: 700;
-        }
-
-        @media (max-width: 991px) {
-            .upac-faq__sidebar {
-                position: static;
-            }
-
-            .upac-faq__categories {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 575px) {
-            .upac-faq__intro {
-                margin-bottom: 30px;
-                text-align: left;
-            }
-
-            .upac-faq__sidebar,
-            .upac-faq__content {
-                padding: 20px;
-            }
-
-            .upac-faq__categories {
-                grid-template-columns: 1fr;
-            }
-
-            .upac-faq__content-heading {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .upac-faq .rs-accordion-three .accordion-button {
-                min-height: 62px;
-                padding: 14px 42px 14px 12px;
-                font-size: 14px;
-            }
-
-            .upac-faq .rs-accordion-three .accordion-icon {
-                inset-inline-end: 14px;
-            }
-
-            .upac-faq .rs-accordion-three .accordion-body {
-                padding: 8px 14px 18px;
-                font-size: 14px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .upac-faq *,
-            .upac-faq *::before,
-            .upac-faq *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-    </style>
-</main>
+    @media (max-width: 991px) {
+        .upac-faq-layout { grid-template-columns: 1fr; gap: 26px; }
+        .upac-faq-side { position: static; }
+        .upac-faq-cats { display: flex; overflow-x: auto; scrollbar-width: none; padding: 8px; }
+        .upac-faq-cats::-webkit-scrollbar { display: none; }
+        .upac-faq-cats button { flex: none; width: auto; padding: 8px 14px 8px 8px; }
+        .upac-faq-side-help { display: none; }
+        .upac-faq-cta { grid-template-columns: 1fr; padding: 36px 26px; }
+    }
+    @media (max-width: 575px) {
+        .upac-faq-search input { height: 58px; padding: 0 52px; font-size: 15.5px; }
+        .upac-faq-search > i { left: 20px; }
+        .upac-faq-body { padding: 44px 0 80px; }
+        .upac-faq-item h3 button { padding: 18px; font-size: 16px; gap: 12px; }
+        .upac-faq-answer-body { margin: 0 18px; font-size: 15px; }
+        .upac-faq-answer-foot { padding: 12px 18px 16px; }
+        .upac-faq-cta { margin-top: 56px; border-radius: 24px; }
+    }
+</style>
+</div>

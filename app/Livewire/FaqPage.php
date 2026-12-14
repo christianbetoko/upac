@@ -2,41 +2,43 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
-use Livewire\Attributes\Title;
 use App\Models\CategoryFaq;
-use App\Models\Faq;
+use App\Models\Enterprise;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Title;
+use Livewire\Component;
 
-#[Title('Foire aux Questions (FAQ)')]
+#[Title('Foire aux questions - U.PA.C')]
 class FaqPage extends Component
 {
-   public ?int $activeCategoryId = null;
-
-    public function mount(): void
-    {
-        // Définit la première catégorie active par défaut
-        $firstCategory = CategoryFaq::where('status', true)->first();
-        if ($firstCategory) {
-            $this->activeCategoryId = $firstCategory->id;
-        }
-    }
-
-    public function selectCategory(int $categoryId): void
-    {
-        $this->activeCategoryId = $categoryId;
-    }
-
     public function render()
     {
-        // Charge les catégories actives avec uniquement leurs FAQs actives
-        $categories = CategoryFaq::with(['faqs' => function ($query) {
-            $query->where('status', true);
-        }])
-        ->where('status', true)
-        ->get();
+        // Thèmes actifs avec uniquement leurs questions actives ; la recherche et les filtres
+        // se font côté navigateur (Alpine.js), sans aller-retour serveur.
+        $categories = CategoryFaq::where('status', true)
+            ->with(['faqs' => fn ($query) => $query->where('status', true)->orderBy('id')])
+            ->orderBy('id')
+            ->get()
+            ->filter(fn ($category) => $category->faqs->isNotEmpty())
+            ->values();
 
-        return view('livewire.faq-page', [
-            'categories' => $categories,
-        ]);
+        $total = $categories->sum(fn ($category) => $category->faqs->count());
+        $enterprise = Enterprise::current();
+
+        // Texte brut des réponses : recherche plein texte et données structurées pour Google
+        $plain = fn (?string $html) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $html), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $search = fn (string $text) => Str::lower(Str::ascii($text));
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $categories->flatMap->faqs->map(fn ($faq) => [
+                '@type' => 'Question',
+                'name' => $faq->question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $plain($faq->answer)],
+            ])->values(),
+        ];
+
+        return view('livewire.faq-page', compact('categories', 'total', 'enterprise', 'plain', 'search', 'schema'));
     }
 }
