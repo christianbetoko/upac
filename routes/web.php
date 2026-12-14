@@ -15,6 +15,7 @@ use App\Http\Controllers\CommuniqueController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProgramController;
 use App\Livewire\FilierePage;
+use App\Livewire\StaticPage;
 use App\Http\Controllers\FlexPayController;
 
 
@@ -32,6 +33,7 @@ Route::get('/communiques', CommuniquePage::class)->name('communiques');
 Route::get('/communiques/{slug}', CommuniqueDetailsPage::class)->name('communique-details');
 Route::get('/communiques/{slug}/telecharger', [CommuniqueController::class, 'download'])->name('communique-download');
 Route::get('/formations/{slug}', FilierePage::class)->name('filiere');
+Route::get('/universite/{slug}', StaticPage::class)->name('page');
 Route::get('/formations/parcours/{slug}/brochure', [ProgramController::class, 'document'])->name('program-document');
 Route::get('/{subCategory}/{slug}', SinglePostPage::class)->name('single-post');
 

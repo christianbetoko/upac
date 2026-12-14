@@ -10,8 +10,11 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title">Qui sommes nous?</a>
                                                 <ul>
-                                                    <li><a href="#">A propos</a></li>
-                                                    <li><a href="#">Historique</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('a-propos') }}">A propos</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('historique') }}">Historique</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('identite-visuelle') }}">Symbolisme & identité</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('ouverture-internationale') }}">Ouverture internationale</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('alumni') }}">Nos alumni</a></li>
                                                     
 
                                                 </ul>
@@ -19,8 +22,8 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title">Organisation</a>
                                                 <ul>
-                                                    <li><a href="#">Organisation administrative</a></li>
-                                                    <li><a href="#">Stratégies pédagogiques</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('organisation-administrative') }}">Organisation administrative</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('strategies-pedagogiques') }}">Stratégies pédagogiques</a></li>
                                                     
                                                     
                                                 </ul>
@@ -28,22 +31,22 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title">Gouvernance</a>
                                                 <ul>
-                                                    <li><a href="#">La présidence</a></li>
-                                                    <li><a href="#">Le Rectorat</a></li>
-                                                    <li><a href="#">Le Secrétariat Général</a></li>
-                                                    <li><a href="#">Les Services Académiques</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('mot-du-president') }}">La présidence</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('mot-du-recteur') }}">Le Rectorat</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('secretariat-general') }}">Le Secrétariat Général</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('services-academiques') }}">Les Services Académiques</a></li>
                                                     
                                                 </ul>
                                             </li>
                                              <li class="rs-menu-item">
                                                 <a href="#" class="title">Campus</a>
                                                 <ul>
-                                                    <li><a href="#">Bibliothèque (BU)</a></li>
-                <li><a href="#">Salles Informatiques</a></li>
-                <li><a href="#">Restaurant Universitaire</a></li>
-                  <li><a href="#">Associations</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Bibliothèque (BU)</a></li>
+                <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Salles Informatiques</a></li>
+                <li><a href="{{ \App\Models\Page::link('restaurant-universitaire') }}">Restaurant Universitaire</a></li>
+                  <li><a href="{{ \App\Models\Page::link('associations') }}">Associations</a></li>
                
-                <li><a href="#">Logement</a></li>
+                <li><a href="{{ \App\Models\Page::link('logement') }}">Logement</a></li>
                                                     
                                                 </ul>
                                             </li>
@@ -100,9 +103,9 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title">Vie Etudiante</a>
                                                 <ul>
-                                                   <li><a href="#">Associations</a></li>
+                                                   <li><a href="{{ \App\Models\Page::link('associations') }}">Associations</a></li>
                 <li><a href="#">Événements</a></li>
-                <li><a href="#">Logement</a></li>
+                <li><a href="{{ \App\Models\Page::link('logement') }}">Logement</a></li>
                                                     
 
                                                 </ul>
@@ -110,9 +113,9 @@
                                             <li class="rs-menu-item">
                                                 <a href="#" class="title">Ressources et outils</a>
                                                 <ul>
-                                                    <li><a href="#">Bibliothèque (BU)</a></li>
-                <li><a href="#">Salles Informatiques</a></li>
-                <li><a href="#">Restaurant Universitaire</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Bibliothèque (BU)</a></li>
+                <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Salles Informatiques</a></li>
+                <li><a href="{{ \App\Models\Page::link('restaurant-universitaire') }}">Restaurant Universitaire</a></li>
                                                     
                                                     
                                                 </ul>
