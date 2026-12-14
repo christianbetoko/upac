@@ -12,9 +12,7 @@ return [
         ['type' => 'message', 'data' => [
             'eyebrow' => 'Direction des services académiques',
             'title' => 'Une administration moderne, tournée vers l\'étudiant',
-            'photo' => 'dsa-vuvu-zayi',
-            'name' => 'C.T VUVU ZAYI YAN',
-            'role' => 'Directeur des services académiques',
+            'member_id' => 'vuvu-zayi-yan',
             'quote' => 'Un enseignement supérieur de qualité repose sur des fondations solides : une administration moderne, transparente et résolument tournée vers le service à l\'étudiant.',
             'photo_position' => 'right',
             'background' => 'white',

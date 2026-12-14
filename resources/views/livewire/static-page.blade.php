@@ -224,6 +224,7 @@
     .is-white .upac-pg-portrait-mini { background: var(--cream); border: 0; }
     .upac-pg-portrait-mini:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -26px rgba(0,58,101,.6); }
     .upac-pg-portrait-mini img { flex: none; width: 74px; height: 74px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--yellow); }
+    .upac-pg-portrait-initials { flex: none; width: 74px; height: 74px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--blue); color: var(--yellow); font-family: var(--rs-ff-title); font-size: 24px; border: 3px solid var(--yellow); }
     .upac-pg-portrait-mini strong { display: block; font-size: 15.5px; color: var(--ink); line-height: 1.3; }
     .upac-pg-portrait-mini span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.4; }
 

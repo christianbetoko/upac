@@ -14,7 +14,8 @@ return [
             'title' => 'Ils racontent leur UPAC',
             'intro' => 'L\'Afrique se construit aussi dans ses universités, dans ses échanges et surtout dans sa jeunesse.',
             'background' => 'light',
-            'items' => require __DIR__ . '/_alumni-part1.php',
+            'mode' => 'selection',
+            'alumni' => ['sabi-dauda-ramane', 'roch-bokabela'],
         ]],
         ['type' => 'text', 'data' => [
             'eyebrow' => 'Une Afrique sans frontières',
@@ -34,16 +35,8 @@ return [
             'eyebrow' => 'Fierté UPAC',
             'title' => 'Ils portent haut les couleurs de l\'UPAC',
             'background' => 'light',
-            'items' => [
-                ['photo' => 'alumni-emile-motanda', 'name' => 'Professeur Émile MOTANDA', 'role' => 'Licencié à l\'UPAC, Doctorat à University of London', 'origin' => 'RD Congo', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-joseph-olengakoy', 'name' => 'Joseph OLENGAKOY', 'role' => 'Ministre honoraire, Président du CNSA — Licencié en Droit à l\'UPAC', 'origin' => 'RD Congo', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-emery-okundji', 'name' => 'Emery OKUNDJI', 'role' => 'Ministre honoraire — Master à l\'UPAC', 'origin' => 'RD Congo', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-idouma', 'name' => 'Idouma', 'role' => 'Licencié en Architecture à l\'UPAC', 'origin' => 'Congo-Brazzaville', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-michel-mbongo', 'name' => 'Michel MBONGO', 'role' => 'Master en Économie à l\'UPAC', 'origin' => 'Centrafrique', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-alain-tchopologue', 'name' => 'Alain TCHOPOLOGUE', 'role' => 'Master en Droit à l\'UPAC', 'origin' => 'Centrafrique', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-ronellyne-justine', 'name' => 'Ronellyne JUSTINE', 'role' => 'Licenciée en sciences infirmières à l\'UPAC', 'origin' => 'Tchad', 'title' => '', 'text' => ''],
-                ['photo' => 'alumni-tedebe-kemnan', 'name' => 'Tedebe KEMNAN', 'role' => 'Master en Droit à l\'UPAC, diplomate tchadien', 'origin' => 'Tchad', 'title' => '', 'text' => ''],
-            ],
+            'mode' => 'selection',
+            'alumni' => ['emile-motanda', 'joseph-olengakoy', 'emery-okundji', 'idouma', 'michel-mbongo', 'alain-tchopologue', 'ronellyne-justine', 'tedebe-kemnan'],
         ]],
         ['type' => 'cta', 'data' => [
             'title' => 'Et si votre histoire commençait ici ?',

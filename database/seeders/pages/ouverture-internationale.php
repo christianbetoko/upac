@@ -12,9 +12,7 @@ return [
         ['type' => 'message', 'data' => [
             'eyebrow' => 'Coopérations internationales',
             'title' => 'L\'UPAC s\'ouvre davantage à l\'international',
-            'photo' => 'wilfried-makiala',
-            'name' => 'Wilfried MAKIALA',
-            'role' => 'Assistant du PCA, chargé des Coopérations internationales',
+            'member_id' => 'wilfried-makiala',
             'quote' => 'Au XXIe siècle, l\'UPAC, une université tournée vers l\'avenir, se développe en travaillant étroitement avec les universités africaines et du monde.',
             'photo_position' => 'left',
             'background' => 'white',

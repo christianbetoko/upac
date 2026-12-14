@@ -12,9 +12,7 @@ return [
         ['type' => 'message', 'data' => [
             'eyebrow' => 'Le Rectorat',
             'title' => 'Un engagement pour l\'excellence et l\'avenir',
-            'photo' => 'recteur-portrait',
-            'name' => 'Professeur Émérite Willy BONGO PASI MOKE SANGOL',
-            'role' => 'Recteur de l\'U.PA.C',
+            'member_id' => 'willy-bongo-pasi',
             'quote' => 'L\'éducation est l\'arme la plus puissante pour changer le monde.',
             'photo_position' => 'left',
             'background' => 'white',

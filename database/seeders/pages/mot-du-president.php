@@ -12,9 +12,7 @@ return [
         ['type' => 'message', 'data' => [
             'eyebrow' => 'Bâtir l\'avenir',
             'title' => 'Une vision avant-gardiste pour l\'enseignement supérieur congolais',
-            'photo' => 'pca-william-makiala',
-            'name' => 'MAKIALA MATOMA William',
-            'role' => 'Président du Conseil d\'Administration de l\'U.PA.C',
+            'member_id' => 'william-makiala',
             'quote' => 'Système LMD, excellence assurée : l\'UPAC trace la voie.',
             'photo_position' => 'left',
             'background' => 'white',
@@ -36,9 +34,7 @@ return [
         ]],
         ['type' => 'quote', 'data' => [
             'text' => 'Système LMD, excellence assurée : l\'UPAC trace la voie.',
-            'author' => 'MAKIALA MATOMA William',
-            'role' => 'Président du Conseil d\'Administration',
-            'photo' => 'pca-william-makiala',
+            'member_id' => 'william-makiala',
             'background' => 'dark',
         ]],
     ],

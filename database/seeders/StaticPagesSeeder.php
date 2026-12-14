@@ -2,12 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Alumnus;
+use App\Models\Member;
 use App\Models\Page;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 /**
  * Pages statiques (À propos, Historique, Gouvernance, Alumni...) inspirées de la brochure « UPAC Rayonnement ».
+ * Les personnes affichées sont des membres (MembersSeeder), référencés par leur slug dans les fichiers de pages/.
  * Les photos de database/seeders/assets/pages sont copiées sur le disque public (pages/seed).
  * Une page déjà présente n'est jamais écrasée : les modifications faites dans Filament sont conservées.
  *   php artisan db:seed --class=StaticPagesSeeder
@@ -18,6 +21,9 @@ class StaticPagesSeeder extends Seeder
 
     public function run(): void
     {
+        // Les pages font référence aux membres (direction, personnel, alumni...) : ils doivent exister avant.
+        $this->call([MembersSeeder::class, AlumniSeeder::class]);
+
         foreach (glob(__DIR__ . '/pages/[!_]*.php') as $file) {
             $data = require $file;
 
@@ -27,10 +33,6 @@ class StaticPagesSeeder extends Seeder
             }
 
             $data = $this->resolveImages($data);
-            $data['sections'] = array_map(
-                fn (array $block) => ['type' => $block['type'], 'data' => $this->resolveImages($block['data'])],
-                $data['sections'] ?? []
-            );
 
             Page::create($data + ['status' => true]);
             $this->command?->info("Page « {$data['slug']} » créée.");
@@ -41,7 +43,13 @@ class StaticPagesSeeder extends Seeder
     protected function resolveImages(array $data): array
     {
         foreach ($data as $key => $value) {
-            if (is_array($value)) {
+            if ($key === 'member_id' && is_string($value)) {
+                $data[$key] = $this->memberId($value);
+            } elseif ($key === 'members' && is_array($value)) {
+                $data[$key] = array_values(array_filter(array_map(fn ($slug) => $this->memberId($slug), $value)));
+            } elseif ($key === 'alumni' && is_array($value)) {
+                $data[$key] = array_values(array_filter(array_map(fn ($slug) => $this->alumnusId($slug), $value)));
+            } elseif (is_array($value)) {
                 $data[$key] = $this->resolveImages($value);
             } elseif (in_array($key, self::IMAGE_KEYS, true) && is_string($value) && $value !== '' && ! str_contains($value, '/')) {
                 $data[$key] = $this->publish($value);
@@ -49,6 +57,32 @@ class StaticPagesSeeder extends Seeder
         }
 
         return $data;
+    }
+
+    protected function memberId(string $slug): ?string
+    {
+        if (ctype_digit($slug)) {
+            return $slug;
+        }
+        $id = Member::where('slug', $slug)->value('id');
+        if (! $id) {
+            $this->command?->warn("Membre introuvable : {$slug}");
+        }
+
+        return $id ? (string) $id : null;
+    }
+
+    protected function alumnusId(string $slug): ?string
+    {
+        if (ctype_digit($slug)) {
+            return $slug;
+        }
+        $id = Alumnus::where('slug', $slug)->value('id');
+        if (! $id) {
+            $this->command?->warn("Alumni introuvable : {$slug}");
+        }
+
+        return $id ? (string) $id : null;
     }
 
     protected function publish(string $name): ?string

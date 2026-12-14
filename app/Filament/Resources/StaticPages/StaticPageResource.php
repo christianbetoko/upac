@@ -5,6 +5,10 @@ namespace App\Filament\Resources\StaticPages;
 use App\Filament\Resources\StaticPages\Pages\CreateStaticPage;
 use App\Filament\Resources\StaticPages\Pages\EditStaticPage;
 use App\Filament\Resources\StaticPages\Pages\ListStaticPages;
+use App\Filament\Resources\Alumni\AlumnusResource;
+use App\Filament\Resources\Members\MemberResource;
+use App\Models\Alumnus;
+use App\Models\Member;
 use App\Models\Page;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -21,6 +25,7 @@ use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Tables;
@@ -173,6 +178,53 @@ class StaticPageResource extends Resource
             ->native(false);
     }
 
+    /** Menu déroulant des membres, avec création rapide d'un nouveau membre. */
+    protected static function memberSelect(string $name, string $label): Forms\Components\Select
+    {
+        return Forms\Components\Select::make($name)
+            ->label($label)
+            ->options(fn () => Member::options())
+            ->searchable()
+            ->native(false)
+            ->createOptionForm(MemberResource::fields())
+            ->createOptionUsing(fn (array $data) => Member::create($data)->getKey())
+            ->hintAction(static::manageMembersAction());
+    }
+
+    /** Source des membres d'un bloc : toute une catégorie ou une sélection ordonnée. */
+    protected static function memberSource(string $defaultCategory): array
+    {
+        return [
+            Forms\Components\Select::make('mode')
+                ->label('Membres à afficher')
+                ->options(['category' => 'Toute une catégorie (mise à jour automatique)', 'selection' => 'Une sélection de membres'])
+                ->default('category')
+                ->native(false)
+                ->live(),
+            Forms\Components\Select::make('category')
+                ->label('Catégorie')
+                ->options(Member::CATEGORIES)
+                ->default($defaultCategory)
+                ->native(false)
+                ->required(fn (Get $get) => $get('mode') !== 'selection')
+                ->visible(fn (Get $get) => $get('mode') !== 'selection')
+                ->helperText('Tout membre visible de cette catégorie apparaît ici, dans l\'ordre défini dans « Membres de l\'UPAC ».'),
+            static::memberSelect('members', 'Membres (dans l\'ordre d\'affichage)')
+                ->multiple()
+                ->required(fn (Get $get) => $get('mode') === 'selection')
+                ->visible(fn (Get $get) => $get('mode') === 'selection')
+                ->columnSpanFull(),
+        ];
+    }
+
+    protected static function manageMembersAction(): Action
+    {
+        return Action::make('manageMembers')
+            ->label('Gérer les membres')
+            ->icon('heroicon-o-arrow-top-right-on-square')
+            ->url(fn () => MemberResource::getUrl('index'), shouldOpenInNewTab: true);
+    }
+
     /** Les types de blocs disponibles. */
     public static function blocks(): array
     {
@@ -191,16 +243,12 @@ class StaticPageResource extends Resource
                 ])->columns(2),
 
             Block::make('message')
-                ->label(fn (?array $state) => 'Mot d\'un responsable' . (filled($state['name'] ?? null) ? ' — ' . $state['name'] : ''))
+                ->label(fn (?array $state) => 'Mot d\'un responsable' . (($m = Member::find($state['member_id'] ?? null)) ? ' — ' . $m->name : ''))
                 ->icon('heroicon-o-user-circle')
                 ->schema([
                     ...static::heading(false),
-                    static::photo('photo', 'Photo'),
-                    Group::make([
-                        Forms\Components\TextInput::make('name')->label('Nom')->required()->maxLength(255),
-                        Forms\Components\TextInput::make('role')->label('Fonction')->maxLength(255),
-                        Forms\Components\Textarea::make('quote')->label('Citation mise en avant')->rows(3),
-                    ]),
+                    static::memberSelect('member_id', 'Responsable')->required()->columnSpanFull(),
+                    Forms\Components\Textarea::make('quote')->label('Citation mise en avant')->rows(3)->columnSpanFull(),
                     Forms\Components\RichEditor::make('content')->label('Message')->columnSpanFull(),
                     Forms\Components\Select::make('photo_position')->label('Position de la photo')
                         ->options(['left' => 'À gauche', 'right' => 'À droite'])->default('left')->native(false),
@@ -212,9 +260,14 @@ class StaticPageResource extends Resource
                 ->icon('heroicon-o-chat-bubble-bottom-center-text')
                 ->schema([
                     Forms\Components\Textarea::make('text')->label('Citation')->rows(3)->required()->columnSpanFull(),
-                    Forms\Components\TextInput::make('author')->label('Auteur')->maxLength(255),
-                    Forms\Components\TextInput::make('role')->label('Fonction')->maxLength(255),
-                    static::photo('photo', 'Photo de l\'auteur (facultative)'),
+                    static::memberSelect('member_id', 'Auteur (membre de l\'UPAC)')
+                        ->helperText('Ou laissez vide et saisissez un auteur externe ci-dessous.')
+                        ->live()
+                        ->columnSpanFull(),
+                    Forms\Components\TextInput::make('author')->label('Auteur externe')->maxLength(255)
+                        ->visible(fn (Get $get) => blank($get('member_id'))),
+                    Forms\Components\TextInput::make('role')->label('Fonction de l\'auteur externe')->maxLength(255)
+                        ->visible(fn (Get $get) => blank($get('member_id'))),
                     static::background()->default('dark'),
                 ])->columns(2),
 
@@ -245,52 +298,45 @@ class StaticPageResource extends Resource
                 ])->columns(2),
 
             Block::make('people')
-                ->label(fn (?array $state) => 'Équipe / personnes' . (filled($state['title'] ?? null) ? ' — ' . $state['title'] : ''))
+                ->label(fn (?array $state) => 'Équipe / membres' . (filled($state['title'] ?? null) ? ' — ' . $state['title'] : ''))
                 ->icon('heroicon-o-user-group')
                 ->schema([
                     ...static::heading(),
                     static::background(),
-                    Forms\Components\Repeater::make('items')
-                        ->label('Personnes')
-                        ->schema([
-                            static::photo('photo', 'Photo', 'pages/people'),
-                            Group::make([
-                                Forms\Components\TextInput::make('name')->label('Nom')->required()->maxLength(255),
-                                Forms\Components\TextInput::make('role')->label('Fonction / titre')->maxLength(255),
-                                Forms\Components\TextInput::make('group')->label('Service / faculté')->maxLength(255),
-                            ]),
-                        ])
-                        ->columns(2)
-                        ->grid(2)
-                        ->collapsible()
-                        ->itemLabel(fn (array $state) => $state['name'] ?? null)
-                        ->addActionLabel('Ajouter une personne')
-                        ->columnSpanFull(),
+                    ...static::memberSource('academique'),
                 ])->columns(2),
 
             Block::make('testimonials')
-                ->label(fn (?array $state) => 'Témoignages' . (filled($state['title'] ?? null) ? ' — ' . $state['title'] : ''))
-                ->icon('heroicon-o-chat-bubble-left-right')
+                ->label(fn (?array $state) => 'Témoignages d\'alumni' . (filled($state['title'] ?? null) ? ' — ' . $state['title'] : ''))
+                ->icon('heroicon-o-academic-cap')
                 ->schema([
                     ...static::heading(),
                     static::background(),
-                    Forms\Components\Repeater::make('items')
-                        ->label('Témoignages')
-                        ->schema([
-                            static::photo('photo', 'Photo', 'pages/testimonials'),
-                            Group::make([
-                                Forms\Components\TextInput::make('name')->label('Nom')->required()->maxLength(255),
-                                Forms\Components\TextInput::make('role')->label('Fonction / parcours')->maxLength(255),
-                                Forms\Components\TextInput::make('origin')->label('Pays d\'origine')->maxLength(120),
-                            ]),
-                            Forms\Components\TextInput::make('title')->label('Titre du témoignage')->maxLength(255)->columnSpanFull(),
-                            Forms\Components\Textarea::make('text')->label('Témoignage (laisser vide pour un simple portrait)')->rows(6)->columnSpanFull(),
+                    Forms\Components\Select::make('mode')
+                        ->label('Alumni à afficher')
+                        ->options([
+                            'all' => 'Tous les alumni visibles (mise à jour automatique)',
+                            'featured' => 'Seulement les alumni mis en avant',
+                            'selection' => 'Une sélection d\'alumni',
                         ])
-                        ->columns(2)
-                        ->collapsible()
-                        ->cloneable()
-                        ->itemLabel(fn (array $state) => $state['name'] ?? null)
-                        ->addActionLabel('Ajouter un témoignage')
+                        ->default('all')
+                        ->native(false)
+                        ->live()
+                        ->helperText('Ceux qui ont un témoignage s\'affichent en grand, les autres en portraits.'),
+                    Forms\Components\Select::make('alumni')
+                        ->label('Alumni (dans l\'ordre d\'affichage)')
+                        ->multiple()
+                        ->options(fn () => Alumnus::options())
+                        ->searchable()
+                        ->native(false)
+                        ->createOptionForm(AlumnusResource::fields())
+                        ->createOptionUsing(fn (array $data) => Alumnus::create($data)->getKey())
+                        ->hintAction(Action::make('manageAlumni')
+                            ->label('Gérer les alumni')
+                            ->icon('heroicon-o-arrow-top-right-on-square')
+                            ->url(fn () => AlumnusResource::getUrl('index'), shouldOpenInNewTab: true))
+                        ->required(fn (Get $get) => $get('mode') === 'selection')
+                        ->visible(fn (Get $get) => $get('mode') === 'selection')
                         ->columnSpanFull(),
                 ])->columns(2),
 

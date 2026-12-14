@@ -49,9 +49,7 @@ return [
         ]],
         ['type' => 'quote', 'data' => [
             'text' => 'En mettant en œuvre cette vision et cette organisation, l\'UPAC se positionne comme une institution clé pour le développement de l\'Afrique.',
-            'author' => 'C.T Jules NAMULI MUGARUKA',
-            'role' => 'Secrétaire Général Académique',
-            'photo' => 'sga-jules-namuli',
+            'member_id' => 'jules-namuli',
             'background' => 'dark',
         ]],
         ['type' => 'gallery', 'data' => [

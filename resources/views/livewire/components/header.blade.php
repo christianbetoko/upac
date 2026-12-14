@@ -382,6 +382,25 @@
                 transition-duration: .01ms !important;
             }
         }
+        /* Menu mobile : comme sur ordinateur, les colonnes des méga-menus (Qui sommes-nous ?, Organisation...)
+           s'affichent comme des intertitres avec leurs liens visibles, au lieu d'un 2e niveau caché derrière un « + ». */
+        .mean-container .mean-nav ul li.rs-menu-item > a.title {
+            pointer-events: none;
+            padding-top: 16px;
+            padding-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rs-theme-red, #d7141a);
+            border-top: 0;
+        }
+        .mean-container .mean-nav ul li.rs-menu-item > ul {
+            display: block !important;
+        }
+        .mean-container .mean-nav ul li.rs-menu-item > .mean-expand {
+            display: none !important;
+        }
     </style>
     <script>
         (() => {

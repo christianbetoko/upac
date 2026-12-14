@@ -12,9 +12,7 @@ return [
         ['type' => 'message', 'data' => [
             'eyebrow' => 'Secrétariat Général Académique',
             'title' => 'Une institution clé pour le développement de l\'Afrique',
-            'photo' => 'sga-jules-namuli',
-            'name' => 'C.T Jules NAMULI MUGARUKA',
-            'role' => 'Secrétaire Général Académique',
+            'member_id' => 'jules-namuli',
             'quote' => 'En mettant en œuvre cette vision et cette organisation, l\'UPAC se positionne comme une institution clé pour le développement de l\'Afrique.',
             'photo_position' => 'left',
             'background' => 'white',
