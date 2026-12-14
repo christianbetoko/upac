@@ -19,5 +19,12 @@ return [
             'content' => '<p>L\'Université Panafricaine du Congo aspire à devenir un phare d\'excellence académique et de recherche en Afrique en promouvant la formation de dirigeants compétents et engagés, capables de relever les défis continentaux et mondiaux.</p>'
                 . '<p>Le Secrétariat Général Académique veille à la mise en œuvre de cette vision au quotidien : coordination des facultés et des programmes, suivi de la recherche et de l\'innovation, et accompagnement des partenariats académiques.</p>',
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Au quotidien',
+            'title' => 'Le personnel administratif',
+            'intro' => 'Les femmes et les hommes qui accueillent, orientent et accompagnent étudiants, enseignants et partenaires.',
+            'background' => 'light',
+            'mode' => 'category', 'category' => 'administration',
+        ]],
     ],
 ];

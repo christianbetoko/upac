@@ -32,6 +32,13 @@ return [
                 ['icon' => 'ri-earth-line', 'title' => 'L\'ouverture sur le monde', 'text' => 'Grâce à notre dynamique d\'ouverture, nos partenariats et notre rigueur académique, nous offrons à la RDC une élite intellectuelle capable de dialoguer d\'égal à égal sur la scène internationale.'],
             ],
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Gouvernance',
+            'title' => "L'équipe de direction qui l'accompagne",
+            'intro' => "Autour du Président du Conseil d'Administration, l'équipe de direction conduit au quotidien la vie académique et administrative de l'université. Cliquez sur une personne pour découvrir sa fiche.",
+            'background' => 'light',
+            'mode' => 'selection', 'members' => ['willy-bongo-pasi', 'jules-namuli', 'vuvu-zayi-yan', 'wilfried-makiala'],
+        ]],
         ['type' => 'quote', 'data' => [
             'text' => 'Système LMD, excellence assurée : l\'UPAC trace la voie.',
             'member_id' => 'william-makiala',

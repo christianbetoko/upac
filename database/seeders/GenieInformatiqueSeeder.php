@@ -58,7 +58,7 @@ class GenieInformatiqueSeeder extends Seeder
                     ['title' => 'Décision du jury', 'text' => 'Le jury d\'admission se prononce. L\'entrée directe en Master 2 est possible sur décision du jury.'],
                     ['title' => 'Inscription', 'text' => 'Finalisez votre inscription et rejoignez la promotion à la rentrée académique.'],
                 ],
-                'contact_phone' => '+243 81 34 84 748 / +243 89 51 60 953',
+                'contact_phone' => null, // à défaut, la page affiche le téléphone de l'université
                 'contact_email' => null, // à défaut, la page affiche l'email de l'université
                 'location' => 'Rue Mpese n° 1, Q/ Maman Mobutu, commune de Mont-Ngafula (en diagonale de la SNEL, 5e rue Cité verte), Kinshasa — 1er site de l\'U.PA.C',
                 'meta_description' => 'Licence en Génie Informatique et Master en Ingénierie de Sécurité Informatique à l\'Université Panafricaine du Congo : programme, débouchés et admission.',

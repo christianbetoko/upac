@@ -31,5 +31,12 @@ return [
                 ['icon' => 'ri-team-line', 'title' => 'Un encadrement pédagogique de proximité', 'text' => 'Nos auditoires et salles de travaux dirigés sont planifiés pour favoriser des conditions d\'apprentissage optimales, en synergie étroite avec le corps professoral.'],
             ],
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Enseignement',
+            'title' => 'Le corps académique',
+            'intro' => "Professeurs et chefs de travaux qui portent les enseignements et la recherche à l'UPAC.",
+            'background' => 'white',
+            'mode' => 'category', 'category' => 'academique',
+        ]],
     ],
 ];

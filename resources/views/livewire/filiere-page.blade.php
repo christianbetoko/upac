@@ -463,8 +463,8 @@
                 </div>
                 <div class="d-flex gap-3 flex-wrap">
                     <a class="rs-btn has-theme-yellow" href="{{ $applyUrl() }}">Je candidate maintenant</a>
-                    @if($department->contact_phone)
-                    <a class="upac-fil-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', \Illuminate\Support\Str::before($department->contact_phone, '/')) }}"><i class="ri-phone-line"></i> Nous appeler</a>
+                    @if($contactPhones)
+                    <a class="upac-fil-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $contactPhones[0]) }}"><i class="ri-phone-line"></i> Nous appeler</a>
                     @endif
                 </div>
             </div>
@@ -502,9 +502,9 @@
                     <span class="upac-fil-eyebrow upac-reveal">Une question ?</span>
                     <h2 class="upac-fil-h2 upac-reveal">Contactez la filière</h2>
                     <div class="upac-fil-contact upac-reveal">
-                        @if($department->contact_phone)
+                        @if($contactPhones)
                         <div><i class="ri-phone-line"></i><span><small>Téléphone</small>
-                            @foreach(array_map('trim', explode('/', $department->contact_phone)) as $phone)
+                            @foreach($contactPhones as $phone)
                                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a>@if(! $loop->last)<br>@endif
                             @endforeach
                         </span></div>

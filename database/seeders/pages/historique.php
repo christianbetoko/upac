@@ -20,6 +20,13 @@ return [
             'image_position' => 'right',
             'background' => 'white',
         ]],
+        ['type' => 'profile', 'data' => [
+            'eyebrow' => "À l'origine de l'UPAC",
+            'title' => 'Le Promoteur',
+            'member_id' => 'william-makiala',
+            'photo_position' => 'left',
+            'background' => 'light',
+        ]],
         ['type' => 'timeline', 'data' => [
             'eyebrow' => 'Repères',
             'title' => 'Les grandes étapes',

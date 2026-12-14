@@ -76,6 +76,37 @@ class Member extends Model
             ->join('');
     }
 
+    /** Éléments de la fiche affichée sur le site : [icône, libellé, valeur], seulement ceux qui sont renseignés. */
+    public function facts(): array
+    {
+        return array_values(array_filter([
+            ['ri-briefcase-4-line', 'Fonction', $this->role],
+            ['ri-building-2-line', 'Service', $this->department],
+            ['ri-group-line', 'Catégorie', $this->categoryLabel()],
+            ['ri-map-pin-2-line', 'Pays', $this->country],
+        ], fn ($fact) => filled($fact[2])));
+    }
+
+    /** Le membre a-t-il une présentation (accroche ou biographie) à afficher ? */
+    public function hasProfile(): bool
+    {
+        return filled($this->headline) || filled($this->bio);
+    }
+
+    /** Données pour la fenêtre « fiche » des blocs équipe (Alpine). */
+    public function toCard(): array
+    {
+        return [
+            'name' => $this->name,
+            'role' => $this->role,
+            'photo' => $this->photoUrl(),
+            'initials' => $this->initials(),
+            'headline' => $this->headline,
+            'bio' => $this->bio,
+            'facts' => $this->facts(),
+        ];
+    }
+
     /** Liste pour les menus déroulants de l'administration : « Nom — fonction ». */
     public static function options(?string $category = null): array
     {

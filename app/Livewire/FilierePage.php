@@ -60,10 +60,12 @@ class FilierePage extends Component
             ])->values(),
         ])->values();
 
-        // Email de la filière, ou à défaut celui de l'université
-        $contactEmail = $department->contact_email ?: Enterprise::first()?->email;
+        // Coordonnées : celles de l'université (fiche Entreprise), sauf si la filière a les siennes
+        $enterprise = Enterprise::current();
+        $contactEmail = $department->contact_email ?: $enterprise?->email;
+        $contactPhones = array_values(array_filter(array_map('trim', preg_split('/[\/;]/', (string) ($department->contact_phone ?: $enterprise?->phone)))));
 
-        return view('livewire.filiere-page', compact('department', 'programs', 'explorer', 'contactEmail'))
+        return view('livewire.filiere-page', compact('department', 'programs', 'explorer', 'contactEmail', 'contactPhones'))
             ->title($department->name . ' - U.PA.C');
     }
 }

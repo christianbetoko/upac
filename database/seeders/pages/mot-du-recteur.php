@@ -21,5 +21,12 @@ return [
                 . '<blockquote>« L\'éducation est l\'arme la plus puissante pour changer le monde. »</blockquote>'
                 . '<p>À l\'UPAC, nous dotons nos étudiants de cette arme pour transformer durablement l\'Afrique et la RDC.</p>',
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Gouvernance',
+            'title' => 'Aux côtés du Recteur',
+            'intro' => "Le Rectorat travaille en étroite collaboration avec la présidence et les services de l'université.",
+            'background' => 'light',
+            'mode' => 'selection', 'members' => ['william-makiala', 'jules-namuli', 'vuvu-zayi-yan'],
+        ]],
     ],
 ];

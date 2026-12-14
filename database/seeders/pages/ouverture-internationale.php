@@ -38,5 +38,12 @@ return [
             'role' => 'Ouverture internationale',
             'background' => 'dark',
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Gouvernance',
+            'title' => "Ils portent l'ouverture de l'UPAC",
+            'intro' => 'La présidence et le rectorat accompagnent chaque nouveau partenariat international.',
+            'background' => 'light',
+            'mode' => 'selection', 'members' => ['william-makiala', 'willy-bongo-pasi'],
+        ]],
     ],
 ];

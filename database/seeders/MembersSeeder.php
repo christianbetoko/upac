@@ -23,7 +23,16 @@ class MembersSeeder extends Seeder
             $data['slug'] ??= Str::slug($data['name']);
             $data['sort'] = $sort[$data['category']] = ($sort[$data['category']] ?? 0) + 1;
 
-            if (Member::where('slug', $data['slug'])->exists()) {
+            if ($existing = Member::where('slug', $data['slug'])->first()) {
+                // Membre déjà en base : on ne complète que l'accroche et la biographie restées vides.
+                $missing = array_filter(
+                    array_intersect_key($data, array_flip(['headline', 'bio'])),
+                    fn ($value, $key) => blank($existing->{$key}),
+                    ARRAY_FILTER_USE_BOTH
+                );
+                if ($missing) {
+                    $existing->update($missing);
+                }
                 continue;
             }
 
@@ -57,11 +66,11 @@ class MembersSeeder extends Seeder
 
         return [
             // Direction & gouvernance (brochure p. 3 à 7 et 15)
-            $direction(['slug' => 'william-makiala', 'name' => 'MAKIALA MATOMA William', 'role' => 'Président du Conseil d\'Administration', 'department' => 'Présidence', 'photo' => 'pca-william-makiala']),
-            $direction(['slug' => 'willy-bongo-pasi', 'name' => 'Professeur Émérite Willy BONGO PASI MOKE SANGOL', 'role' => 'Recteur de l\'U.PA.C', 'department' => 'Rectorat', 'photo' => 'recteur-portrait']),
-            $direction(['slug' => 'jules-namuli', 'name' => 'C.T Jules NAMULI MUGARUKA', 'role' => 'Secrétaire Général Académique', 'department' => 'Secrétariat Général Académique', 'photo' => 'sga-jules-namuli']),
-            $direction(['slug' => 'vuvu-zayi-yan', 'name' => 'C.T VUVU ZAYI YAN', 'role' => 'Directeur des services académiques', 'department' => 'Services académiques', 'photo' => 'dsa-vuvu-zayi']),
-            $direction(['slug' => 'wilfried-makiala', 'name' => 'Wilfried MAKIALA', 'role' => 'Assistant du PCA, chargé des Coopérations internationales', 'department' => 'Coopération internationale', 'photo' => 'wilfried-makiala']),
+            $direction(['slug' => 'william-makiala', 'name' => 'MAKIALA MATOMA William', 'role' => 'Président du Conseil d\'Administration', 'department' => 'Présidence', 'photo' => 'pca-william-makiala', 'headline' => 'À l\'origine de la vision panafricaine de l\'UPAC', 'bio' => "Promoteur de l'Université Panafricaine du Congo, agréée par l'Arrêté Ministériel N°004/MINESUP/CABMIN/DESP/KOB/2010 du 7 janvier 2010, il préside son Conseil d'Administration.\n\nPorteur de la vision fondatrice de l'UPAC — offrir à la jeunesse congolaise et africaine une formation d'excellence, ouverte sur le continent —, il a engagé l'université dès ses premiers pas dans le système Licence-Master-Doctorat, dont elle est devenue un pionnier en République démocratique du Congo.\n\nIl dirige l'institution avec une équipe de direction composée de vice-présidents, de doyens des facultés et de responsables de départements, pour une prise de décision participative et efficace."]),
+            $direction(['slug' => 'willy-bongo-pasi', 'name' => 'Professeur Émérite Willy BONGO PASI MOKE SANGOL', 'role' => 'Recteur de l\'U.PA.C', 'department' => 'Rectorat', 'photo' => 'recteur-portrait', 'headline' => 'Professeur émérite, garant de l\'excellence académique', 'bio' => "Professeur émérite, il conduit le Rectorat de l'Université Panafricaine du Congo.\n\nIl veille à la qualité des enseignements et à la rigueur des évaluations semestrielles, et ancre l'UPAC dans les outils de son époque — bibliothèques virtuelles, plateformes numériques de suivi — pour tenir la promesse d'un leadership dans le système LMD en RDC."]),
+            $direction(['slug' => 'jules-namuli', 'name' => 'C.T Jules NAMULI MUGARUKA', 'role' => 'Secrétaire Général Académique', 'department' => 'Secrétariat Général Académique', 'photo' => 'sga-jules-namuli', 'headline' => 'Chef de Travaux, à la tête du Secrétariat Général Académique', 'bio' => "Chef de Travaux, il dirige le Secrétariat Général Académique, qui met en œuvre au quotidien la vision de l'UPAC : coordination des facultés et des programmes, suivi de la recherche et de l'innovation, et accompagnement des partenariats académiques."]),
+            $direction(['slug' => 'vuvu-zayi-yan', 'name' => 'C.T VUVU ZAYI YAN', 'role' => 'Directeur des services académiques', 'department' => 'Services académiques', 'photo' => 'dsa-vuvu-zayi', 'headline' => 'Chef de Travaux, pour une administration tournée vers l\'étudiant', 'bio' => "Chef de Travaux, il dirige les services académiques de l'UPAC avec une conviction : la réussite du système LMD repose sur une administration moderne, transparente et résolument tournée vers le service à l'étudiant."]),
+            $direction(['slug' => 'wilfried-makiala', 'name' => 'Wilfried MAKIALA', 'role' => 'Assistant du PCA, chargé des Coopérations internationales', 'department' => 'Coopération internationale', 'photo' => 'wilfried-makiala', 'headline' => 'Artisan de l\'ouverture internationale de l\'UPAC', 'bio' => "Assistant du Président du Conseil d'Administration, il est chargé des coopérations internationales : accueil des délégations et des ambassadeurs, et développement de partenariats qui renforcent le rayonnement académique de l'UPAC au-delà des frontières."]),
 
             // Personnel administratif (p. 8)
             $admin(['slug' => 'carmella', 'name' => 'Madame Carmella', 'role' => 'Secrétaire de Direction', 'department' => 'Direction', 'photo' => 'carmella']),

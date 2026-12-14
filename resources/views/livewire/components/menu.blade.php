@@ -4,11 +4,11 @@
                                         <a href="{{route('home')}}">Accueil</a>
                                     </li>
                                     <!-- services menu -->
-                                    <li class="menu-item-has-children rs-mega-menu">
+                                    <li class="menu-item-has-children rs-mega-menu {{ request()->routeIs('page') ? 'active' : '' }}">
                                         <a href="javascript:void(0)">L'université</a>
                                         <ul class="mega-menu mega-grid">
                                             <li class="rs-menu-item">
-                                                <a href="#" class="title">Qui sommes nous?</a>
+                                                <a href="#" class="title"><i class="ri-government-line" aria-hidden="true"></i>Qui sommes nous?</a>
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('a-propos') }}">A propos</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('historique') }}">Historique</a></li>
@@ -20,7 +20,7 @@
                                                 </ul>
                                             </li>
                                             <li class="rs-menu-item">
-                                                <a href="#" class="title">Organisation</a>
+                                                <a href="#" class="title"><i class="ri-organization-chart" aria-hidden="true"></i>Organisation</a>
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('organisation-administrative') }}">Organisation administrative</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('strategies-pedagogiques') }}">Stratégies pédagogiques</a></li>
@@ -29,7 +29,7 @@
                                                 </ul>
                                             </li>
                                             <li class="rs-menu-item">
-                                                <a href="#" class="title">Gouvernance</a>
+                                                <a href="#" class="title"><i class="ri-shield-star-line" aria-hidden="true"></i>Gouvernance</a>
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('mot-du-president') }}">La présidence</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('mot-du-recteur') }}">Le Rectorat</a></li>
@@ -39,7 +39,7 @@
                                                 </ul>
                                             </li>
                                              <li class="rs-menu-item">
-                                                <a href="#" class="title">Campus</a>
+                                                <a href="#" class="title"><i class="ri-building-4-line" aria-hidden="true"></i>Campus</a>
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Bibliothèque (BU)</a></li>
                 <li><a href="{{ \App\Models\Page::link('infrastructures') }}">Salles Informatiques</a></li>
@@ -50,14 +50,22 @@
                                                     
                                                 </ul>
                                             </li>
+                                            <li class="upac-mega-promo">
+                                                @php($upacYear = now()->month >= 7 ? now()->year : now()->year - 1)
+                                                <a href="{{ route('admission') }}" class="upac-mega-promo-card" style="--promo-img: url('{{ asset('storage/pages/seed/facade-upac.jpg') }}')">
+                                                    <span class="upac-mega-promo-tag">Inscriptions ouvertes</span>
+                                                    <strong>Année académique {{ $upacYear }}-{{ $upacYear + 1 }}</strong>
+                                                    <span class="upac-mega-promo-link">Je m'inscris <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
                                          
                                         </ul>
                                     </li>
-                                       <li class="menu-item-has-children rs-mega-menu">
+                                       <li class="menu-item-has-children rs-mega-menu {{ request()->routeIs('filiere') ? 'active' : '' }}">
                                         <a href="javascript:void(0)">Formations</a>
                                         <ul class="mega-menu mega-grid">
                                             <li class="rs-menu-item">
-                                                <a href="#" class="title">Cursus LMD</a>
+                                                <a href="#" class="title"><i class="ri-graduation-cap-line" aria-hidden="true"></i>Cursus LMD</a>
                                                 <ul>
                                                     <li><a href="{{ route('filiere', 'genie-informatique-ia') }}">Génie Informatique & IA</a></li>
                                                     <li><a href="#">Architecture</a></li>
@@ -72,7 +80,7 @@
                                             </li>
                                            
                                             <li class="rs-menu-item">
-                                                <a href="#" class="title">Formations continues</a>
+                                                <a href="#" class="title"><i class="ri-lightbulb-flash-line" aria-hidden="true"></i>Formations continues</a>
                                                                                       <ul>
                                                   <li><a href="#">Séminaires & Ateliers</a></li>
         <li><a href="#">Certifications </a></li>
@@ -81,6 +89,13 @@
                                                    
                                                     
                                                 </ul>
+                                            </li>
+                                            <li class="upac-mega-promo">
+                                                <a href="{{ route('filiere', 'genie-informatique-ia') }}" class="upac-mega-promo-card is-tech">
+                                                    <span class="upac-mega-promo-tag">À la une</span>
+                                                    <strong>Génie Informatique & Intelligence Artificielle</strong>
+                                                    <span class="upac-mega-promo-link">Découvrir la filière <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                                                </a>
                                             </li>
                                         </ul>
                                     </li>

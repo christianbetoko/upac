@@ -20,6 +20,13 @@ return [
             'background' => 'white',
         ]],
         ['type' => 'people', 'data' => [
+            'eyebrow' => 'Direction & gouvernance',
+            'title' => "L'équipe de direction",
+            'intro' => "La présidence, le rectorat et les directions qui pilotent l'université.",
+            'background' => 'white',
+            'mode' => 'category', 'category' => 'direction',
+        ]],
+        ['type' => 'people', 'data' => [
             'eyebrow' => 'Le personnel administratif',
             'title' => 'Les visages de notre administration',
             'background' => 'light',

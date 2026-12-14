@@ -22,14 +22,18 @@
                                     </div>
                                     <div class="rs-footer-widget-contact-info">
                                         
+                                        @if($enterprise->phones())
                                         <div class="rs-footer-content-item">
                                             <span>Téléphone:</span>
-                                            <a href="tel:{{ $enterprise->phone }}">{{ $enterprise->phone }}</a>
+                                            @foreach($enterprise->phones() as $phone)<a href="{{ $enterprise->telLink($phone) }}">{{ $phone }}</a>@if(! $loop->last)<br>@endif @endforeach
                                         </div>
+                                        @endif
+                                        @if($enterprise->email)
                                         <div class="rs-footer-content-item">
                                             <span>Email:</span>
                                             <a href="mailto:{{ $enterprise->email }}">{{ $enterprise->email }}</a>
                                         </div>
+                                        @endif
                                     </div>
                                     <div class="rs-footer-app-badges">
                                         <a href="#">

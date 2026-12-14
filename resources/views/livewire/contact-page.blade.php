@@ -114,7 +114,11 @@
                                 <div class="rs-contact-content">
                                     <h5 class="rs-contact-title">Téléphone</h5>
                                     <div class="rs-contact-links">
-                                        <a href="tel:{{ $enterprise->phone }}">{{ $enterprise->phone }}</a>
+                                        @forelse($enterprise->phones() as $phone)
+                                            <a href="{{ $enterprise->telLink($phone) }}">{{ $phone }}</a>
+                                        @empty
+                                            <a href="#contact-form">Écrivez-nous via le formulaire</a>
+                                        @endforelse
                                        
                                     </div>
                                 </div>
@@ -179,7 +183,7 @@
                 <div class="row g-5">
                     <div class="col-xl-12">
                         <div class="rs-contact-wrapper">
-                            <div class="rs-contact-form">
+                            <div class="rs-contact-form" id="contact-form">
                                 <div class="section-title-wrapper mb-30">
                                     <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">
                                         <span class="split-text">Contactez-nous</span>

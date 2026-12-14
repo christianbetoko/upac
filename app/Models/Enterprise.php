@@ -27,4 +27,22 @@ class Enterprise extends Model
 protected $casts = [
     'is_maintenance' => 'boolean', // <-- Cast automatique
 ];
+
+    /** Coordonnées de l'université (fiche « Entreprise » du backoffice), partagées par tout le site. */
+    public static function current(): ?self
+    {
+        return static::first();
+    }
+
+    /** Numéros saisis dans le champ téléphone (plusieurs possibles, séparés par « / » ou « ; »). */
+    public function phones(): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/[\/;]/', (string) $this->phone))));
+    }
+
+    /** Lien « tel: » propre (sans espaces ni points) pour un numéro, par défaut le premier. */
+    public function telLink(?string $phone = null): string
+    {
+        return 'tel:' . preg_replace('/[^0-9+]/', '', $phone ?? ($this->phones()[0] ?? ''));
+    }
 }

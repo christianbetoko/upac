@@ -483,13 +483,17 @@
                                     </div>
                                     <h6 class="rs-cta-title">Vous avez besoin d'aide ?</h6>
                                     <div class="rs-cta-contact">
-                                        <a href="tel:{{$enterprise->phone}}" class="contact-phone">
-                                            {{$enterprise->phone}}
+                                        @foreach($enterprise->phones() as $phone)
+                                        <a href="{{ $enterprise->telLink($phone) }}" class="contact-phone">
+                                            {{ $phone }}
                                         </a>
+                                        @endforeach
 
+                                        @if($enterprise->email)
                                         <a href="mailto:{{$enterprise->email}}" class="contact-email">
                                             {{$enterprise->email}}
                                         </a>
+                                        @endif
                                     </div>
                                     <div class="rs-cta-btn">
                                         <a class="rs-btn has-icon has-bg-white hover-yellow" href="{{route('contact')}}">

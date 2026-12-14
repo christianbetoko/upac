@@ -88,7 +88,7 @@
 </main>
 
 <style>
-    .upac-pg { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --ink: var(--rs-title-tertiary, #051435); --cream: var(--rs-bg-primary, #F6F4EE); --muted: var(--rs-text-secondary, #656565); }
+    .upac-pg, .upac-pg-member-modal, .upac-pg-lightbox { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --ink: var(--rs-title-tertiary, #051435); --cream: var(--rs-bg-primary, #F6F4EE); --muted: var(--rs-text-secondary, #656565); }
     .upac-pg { overflow-x: clip; }
     .upac-pg section[id] { scroll-margin-top: 150px; }
     .upac-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
@@ -227,6 +227,63 @@
     .upac-pg-portrait-initials { flex: none; width: 74px; height: 74px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--blue); color: var(--yellow); font-family: var(--rs-ff-title); font-size: 24px; border: 3px solid var(--yellow); }
     .upac-pg-portrait-mini strong { display: block; font-size: 15.5px; color: var(--ink); line-height: 1.3; }
     .upac-pg-portrait-mini span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+    /* Fiche d'un membre (sous le portrait, bloc portrait, fenêtre de l'équipe) */
+    .upac-pg-facts { margin-top: 22px; padding: 22px 24px; border-radius: 22px; background: #fff; border: 1px solid rgba(0, 31, 56, .07); box-shadow: 0 24px 50px -36px rgba(0, 31, 56, .55); }
+    .is-white .upac-pg-facts.is-under-portrait { background: var(--cream); border: 0; box-shadow: none; }
+    .upac-pg-profile .upac-pg-facts { margin-top: 18px; padding: 0; border: 0; background: none; box-shadow: none; }
+    .upac-pg-facts-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .upac-pg-facts-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .upac-pg-facts-list i { flex: none; display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 12px; background: rgba(0, 58, 101, .08); color: var(--blue); font-size: 18px; }
+    .upac-pg-facts-list small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .upac-pg-facts-headline { position: relative; margin: 18px 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); font-family: var(--rs-ff-title); font-size: 17px; font-style: italic; line-height: 1.5; color: var(--blue); }
+    .upac-pg-facts-bio { margin-top: 14px; }
+    .upac-pg-facts-bio-text { font-size: 15px; line-height: 1.75; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+    .upac-pg-facts-bio[x-data] .upac-pg-facts-bio-text { max-height: 8.8em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+    .upac-pg-facts-bio.is-open .upac-pg-facts-bio-text { max-height: none; -webkit-mask-image: none; mask-image: none; }
+    .upac-pg-facts-more { margin-top: 6px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 700; color: var(--red); }
+    .is-dark .upac-pg-facts-list li, .is-dark .upac-pg-profile-name { color: #fff; }
+    .is-dark .upac-pg-facts-bio-text { color: rgba(255,255,255,.75); }
+
+    /* Signature d'un message */
+    .upac-pg-signature { display: flex; align-items: center; gap: 16px; margin-top: 34px; padding-top: 26px; border-top: 1px dashed rgba(0, 31, 56, .18); }
+    .upac-pg-signature img { flex: none; width: 66px; height: 66px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--yellow); }
+    .upac-pg-signature .upac-pg-portrait-initials { width: 66px; height: 66px; font-size: 22px; }
+    .upac-pg-signature strong { display: block; font-family: var(--rs-ff-title); font-size: 19px; color: var(--ink); line-height: 1.3; }
+    .upac-pg-signature span { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; color: var(--red); }
+    .is-dark .upac-pg-signature strong { color: #fff; }
+
+    /* Bloc « Portrait d'un membre » */
+    .upac-pg-profile { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; padding: clamp(22px, 3vw, 36px); border-radius: 30px; background: #fff; box-shadow: 0 40px 80px -50px rgba(0, 31, 56, .55); }
+    .is-white .upac-pg-profile { background: var(--cream); box-shadow: none; }
+    .is-dark .upac-pg-profile { background: rgba(255,255,255,.05); box-shadow: none; }
+    .upac-pg-profile.is-right .upac-pg-profile-photo { order: 2; }
+    .upac-pg-profile-photo { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 4 / 5; background: linear-gradient(135deg, var(--blue), #0b5a94); }
+    .upac-pg-profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .upac-pg-profile-tag { position: absolute; left: 16px; top: 16px; padding: 5px 12px; border-radius: 20px; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .upac-pg-profile-name { margin: 0; font-size: clamp(24px, 2.4vw, 32px); color: var(--ink); }
+    .upac-pg-profile-role { margin: 6px 0 0; font-size: 15.5px; font-weight: 700; color: var(--red); }
+    .upac-pg-profile .upac-pg-rich { margin-top: 18px; }
+    @media (max-width: 767px) { .upac-pg-profile { grid-template-columns: 1fr; } .upac-pg-profile.is-right .upac-pg-profile-photo { order: 0; } .upac-pg-profile-photo { max-height: 420px; } }
+
+    /* Équipe : cartes cliquables + fenêtre « fiche » */
+    .upac-pg-person.is-clickable { cursor: pointer; }
+    .upac-pg-person.is-clickable:focus-visible { outline: 3px solid var(--yellow); outline-offset: 6px; border-radius: 22px; }
+    .upac-pg-person-more { position: absolute; left: 50%; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 30px; background: rgba(255,255,255,.95); color: var(--blue); font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); transition: opacity .3s, transform .3s; }
+    .upac-pg-person.is-clickable:hover .upac-pg-person-more, .upac-pg-person.is-clickable:focus-visible .upac-pg-person-more { opacity: 1; transform: translate(-50%, 0); }
+    @media (hover: none) { .upac-pg-person-more { opacity: 1; transform: translate(-50%, 0); } }
+    .upac-pg-person-headline { margin-top: 10px !important; font-size: 14px !important; font-style: italic; line-height: 1.5; }
+    .upac-pg-member-modal { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 10, 25, .75); backdrop-filter: blur(4px); }
+    .upac-pg-member-modal-card { position: relative; display: grid; grid-template-columns: 300px 1fr; width: min(860px, 100%); max-height: calc(100vh - 40px); overflow: auto; border-radius: 28px; background: #fff; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+    .upac-pg-member-modal-photo { position: relative; min-height: 340px; background: linear-gradient(135deg, var(--blue), #0b5a94); }
+    .upac-pg-member-modal-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .upac-pg-member-modal-body { padding: 34px 34px 30px; }
+    .upac-pg-member-modal-body h3 { margin: 0 40px 0 0; font-size: 26px; color: var(--ink); }
+    .upac-pg-member-modal-body .upac-pg-facts-list { margin-top: 20px; }
+    .upac-pg-member-modal-body .upac-pg-facts-bio-text { margin-top: 14px; }
+    .upac-pg-member-modal-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--cream); color: var(--ink); font-size: 22px; }
+    .upac-pg-member-modal-close:hover { background: var(--yellow); }
+    @media (max-width: 767px) { .upac-pg-member-modal-card { grid-template-columns: 1fr; } .upac-pg-member-modal-photo { min-height: 0; aspect-ratio: 4 / 3; } .upac-pg-member-modal-body { padding: 24px; } }
 
     /* Galerie */
     .upac-pg-gallery { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 230px; gap: 16px; }

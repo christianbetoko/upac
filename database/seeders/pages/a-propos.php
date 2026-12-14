@@ -65,6 +65,13 @@ return [
                 ['image' => 'salle-informatique', 'caption' => 'Salle informatique', 'subcaption' => ''],
             ],
         ]],
+        ['type' => 'people', 'data' => [
+            'eyebrow' => 'Gouvernance',
+            'title' => "Ceux qui dirigent l'UPAC",
+            'intro' => "Une équipe de direction engagée pour l'excellence, l'innovation et l'épanouissement de chaque étudiant.",
+            'background' => 'white',
+            'mode' => 'category', 'category' => 'direction',
+        ]],
         ['type' => 'cta', 'data' => [
             'title' => 'Inscriptions ouvertes — année académique 2026-2027',
             'text' => 'Droit, Médecine, Économie, Architecture, Communication, Sciences de santé, Informatique, Relations internationales. Av. M\'pesé 01, Q. Dumez, Mont Ngafula (Route de Matadi, en face de la 4e rue) — (+243) 89 70 14 134 / 90 04 59 582.',

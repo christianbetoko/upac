@@ -253,6 +253,28 @@ class StaticPageResource extends Resource
                     Forms\Components\Select::make('photo_position')->label('Position de la photo')
                         ->options(['left' => 'À gauche', 'right' => 'À droite'])->default('left')->native(false),
                     static::background(),
+                    Forms\Components\Toggle::make('show_profile')->label('Afficher la fiche du responsable sous sa photo')
+                        ->helperText('Fonction, service, pays et présentation, tirés de sa fiche « Membres de l\'UPAC ».')
+                        ->default(true),
+                    Forms\Components\Toggle::make('signature')->label('Signer le message (photo, nom et fonction)')
+                        ->default(true),
+                ])->columns(2),
+
+            Block::make('profile')
+                ->label(fn (?array $state) => 'Portrait d\'un membre' . (($m = Member::find($state['member_id'] ?? null)) ? ' — ' . $m->name : ''))
+                ->icon('heroicon-o-identification')
+                ->schema([
+                    ...static::heading(false),
+                    static::memberSelect('member_id', 'Membre')->required()->columnSpanFull()
+                        ->helperText('Photo, fonction, service, pays, accroche et biographie viennent de la fiche du membre.'),
+                    Forms\Components\RichEditor::make('content')->label('Texte complémentaire (facultatif)')
+                        ->helperText('Affiché après la biographie, propre à cette page.')
+                        ->columnSpanFull(),
+                    Forms\Components\Select::make('photo_position')->label('Position de la photo')
+                        ->options(['left' => 'À gauche', 'right' => 'À droite'])->default('left')->native(false),
+                    static::background(),
+                    Forms\Components\TextInput::make('button_label')->label('Texte du bouton (facultatif)')->maxLength(80),
+                    Forms\Components\TextInput::make('button_url')->label('Lien du bouton')->maxLength(255),
                 ])->columns(2),
 
             Block::make('quote')

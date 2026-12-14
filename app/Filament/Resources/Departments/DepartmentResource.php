@@ -186,11 +186,14 @@ class DepartmentResource extends Resource
                             Section::make('Contact de la filière')
                                 ->schema([
                                     Forms\Components\TextInput::make('contact_phone')
-                                        ->label('Téléphone(s)')
-                                        ->placeholder('+243 81 34 84 748 / +243 89 51 60 953')
+                                        ->label('Téléphone(s) propre(s) à la filière')
+                                        ->placeholder('Vide = numéro de l\'université')
+                                        ->helperText('Laissez vide pour afficher le téléphone de l\'université (fiche Entreprise). Plusieurs numéros : séparez-les par « / ».')
                                         ->maxLength(255),
                                     Forms\Components\TextInput::make('contact_email')
-                                        ->label('Email')
+                                        ->label('Email propre à la filière')
+                                        ->placeholder('Vide = email de l\'université')
+                                        ->helperText('Laissez vide pour afficher l\'email de l\'université.')
                                         ->email()
                                         ->maxLength(255),
                                     Forms\Components\TextInput::make('location')

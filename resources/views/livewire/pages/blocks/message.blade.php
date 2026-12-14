@@ -1,6 +1,8 @@
 @php
     $member = \App\Models\Member::findActive($data['member_id'] ?? null);
     $right = ($data['photo_position'] ?? 'left') === 'right';
+    $showProfile = $data['show_profile'] ?? true;
+    $signature = $data['signature'] ?? true;
 @endphp
 <div class="container">
     <div class="row g-4 g-lg-5 align-items-start {{ $right ? 'flex-row-reverse' : '' }}">
@@ -18,6 +20,9 @@
                         @if($member->role)<span>{{ $member->role }}</span>@endif
                     </div>
                 </div>
+                @if($showProfile && ($member->hasProfile() || $member->department || $member->country))
+                    @include('livewire.pages.blocks._member-facts', ['member' => $member, 'skip' => ['Fonction', 'Catégorie'], 'class' => 'upac-reveal is-under-portrait'])
+                @endif
             </div>
         </div>
         @endif
@@ -28,6 +33,19 @@
             @endif
             @if(filled($data['content'] ?? null))
                 <div class="upac-pg-rich upac-reveal">{!! str($data['content'])->sanitizeHtml() !!}</div>
+            @endif
+            @if($member && $signature)
+                <div class="upac-pg-signature upac-reveal">
+                    @if($member->photoUrl())
+                        <img src="{{ $member->photoUrl() }}" alt="" loading="lazy">
+                    @else
+                        <span class="upac-pg-portrait-initials">{{ $member->initials() }}</span>
+                    @endif
+                    <div>
+                        <strong>{{ $member->name }}</strong>
+                        @if($member->role)<span>{{ $member->role }}</span>@endif
+                    </div>
+                </div>
             @endif
         </div>
     </div>
