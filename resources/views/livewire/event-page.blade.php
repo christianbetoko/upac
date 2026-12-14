@@ -1,59 +1,26 @@
 <div>
     <!-- Body main wrapper start -->
-    <main>
+    <main class="upac-ev-main">
 
-        <!-- breadcrumb area start -->
-        <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-            <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
+        <x-upac-hero
+            kicker="Agenda U.PA.C"
+            title="Conférences, cérémonies <em>&amp; rencontres</em>"
+            subtitle="Journées portes ouvertes, collations, colloques scientifiques : retrouvez tous les rendez-vous de l'Université Panafricaine du Congo et réservez votre place."
+            :image="asset('storage/pages/seed/amphitheatre.jpg')"
+            :crumbs="['Événements']">
+            <div class="upac-hero-stats">
+                <span><i class="ri-calendar-event-line"></i><strong>{{ $counts['a-venir'] }}</strong> à venir</span>
+                <span><i class="ri-history-line"></i><strong>{{ $counts['passes'] }}</strong> passé{{ $counts['passes'] > 1 ? 's' : '' }}</span>
             </div>
-            <div class="rs-breadcrumb-shape">
-                <img src="{{asset('assets/images/shape/arrow-shape-two.webp')}}" alt="image">
-            </div>
-            <div class="container-fluid g-0">
-                <div class="row">
-                    <div class="col-xl-5 col-lg-6">
-                        <div class="rs-breadcrumb-wrapper">
-                            <div class="rs-breadcrumb-menu">
-                                <nav>
-                                    <ul>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('home')}}">
-                                                Accueil
-                                            </a>
-                                            <span class="rs-breadcrumb-icon">
-                                    <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                          d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </li>
-                                        <li class="rs-breadcumb-item">
-                                            Événements
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">Événements</h1>
-                                <span class="rs-breadcrumb-line"></span>
-                            </div>
-                            <p class="rs-breadcrumb-desc">Conférences, séminaires, journées portes ouvertes et rencontres : participez à la vie académique de l'U.PA.C.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- breadcrumb area end -->
+        </x-upac-hero>
 
         <!-- event area start -->
-        <section class="upac-events bg-primary section-space">
+        <section class="upac-events upac-list" data-list-top>
             <div class="container">
 
                 <div class="upac-events-head">
                     <div>
-                        <span class="upac-events-kicker"><i class="ri-calendar-event-line"></i> Agenda U.PA.C</span>
+                        <span class="upac-events-kicker"><i class="ri-calendar-event-line"></i> Calendrier</span>
                         <h2 class="upac-events-heading">
                             @if($periode === 'passes') Retour sur nos événements @else Ne manquez rien de la vie universitaire @endif
                         </h2>
@@ -73,7 +40,7 @@
                 @if($featured && $events->onFirstPage())
                 @php($badge = $featured->statusBadge())
                 <!-- prochain événement -->
-                <article class="upac-ev-featured" wire:key="featured-{{ $featured->id }}">
+                <article class="upac-ev-featured upac-list-enter" wire:key="featured-{{ $featured->id }}">
                     <div class="upac-ev-featured-media" style="background-image: url('{{ $featured->coverUrl() }}')"></div>
                     <div class="upac-ev-featured-overlay"></div>
                     <div class="upac-ev-featured-content">
@@ -125,21 +92,17 @@
 
                 @if($events->isNotEmpty())
                     @if($featured && $events->onFirstPage())
-                        <h4 class="upac-events-subheading">Également au programme</h4>
+                        <h4 class="upac-events-subheading upac-list-enter">Également au programme</h4>
                     @endif
                     <div class="row g-4">
                         @foreach($events as $event)
-                        <div class="col-xl-4 col-md-6" wire:key="event-{{ $event->id }}">
+                        <div class="col-xl-4 col-md-6 upac-list-enter" style="animation-delay: {{ ($loop->index % 3) * 70 }}ms" wire:key="event-{{ $event->id }}">
                             <x-event-card :event="$event" />
                         </div>
                         @endforeach
                     </div>
 
-                    <div class="pagination-wrapper mt-50">
-                        <div class="common-pagination text-start">
-                            {{ $events->links() }}
-                        </div>
-                    </div>
+                    {{ $events->links() }}
                 @elseif(! $featured)
                     <div class="upac-events-empty">
                         <div class="upac-events-empty-icon"><i class="ri-calendar-2-line"></i></div>
@@ -150,7 +113,7 @@
                             <h4>Aucun événement à venir pour le moment</h4>
                             <p>Revenez bientôt : de nouvelles conférences, cérémonies et journées portes ouvertes sont en préparation.</p>
                             @if($counts['passes'] > 0)
-                            <button type="button" wire:click="setPeriode('passes')" class="rs-btn has-theme-yellow mt-10">Revoir les événements passés</button>
+                            <button type="button" wire:click="setPeriode('passes')" class="upac-list-btn mt-10">Revoir les événements passés</button>
                             @endif
                         @endif
                     </div>
@@ -173,13 +136,15 @@
         .upac-events-subheading { margin: 0 0 24px; font-size: 22px; display: flex; align-items: center; gap: 14px; }
         .upac-events-subheading::after { content: ""; flex: 1; height: 1px; background: var(--rs-border-primary, #ddd); }
 
-        .upac-events-switch { display: inline-flex; padding: 6px; border-radius: 50px; background: #fff; box-shadow: 0 8px 24px -14px rgba(0, 58, 101, .4); }
+        .upac-events-head { padding: 26px 30px; border-radius: 26px; background: #fff; box-shadow: 0 20px 50px -36px rgba(0,31,56,.5); align-items: center; }
+        .upac-events-heading { font-size: clamp(22px, 2.4vw, 30px); }
+        .upac-events-switch { display: inline-flex; padding: 6px; border-radius: 50px; background: #F6F4EE; }
         .upac-events-switch button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: 0; border-radius: 50px; background: transparent; font-weight: 600; color: var(--rs-title-tertiary, #051435); transition: background .3s, color .3s; }
-        .upac-events-switch button span { min-width: 24px; padding: 1px 7px; border-radius: 20px; font-size: 12px; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); }
+        .upac-events-switch button span { min-width: 24px; padding: 1px 7px; border-radius: 20px; font-size: 12px; background: #fff; color: var(--rs-theme-blue, #003A65); }
         .upac-events-switch button.is-active { background: var(--rs-theme-blue, #003A65); color: #fff; }
         .upac-events-switch button.is-active span { background: var(--rs-theme-yellow, #FDC72F); color: var(--rs-title-tertiary, #051435); }
 
-        .upac-ev-featured { position: relative; overflow: hidden; border-radius: 24px; margin-bottom: 50px; min-height: 460px; display: flex; align-items: flex-end; isolation: isolate; box-shadow: 0 30px 60px -30px rgba(0, 31, 56, .6); }
+        .upac-ev-featured { position: relative; overflow: hidden; border-radius: 30px; margin-bottom: 50px; min-height: 460px; display: flex; align-items: flex-end; isolation: isolate; box-shadow: 0 30px 60px -30px rgba(0, 31, 56, .6); }
         .upac-ev-featured-media { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; transform: scale(1.02); transition: transform 8s ease; }
         .upac-ev-featured:hover .upac-ev-featured-media { transform: scale(1.1); }
         .upac-ev-featured-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0, 31, 56, .96) 0%, rgba(0, 58, 101, .88) 45%, rgba(0, 58, 101, .25) 100%); }
@@ -206,11 +171,14 @@
         .upac-ev-featured-speakers small { color: rgba(255, 255, 255, .8); font-size: 13px; max-width: 220px; }
         .upac-ev-avatars.is-light img { border-color: var(--rs-theme-blue, #003A65); width: 40px; height: 40px; }
         @media (max-width: 767px) {
+            .upac-events-head { padding: 20px; }
+            .upac-events-switch { width: 100%; }
+            .upac-events-switch button { flex: 1; justify-content: center; padding: 10px 12px; }
             .upac-ev-featured-content { padding: 32px 24px; }
             .upac-ev-featured-overlay { background: linear-gradient(180deg, rgba(0, 58, 101, .7) 0%, rgba(0, 31, 56, .96) 55%); }
         }
 
-        .upac-events-empty { text-align: center; padding: 70px 20px; background: #fff; border-radius: 24px; border: 1px dashed var(--rs-border-primary, #ddd); }
+        .upac-events-empty { text-align: center; padding: 70px 20px; background: #fff; border-radius: 28px; border: 1.5px dashed rgba(0,31,56,.14); }
         .upac-events-empty-icon { width: 90px; height: 90px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--rs-bg-primary, #F6F4EE); font-size: 40px; color: var(--rs-theme-blue, #003A65); }
         .upac-events-empty p { max-width: 520px; margin: 0 auto; }
     </style>

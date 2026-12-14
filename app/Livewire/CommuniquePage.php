@@ -14,7 +14,17 @@ class CommuniquePage extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
+    public function paginationView(): string
+    {
+        return 'partials.upac-pagination';
+    }
+
+    public function resetFilters(): void
+    {
+        $this->search = '';
+        $this->category = '';
+        $this->resetPage();
+    }
 
     #[Url(as: 'q')]
     public string $search = '';
@@ -55,6 +65,10 @@ class CommuniquePage extends Component
             ->pluck('category')
             ->mapWithKeys(fn ($key) => [$key => Communique::CATEGORIES[$key] ?? $key]);
 
-        return view('livewire.communique-page', compact('communiques', 'categories'));
+        $total = Communique::published()->count();
+        $pinned = Communique::published()->where('is_pinned', true)->count();
+        $latest = Communique::published()->max('published_at');
+
+        return view('livewire.communique-page', compact('communiques', 'categories', 'total', 'pinned', 'latest'));
     }
 }

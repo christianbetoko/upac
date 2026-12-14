@@ -87,12 +87,16 @@
 
     /* Version collante : verre dépoli, plus compacte */
     .upac-nav.rs-sticky-header {
-        background: rgba(255, 255, 255, .86);
-        -webkit-backdrop-filter: saturate(180%) blur(14px);
-        backdrop-filter: saturate(180%) blur(14px);
+        /* Fond presque opaque + flou léger : le flou d'arrière-plan est recalculé à chaque image
+           pendant le défilement, très coûteux sur grand écran s'il est fort. */
+        background: rgba(255, 255, 255, .93);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
         box-shadow: 0 12px 34px -18px rgba(0, 31, 56, .35);
-        transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility .3s;
+        transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility 0s linear .45s;
+        will-change: transform;
     }
+    .upac-nav.rs-sticky-header.active { transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility 0s; }
     .upac-nav.rs-sticky-header .upac-nav-inner { min-height: 72px; }
     .upac-nav.rs-sticky-header .upac-brand-logo img { height: 46px; }
 

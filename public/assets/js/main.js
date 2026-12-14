@@ -395,28 +395,43 @@
             $(this).parents('.team-info-inner').toggleClass('is-open')
         });
 
-        /* Button scroll up js */
-        $(window).on("scroll", function () {
-            var scrollTop = $(window).scrollTop();
-            var documentHeight = $(document).height();
-            var windowHeight = $(window).height();
-            $(".progress-circle").css("stroke-dashoffset", 113.1 - 113.1 * (scrollTop / (documentHeight - windowHeight)));
-            if (scrollTop > 150) {
-                $("#backtotop-wrap").addClass("active-progress").fadeIn();
-            } else {
-                $("#backtotop-wrap").removeClass("active-progress").fadeOut();
+        /* Button scroll up js + Sticky Header
+           UPAC : un seul écouteur, limité à une mise à jour par image (requestAnimationFrame),
+           et les classes ne changent que lorsque l'état change. Auparavant, un nouvel écouteur
+           du menu collant était ajouté à chaque événement de défilement, ce qui saccadait. */
+        var $progressCircle = $(".progress-circle");
+        var $backToTop = $("#backtotop-wrap");
+        var $stickyHeader = $("#rs-sticky-header");
+        var backToTopShown = null;
+        var stickyShown = null;
+        var scrollTicking = false;
+
+        function updateOnScroll() {
+            scrollTicking = false;
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            $progressCircle.css("stroke-dashoffset", 113.1 - 113.1 * (maxScroll > 0 ? scrollTop / maxScroll : 0));
+
+            var showBackToTop = scrollTop > 150;
+            if (showBackToTop !== backToTopShown) {
+                backToTopShown = showBackToTop;
+                $backToTop.toggleClass("active-progress", showBackToTop).stop(true, true)[showBackToTop ? "fadeIn" : "fadeOut"]();
             }
 
-            // Sticky Header
-            var stickyHeader = $("#rs-sticky-header");
-            $(window).on("scroll", function () {
-                if ($(this).scrollTop() > 200) {
-                    stickyHeader.addClass("active");
-                } else {
-                    stickyHeader.removeClass("active");
-                }
-            });
+            var showSticky = scrollTop > 200;
+            if (showSticky !== stickyShown) {
+                stickyShown = showSticky;
+                $stickyHeader.toggleClass("active", showSticky);
+            }
+        }
+
+        $(window).on("scroll", function () {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                window.requestAnimationFrame(updateOnScroll);
+            }
         });
+        updateOnScroll();
 
         $("#backtotop-wrap").on("click", function () {
             $("html,body").animate({ scrollTop: 0 }, 500);

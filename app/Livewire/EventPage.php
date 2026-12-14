@@ -14,7 +14,10 @@ class EventPage extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
+    public function paginationView(): string
+    {
+        return 'partials.upac-pagination';
+    }
 
     /** 'a-venir' ou 'passes' */
     #[Url]

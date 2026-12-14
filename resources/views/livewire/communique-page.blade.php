@@ -1,171 +1,170 @@
+@php
+    $catIcons = [
+        'academique' => 'ri-graduation-cap-line',
+        'administratif' => 'ri-building-2-line',
+        'admissions' => 'ri-user-add-line',
+        'examens' => 'ri-file-list-3-line',
+        'vie_etudiante' => 'ri-team-line',
+        'autre' => 'ri-megaphone-line',
+    ];
+@endphp
+
 <div>
-    <!-- Body main wrapper start -->
-    <main>
+    <x-upac-hero
+        kicker="Communication officielle"
+        title="Communiqués <em>officiels</em>"
+        subtitle="Calendriers académiques, inscriptions, examens et décisions administratives : consultez et téléchargez les communiqués de l'université."
+        :image="asset('storage/pages/seed/facade-upac.jpg')"
+        :crumbs="['Communiqués']">
+        <div class="upac-hero-stats">
+            <span><i class="ri-file-text-line"></i><strong>{{ $total }}</strong> communiqué{{ $total > 1 ? 's' : '' }}</span>
+            @if($pinned)
+                <span><i class="ri-pushpin-2-line"></i><strong>{{ $pinned }}</strong> important{{ $pinned > 1 ? 's' : '' }}</span>
+            @endif
+            @if($latest)
+                <span><i class="ri-time-line"></i>Dernier : {{ \Carbon\Carbon::parse($latest)->translatedFormat('d F Y') }}</span>
+            @endif
+        </div>
+    </x-upac-hero>
 
-        <!-- breadcrumb area start -->
-        <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-            <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
-            </div>
-            <div class="rs-breadcrumb-shape">
-                <img src="{{asset('assets/images/shape/arrow-shape-two.webp')}}" alt="image">
-            </div>
-            <div class="container-fluid g-0">
-                <div class="row">
-                    <div class="col-xl-5 col-lg-6">
-                        <div class="rs-breadcrumb-wrapper">
-                            <div class="rs-breadcrumb-menu">
-                                <nav>
-                                    <ul>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('home')}}">
-                                                Accueil
-                                            </a>
-                                            <span class="rs-breadcrumb-icon">
-                                    <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                          d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </li>
-                                        <li class="rs-breadcumb-item">
-                                            Communiqués officiels
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">Communiqués officiels</h1>
-                                <span class="rs-breadcrumb-line"></span>
-                            </div>
-                            <p class="rs-breadcrumb-desc">Retrouvez les communiqués et notes officielles de l'Université Panafricaine du Congo, à lire en ligne ou à télécharger.</p>
-                        </div>
+    <main class="upac-list upac-com" data-list-top>
+        <div class="container">
+
+            <div class="upac-list-toolbar">
+                <label class="upac-list-search">
+                    <i class="ri-search-line" aria-hidden="true"></i>
+                    <input type="search" wire:model.live.debounce.400ms="search" placeholder="Objet, référence, mot-clé…" aria-label="Rechercher un communiqué">
+                    @if($search !== '')
+                        <button type="button" wire:click="$set('search', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                    @endif
+                </label>
+                @if($categories->count() > 1)
+                    <div class="upac-list-chips" role="tablist" aria-label="Catégories">
+                        <button type="button" wire:click="setCategory('')" class="{{ $category === '' ? 'is-active' : '' }}">Tous</button>
+                        @foreach($categories as $key => $label)
+                            <button type="button" wire:click="setCategory('{{ $key }}')" class="{{ $category === $key ? 'is-active' : '' }}"><i class="{{ $catIcons[$key] ?? 'ri-megaphone-line' }}" aria-hidden="true"></i> {{ $label }}</button>
+                        @endforeach
                     </div>
+                @endif
+            </div>
+
+            @if($search !== '' || $category !== '')
+                <div class="upac-list-result">
+                    <span><strong>{{ $communiques->total() }}</strong> communiqué{{ $communiques->total() > 1 ? 's' : '' }} trouvé{{ $communiques->total() > 1 ? 's' : '' }}@if($search !== '') pour « {{ $search }} »@endif</span>
+                    <button type="button" wire:click="resetFilters">Tout afficher</button>
                 </div>
-            </div>
-        </section>
-        <!-- breadcrumb area end -->
+            @endif
 
-        <!-- communiques area start -->
-        <section class="rs-research-area bg-primary rs-research-one has-theme-blue section-space">
-            <div class="container">
-                <div class="row g-4 mb-40 align-items-center">
-                    <div class="col-lg-5">
-                        <div class="upac-com-search">
-                            <i class="ri-search-line"></i>
-                            <input type="search" wire:model.live.debounce.400ms="search" placeholder="Rechercher un communiqué (objet, référence...)">
-                        </div>
-                    </div>
-                    <div class="col-lg-7">
-                        @if($categories->count() > 1)
-                        <div class="upac-com-filters">
-                            <button type="button" wire:click="setCategory('')" class="upac-com-filter {{ $category === '' ? 'is-active' : '' }}">Tous</button>
-                            @foreach($categories as $key => $label)
-                            <button type="button" wire:click="setCategory('{{ $key }}')" class="upac-com-filter {{ $category === $key ? 'is-active' : '' }}">{{ $label }}</button>
-                            @endforeach
-                        </div>
-                        @endif
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xl-12">
-                        @if($communiques->isNotEmpty())
-                        <div class="rs-research-wrapper" wire:loading.class="opacity-50" wire:target="search,setCategory,gotoPage,nextPage,previousPage">
-                            @foreach($communiques as $communique)
-                            <div class="rs-research-item" wire:key="communique-{{ $communique->id }}">
-                                <div class="rs-research-content-wrapper">
-                                    <div class="rs-research-content-inner">
-                                        <span class="rs-research-meta">
-                                            <i class="ri-calendar-line"></i>{{ $communique->published_at->translatedFormat('d F Y') }}
-                                            @if($communique->is_pinned)
-                                                <span class="upac-com-pin"><i class="ri-pushpin-2-fill"></i> Important</span>
-                                            @endif
-                                        </span>
-                                        <h5 class="rs-research-title">
-                                            <a href="{{ route('communique-details', $communique->slug) }}">{{ $communique->title }}</a>
-                                        </h5>
-                                        <span class="rs-research-author">
-                                            @if($communique->reference){{ $communique->reference }} — @endif{{ $communique->categoryLabel() }}
-                                        </span>
-                                        @if($communique->excerpt())
-                                        <p class="upac-com-excerpt">{{ $communique->excerpt(160) }}</p>
-                                        @endif
-                                    </div>
-                                    <div class="rs-research-btn upac-com-actions">
-                                        <a class="rs-btn has-icon hover-yellow" href="{{ route('communique-details', $communique->slug) }}">
-                                            <span class="btn-text-wrap">
-                                                <span class="text-default">Lire en ligne</span>
-                                                <span class="text-hover">Lire en ligne</span>
-                                            </span>
-                                            <span class="icon-box"><i class="ri-eye-line"></i></span>
-                                        </a>
-                                        @if($communique->hasDocument())
-                                        <a class="upac-com-download" href="{{ route('communique-download', $communique->slug) }}" title="Télécharger le document">
-                                            <i class="ri-download-2-line"></i> Télécharger
-                                        </a>
-                                        @endif
-                                    </div>
-                                </div>
-                                <a href="{{ route('communique-details', $communique->slug) }}" class="rs-research-thumb upac-com-thumb">
-                                    <i class="{{ $communique->isPdf() ? 'ri-file-pdf-2-line' : ($communique->isImage() ? 'ri-image-line' : 'ri-file-text-line') }}"></i>
-                                    <span class="upac-com-thumb-label">Communiqué officiel</span>
-                                    <span class="upac-com-thumb-cat">{{ $communique->categoryLabel() }}</span>
+            <div class="upac-list-loading" wire:loading.class="is-loading" wire:target="search,setCategory,resetFilters,gotoPage,nextPage,previousPage">
+                @if($communiques->isNotEmpty())
+                    <div class="upac-com-list">
+                        @foreach($communiques as $communique)
+                            @php($url = route('communique-details', $communique->slug))
+                            <article class="upac-com-item upac-list-enter {{ $communique->is_pinned ? 'is-pinned' : '' }}" style="animation-delay: {{ min($loop->index, 6) * 60 }}ms" wire:key="communique-{{ $communique->id }}">
+                                <a href="{{ $url }}" class="upac-com-date" aria-hidden="true" tabindex="-1">
+                                    <strong>{{ $communique->published_at->format('d') }}</strong>
+                                    <span>{{ $communique->published_at->translatedFormat('M') }}</span>
+                                    <small>{{ $communique->published_at->format('Y') }}</small>
                                 </a>
-                            </div>
-                            @endforeach
-                        </div>
 
-                        <div class="pagination-wrapper mt-40">
-                            <div class="common-pagination text-start">
-                                {{ $communiques->links() }}
-                            </div>
-                        </div>
+                                <div class="upac-com-body">
+                                    <div class="upac-com-tags">
+                                        <span class="upac-com-cat"><i class="{{ $catIcons[$communique->category] ?? 'ri-megaphone-line' }}" aria-hidden="true"></i> {{ $communique->categoryLabel() }}</span>
+                                        @if($communique->is_pinned)
+                                            <span class="upac-com-pin"><i class="ri-pushpin-2-fill" aria-hidden="true"></i> Important</span>
+                                        @endif
+                                        @if($communique->reference)
+                                            <span class="upac-com-ref">Réf. {{ $communique->reference }}</span>
+                                        @endif
+                                    </div>
+                                    <h3><a href="{{ $url }}">{{ $communique->title }}</a></h3>
+                                    @if($communique->excerpt())
+                                        <p>{{ $communique->excerpt(170) }}</p>
+                                    @endif
+                                </div>
+
+                                <div class="upac-com-actions">
+                                    @if($communique->hasDocument())
+                                        <span class="upac-com-file" title="Document joint">
+                                            <i class="{{ $communique->isPdf() ? 'ri-file-pdf-2-line' : ($communique->isImage() ? 'ri-image-line' : 'ri-file-text-line') }}" aria-hidden="true"></i>
+                                            {{ $communique->isPdf() ? 'PDF' : ($communique->isImage() ? 'Image' : 'Fichier') }}
+                                        </span>
+                                    @endif
+                                    <a href="{{ $url }}" class="upac-com-read">Lire <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                    @if($communique->hasDocument())
+                                        <a href="{{ route('communique-download', $communique->slug) }}" class="upac-com-dl" title="Télécharger le document" aria-label="Télécharger le document"><i class="ri-download-2-line"></i></a>
+                                    @endif
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    {{ $communiques->links() }}
+                @else
+                    <div class="upac-list-empty">
+                        <i class="ri-file-search-line" aria-hidden="true"></i>
+                        @if($search !== '' || $category !== '')
+                            <h3>Aucun communiqué ne correspond</h3>
+                            <p>Vérifiez l'orthographe ou essayez une autre catégorie.</p>
+                            <button type="button" wire:click="resetFilters" class="upac-list-btn">Voir tous les communiqués</button>
                         @else
-                        <div class="upac-com-empty">
-                            <i class="ri-file-search-line"></i>
-                            @if($search !== '' || $category !== '')
-                                <p>Aucun communiqué ne correspond à votre recherche.</p>
-                                <button type="button" wire:click="$set('search', ''); setCategory('')" class="rs-btn has-theme-yellow mt-10">Voir tous les communiqués</button>
-                            @else
-                                <p>Aucun communiqué publié pour le moment.</p>
-                            @endif
-                        </div>
+                            <h3>Aucun communiqué publié pour le moment</h3>
+                            <p>Les communications officielles de l'université apparaîtront ici dès leur publication.</p>
                         @endif
                     </div>
-                </div>
+                @endif
             </div>
-        </section>
-        <!-- communiques area end -->
-
+        </div>
     </main>
-    <!-- Body main wrapper end -->
 
     <style>
-        .upac-com-search { position: relative; }
-        .upac-com-search i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--rs-theme-blue, #003A65); font-size: 18px; }
-        .upac-com-search input { width: 100%; height: 54px; border-radius: 8px; border: 1px solid var(--rs-border-primary, #ddd); background: #fff; padding: 0 18px 0 48px; }
-        .upac-com-search input:focus { border-color: var(--rs-theme-blue, #003A65); outline: none; }
-        .upac-com-filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-        @media (max-width: 991px) { .upac-com-filters { justify-content: flex-start; } }
-        .upac-com-filter { padding: 8px 16px; border-radius: 30px; border: 1px solid var(--rs-theme-blue, #003A65); background: transparent; color: var(--rs-theme-blue, #003A65); font-size: 14px; font-weight: 600; transition: all .25s; }
-        .upac-com-filter:hover, .upac-com-filter.is-active { background: var(--rs-theme-blue, #003A65); color: #fff; }
-        .upac-com-pin { margin-left: 10px; color: #c0392b; font-weight: 600; }
-        .upac-com-excerpt { margin: 8px 0 0; font-size: 15px; }
-        .upac-com-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-        .upac-com-actions .icon-box i { font-size: 18px; }
-        .upac-com-download { font-weight: 600; color: var(--rs-theme-blue, #003A65); }
-        .upac-com-download:hover { color: var(--rs-theme-yellow, #FDC72F); }
-        .upac-com-thumb { height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(135deg, var(--rs-theme-blue, #003A65), #0b5a94); color: #fff; text-align: center; padding: 20px; }
-        .upac-com-thumb i { font-size: 54px; line-height: 1; transition: transform .6s ease; }
-        .upac-com-thumb:hover { color: #fff; }
-        .upac-com-thumb:hover i { transform: scale(1.12); }
-        .upac-com-thumb-label { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
-        .upac-com-thumb-cat { font-size: 13px; opacity: .8; }
-        @media (max-width: 991px) { .upac-com-thumb { height: 140px; } }
-        .upac-com-empty { text-align: center; padding: 60px 20px; background: #fff; border: 1px dashed var(--rs-border-primary, #ddd); border-radius: 15px; }
-        .upac-com-empty i { font-size: 44px; color: var(--rs-theme-blue, #003A65); display: block; margin-bottom: 10px; }
-        .upac-com-empty p { font-size: 18px; font-weight: 600; color: var(--rs-title-tertiary, #051435); }
+        .upac-list-chips button i { font-size: 16px; }
+        .upac-com-list { display: flex; flex-direction: column; gap: 16px; }
+        .upac-com-item { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding: 24px 28px 24px 24px; border-radius: 24px; background: #fff; border: 1px solid rgba(0,31,56,.05); transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s; }
+        .upac-com-item::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 4px; border-radius: 0 4px 4px 0; background: var(--blue); transform: scaleY(0); transition: transform .4s; }
+        .upac-com-item:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -34px rgba(0,31,56,.55); border-color: transparent; }
+        .upac-com-item:hover::before { transform: scaleY(1); }
+        .upac-com-item.is-pinned { background: linear-gradient(100deg, #fffaf0 0%, #fff 45%); border-color: rgba(253,199,47,.5); }
+        .upac-com-item.is-pinned::before { background: var(--yellow); transform: scaleY(1); }
+
+        .upac-com-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 92px; border-radius: 20px; background: var(--blue); color: #fff; line-height: 1; transition: background-color .3s; }
+        .upac-com-date strong { font-family: var(--rs-ff-title); font-size: 32px; color: #fff; }
+        .upac-com-date span { margin-top: 4px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--yellow); }
+        .upac-com-date small { margin-top: 4px; font-size: 12px; opacity: .7; }
+        .upac-com-item:hover .upac-com-date { background: var(--navy); color: #fff; }
+        .upac-com-item.is-pinned .upac-com-date { background: var(--yellow); }
+        .upac-com-item.is-pinned .upac-com-date strong, .upac-com-item.is-pinned .upac-com-date small { color: var(--navy); }
+        .upac-com-item.is-pinned .upac-com-date span { color: var(--blue); }
+
+        .upac-com-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .upac-com-tags > span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; }
+        .upac-com-cat { background: rgba(0,58,101,.08); color: var(--blue); }
+        .upac-com-pin { background: rgba(215,20,26,.09); color: var(--red); }
+        .upac-com-ref { background: var(--cream); color: var(--muted); font-weight: 600 !important; }
+        .upac-com-body h3 { margin: 0; font-size: 20px; line-height: 1.35; }
+        .upac-com-body h3 a { color: var(--ink); }
+        .upac-com-body h3 a:hover { color: var(--blue); }
+        .upac-com-body p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .upac-com-actions { display: flex; align-items: center; gap: 10px; }
+        .upac-com-file { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+        .upac-com-file i { font-size: 20px; color: var(--red); }
+        .upac-com-read { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 22px; border-radius: 50px; background: var(--blue); color: #fff; font-weight: 700; transition: background-color .3s, color .3s; }
+        .upac-com-read:hover, .upac-com-item:hover .upac-com-read { background: var(--yellow); color: var(--navy); }
+        .upac-com-dl { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid rgba(0,31,56,.12); color: var(--blue); font-size: 19px; transition: background-color .3s, color .3s, border-color .3s; }
+        .upac-com-dl:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+        @media (max-width: 991px) {
+            .upac-com-item { grid-template-columns: auto 1fr; gap: 18px 22px; }
+            .upac-com-actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 14px; border-top: 1px solid rgba(0,31,56,.07); }
+            .upac-com-file { margin-right: auto; }
+        }
+        @media (max-width: 575px) {
+            .upac-com-item { grid-template-columns: 1fr; padding: 20px; border-radius: 20px; }
+            .upac-com-date { flex-direction: row; gap: 6px; width: auto; height: auto; padding: 8px 14px; border-radius: 12px; justify-self: start; align-items: baseline; }
+            .upac-com-date strong { font-size: 20px; }
+            .upac-com-date span, .upac-com-date small { margin: 0; }
+            .upac-com-body h3 { font-size: 18px; }
+        }
     </style>
 </div>
