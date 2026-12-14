@@ -12,6 +12,7 @@ use App\Livewire\EventDetailsPage;
 use App\Livewire\CommuniquePage;
 use App\Livewire\CommuniqueDetailsPage;
 use App\Http\Controllers\CommuniqueController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\FlexPayController;
 
 
@@ -23,6 +24,8 @@ Route::get('/faq', FaqPage::class)->name('faq');
 Route::get('/admission', AdmissionPage::class)->name('admission');
 Route::get('/evenements', EventPage::class)->name('events');
 Route::get('/evenements/{slug}', EventDetailsPage::class)->name('event-details');
+Route::get('/evenements/{slug}/document', [EventController::class, 'document'])->name('event-document');
+Route::get('/evenements/{slug}/agenda.ics', [EventController::class, 'calendar'])->name('event-calendar');
 Route::get('/communiques', CommuniquePage::class)->name('communiques');
 Route::get('/communiques/{slug}', CommuniqueDetailsPage::class)->name('communique-details');
 Route::get('/communiques/{slug}/telecharger', [CommuniqueController::class, 'download'])->name('communique-download');

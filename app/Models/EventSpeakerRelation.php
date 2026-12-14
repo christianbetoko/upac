@@ -11,10 +11,12 @@ class EventSpeakerRelation extends Model
         'event_id',
         'speaker_id',
         'role',
+        'sort',
         'status',
     ];
 protected $casts = [
         'status' => 'boolean',
+        'sort' => 'integer',
     ];
     public const ROLES = [
         'keynote' => 'Orateur principal',

@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Fuseau horaire dans lequel sont saisies les heures des événements (compte à rebours, agenda .ics)
+    'event_timezone' => env('EVENT_TIMEZONE', 'Africa/Kinshasa'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

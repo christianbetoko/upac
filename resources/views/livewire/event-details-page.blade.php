@@ -1,115 +1,215 @@
 <div>
 @section('meta_tags')
     <meta property="og:title" content="{{ $event->title }}">
-    <meta property="og:description" content="{{ Str::limit(strip_tags($event->description), 160) }}">
-    @if($event->image_cover)
-    <meta property="og:image" content="{{ asset('storage/'.$event->image_cover) }}">
-    <meta name="twitter:image" content="{{ asset('storage/'.$event->image_cover) }}">
-    @endif
+    <meta property="og:description" content="{{ $event->excerpt(160) }}">
+    <meta property="og:image" content="{{ $event->coverUrl() }}">
+    <meta name="twitter:image" content="{{ $event->coverUrl() }}">
     <meta property="og:type" content="article">
     <meta name="twitter:title" content="{{ $event->title }}">
-    <meta name="twitter:description" content="{{ Str::limit(strip_tags($event->description), 160) }}">
+    <meta name="twitter:description" content="{{ $event->excerpt(160) }}">
     <meta name="twitter:card" content="summary_large_image">
 @endsection
+
+@php
+    $badge = $event->statusBadge();
+    $fill = $event->fillRate();
+    $remaining = $event->remainingTickets();
+    $keynotes = $event->speakers->where('pivot.role', 'keynote');
+    $others = $event->speakers->where('pivot.role', '!=', 'keynote');
+    $shareUrl = urlencode(route('event-details', $event->slug));
+    $shareText = urlencode($event->title);
+@endphp
 
     <!-- Body main wrapper start -->
     <main>
 
-        <!-- breadcrumb area start -->
-        <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-            <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
+        <!-- hero start -->
+        <section class="upac-evd-hero">
+            <div class="upac-evd-hero-media">
+                <div class="upac-evd-hero-bg" style="background-image: url('{{ $event->coverUrl() }}')"></div>
+                <div class="upac-evd-hero-overlay"></div>
             </div>
-            <div class="rs-breadcrumb-shape">
-                <img src="{{asset('assets/images/shape/arrow-shape-two.webp')}}" alt="image">
-            </div>
-            <div class="container-fluid g-0">
-                <div class="row">
-                    <div class="col-xl-6 col-lg-10">
-                        <div class="rs-breadcrumb-wrapper">
-                            <div class="rs-breadcrumb-menu">
-                                <nav>
-                                    <ul>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('home')}}">
-                                                Accueil
-                                            </a>
-                                            <span class="rs-breadcrumb-icon">
-                                    <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                          d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </li>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('events')}}">
-                                                Événements
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">{{ $event->title }}</h1>
-                                <span class="rs-breadcrumb-line"></span>
-                            </div>
-                            <p class="rs-breadcrumb-desc">
-                                {{ $event->event_date?->translatedFormat('l d F Y') }} — {{ $event->placeLabel() }}
-                            </p>
+            <div class="container">
+                <nav class="upac-evd-crumbs" aria-label="Fil d'Ariane">
+                    <a href="{{ route('home') }}">Accueil</a>
+                    <i class="ri-arrow-right-s-line"></i>
+                    <a href="{{ route('events') }}">Événements</a>
+                    <i class="ri-arrow-right-s-line"></i>
+                    <span>{{ \Illuminate\Support\Str::limit($event->title, 40) }}</span>
+                </nav>
+
+                <div class="row align-items-end g-4">
+                    <div class="col-lg-8">
+                        <div class="upac-evd-hero-tags">
+                            <span class="upac-evd-format"><i class="{{ $event->is_online ? 'ri-live-line' : 'ri-building-4-line' }}"></i> {{ $event->is_online ? 'Événement en ligne' : 'Événement en présentiel' }}</span>
+                            @if($badge)<span class="upac-ev-badge {{ $badge[1] }} position-relative">{{ $badge[0] }}</span>@endif
+                        </div>
+                        <h1 class="upac-evd-title">{{ $event->title }}</h1>
+                        <div class="upac-ev-chips">
+                            <span><i class="ri-calendar-line"></i> {{ ucfirst($event->event_date?->translatedFormat('l d F Y')) }}</span>
+                            @if($event->timeRange())<span><i class="ri-time-line"></i> {{ $event->timeRange() }}</span>@endif
+                            <span><i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-2-line' }}"></i> {{ $event->placeLabel() }}</span>
+                            <span class="{{ $event->isFree() ? 'is-free' : 'is-paid' }}"><i class="ri-ticket-2-line"></i> {{ $event->priceLabel() }}</span>
+                        </div>
+                        <div class="upac-evd-hero-actions">
+                            @if($event->canRegister() && ! $confirmedReference)
+                                <a class="rs-btn has-theme-yellow" href="#inscription">Je réserve ma place</a>
+                            @endif
+                            @if(! $event->isPast() && $event->startsAt())
+                                <div class="upac-evd-cal">
+                                    <button type="button" class="upac-ev-ghost-btn" data-cal-toggle aria-expanded="false">
+                                        <i class="ri-calendar-check-line"></i> Ajouter à mon agenda <i class="ri-arrow-down-s-line"></i>
+                                    </button>
+                                    <div class="upac-evd-cal-menu">
+                                        <a href="{{ $event->googleCalendarUrl() }}" target="_blank" rel="noopener"><i class="ri-google-fill"></i> Google Agenda</a>
+                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-microsoft-fill"></i> Outlook</a>
+                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-apple-fill"></i> Apple Calendrier</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="upac-evd-glass">
+                            @if($event->isOngoing())
+                                <span class="upac-evd-glass-label">Statut</span>
+                                <div class="upac-evd-live"><span></span> L'événement a lieu en ce moment</div>
+                            @elseif($event->startsAt() && $event->startsAt()->isFuture())
+                                <span class="upac-evd-glass-label">L'événement commence dans</span>
+                                <x-event-countdown :event="$event" />
+                            @else
+                                <span class="upac-evd-glass-label">Événement terminé</span>
+                                <p class="mb-0">Merci à toutes et à tous pour votre participation. Découvrez nos <a href="{{ route('events') }}">prochains rendez-vous</a>.</p>
+                            @endif
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- breadcrumb area end -->
+        <!-- hero end -->
+
+        <!-- infos clés start -->
+        <section class="upac-evd-strip">
+            <div class="container">
+                <div class="upac-evd-strip-grid">
+                    <div class="upac-evd-strip-item">
+                        <i class="ri-calendar-2-line"></i>
+                        <div><small>Date</small><strong>{{ $event->event_date?->translatedFormat('d F Y') }}</strong></div>
+                    </div>
+                    <div class="upac-evd-strip-item">
+                        <i class="ri-time-line"></i>
+                        <div><small>Horaire</small><strong>{{ $event->timeRange() ?? 'À préciser' }}</strong></div>
+                    </div>
+                    <div class="upac-evd-strip-item">
+                        <i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-2-line' }}"></i>
+                        <div><small>Lieu</small><strong>{{ $event->placeLabel() }}</strong></div>
+                    </div>
+                    <div class="upac-evd-strip-item">
+                        <i class="ri-group-line"></i>
+                        <div>
+                            <small>Places</small>
+                            <strong>
+                                @if($remaining === null) Ouvert à tous
+                                @elseif($event->isPast()) {{ $event->available_tickets }} places
+                                @else {{ $remaining }} restante{{ $remaining > 1 ? 's' : '' }} @endif
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- infos clés end -->
 
         <!-- event details area start -->
-        <section class="rs-event-details section-space bg-primary">
+        <section class="upac-evd-body bg-primary">
             <div class="container">
                 <div class="row g-5">
                     <div class="col-xl-8 col-lg-8">
-                        <div class="rs-event-details">
-                            @if($event->image_cover)
-                            <div class="rs-event-details-thumb">
-                                <img src="{{ asset('storage/'.$event->image_cover) }}" alt="{{ $event->title }}">
-                            </div>
-                            @endif
-                            <div class="rs-event-content">
-                                <h3 class="section-title has-theme-blue">{{ $event->title }}</h3>
-                                <div class="rs-desc-text upac-event-description">
-                                    {!! $event->description !!}
-                                </div>
+
+                        <div class="upac-evd-card">
+                            <h4 class="upac-evd-section-title"><span>01</span> À propos de l'événement</h4>
+                            <div class="rs-desc-text upac-event-description">
+                                {!! $event->description !!}
                             </div>
                         </div>
 
                         @if($event->speakers->isNotEmpty())
-                        <div class="rs-team-area rs-team-two pt-65">
-                            <h4 class="rs-team-sec-title mb-40">Intervenants</h4>
-                            <div class="rs-team-wrapper">
-                                @foreach($event->speakers as $speaker)
-                                <div class="rs-team-item" wire:key="speaker-{{ $speaker->id }}">
-                                    <div class="rs-team-thumb">
-                                        <img src="{{ $speaker->image ? asset('storage/'.$speaker->image) : asset('assets/images/logo.png') }}" alt="{{ $speaker->name }}">
-                                    </div>
-                                    <div class="rs-team-content">
-                                        <h5 class="rs-team-title">{{ $speaker->name }}</h5>
-                                        <span class="rs-team-designation">
-                                            {{ $speaker->title }}
-                                            @if($speaker->pivot->role && $speaker->pivot->role !== 'guest')
-                                                <br><small>{{ \App\Models\EventSpeakerRelation::ROLES[$speaker->pivot->role] ?? '' }}</small>
-                                            @endif
-                                        </span>
+                        <div class="upac-evd-block">
+                            <h4 class="upac-evd-section-title"><span>02</span> {{ $event->speakers->count() > 1 ? 'Les intervenants' : 'L\'intervenant' }}</h4>
+
+                            @foreach($keynotes as $speaker)
+                            <div class="upac-speaker is-keynote" wire:key="speaker-{{ $speaker->id }}">
+                                <div class="upac-speaker-photo">
+                                    <img src="{{ $speaker->image ? asset('storage/'.$speaker->image) : asset('assets/images/logo.png') }}" alt="{{ $speaker->name }}">
+                                </div>
+                                <div class="upac-speaker-info">
+                                    <span class="upac-speaker-role"><i class="ri-mic-line"></i> {{ \App\Models\EventSpeakerRelation::ROLES['keynote'] }}</span>
+                                    <h5 class="upac-speaker-name">{{ $speaker->name }}</h5>
+                                    @if($speaker->title)<span class="upac-speaker-title">{{ $speaker->title }}</span>@endif
+                                    @if($speaker->bio)<p class="upac-speaker-bio">{{ $speaker->bio }}</p>@endif
+                                    @include('livewire.partials.speaker-socials', ['speaker' => $speaker])
+                                </div>
+                            </div>
+                            @endforeach
+
+                            @if($others->isNotEmpty())
+                            <div class="row g-4">
+                                @foreach($others as $speaker)
+                                <div class="col-md-4 col-sm-6" wire:key="speaker-{{ $speaker->id }}">
+                                    <div class="upac-speaker">
+                                        <div class="upac-speaker-photo">
+                                            <img src="{{ $speaker->image ? asset('storage/'.$speaker->image) : asset('assets/images/logo.png') }}" alt="{{ $speaker->name }}">
+                                        </div>
+                                        <span class="upac-speaker-role">{{ \App\Models\EventSpeakerRelation::ROLES[$speaker->pivot->role] ?? 'Invité' }}</span>
+                                        <h5 class="upac-speaker-name">{{ $speaker->name }}</h5>
+                                        @if($speaker->title)<span class="upac-speaker-title">{{ $speaker->title }}</span>@endif
+                                        @include('livewire.partials.speaker-socials', ['speaker' => $speaker])
+                                        @if($speaker->bio)
+                                        <details class="upac-speaker-more">
+                                            <summary>Biographie</summary>
+                                            <p>{{ $speaker->bio }}</p>
+                                        </details>
+                                        @endif
                                     </div>
                                 </div>
                                 @endforeach
                             </div>
+                            @endif
+                        </div>
+                        @endif
+
+                        @if($event->hasDocument())
+                        <div class="upac-evd-block">
+                            <h4 class="upac-evd-section-title"><span>{{ $event->speakers->isNotEmpty() ? '03' : '02' }}</span> {{ $event->documentLabel() }}</h4>
+                            @if($event->isReadableOnline())
+                                <x-document-viewer
+                                    :url="$event->documentUrl()"
+                                    :download-url="route('event-document', $event->slug)"
+                                    :type="$event->isPdf() ? 'pdf' : 'image'"
+                                    :title="$event->documentLabel()"
+                                    :file-name="$event->document_name" />
+                            @else
+                                <a class="upac-evd-file" href="{{ route('event-document', $event->slug) }}">
+                                    <i class="ri-file-text-line"></i>
+                                    <span><strong>{{ $event->documentLabel() }}</strong><small>{{ $event->document_name ?? strtoupper($event->documentExtension()) }}</small></span>
+                                    <i class="ri-download-2-line ms-auto"></i>
+                                </a>
+                            @endif
                         </div>
                         @endif
 
                         <!-- inscription start -->
-                        <div id="inscription" class="upac-event-registration rs-postbox-comment-form mt-60">
-                            <h4 class="rs-team-sec-title mb-20">Inscription</h4>
+                        <div id="inscription" class="upac-event-registration upac-evd-block rs-postbox-comment-form">
+                            <div class="upac-evd-reg-head">
+                                <div>
+                                    <h4 class="upac-evd-section-title mb-5">Réservez votre place</h4>
+                                    <p class="mb-0">
+                                        @if($event->isFree()) Participation gratuite, inscription obligatoire.
+                                        @else Participation : <strong>{{ $event->priceLabel() }}</strong>, paiement sécurisé par Mobile Money ou carte. @endif
+                                    </p>
+                                </div>
+                                <span class="upac-evd-reg-price {{ $event->isFree() ? 'is-free' : '' }}">{{ $event->priceLabel() }}</span>
+                            </div>
 
                             @if($confirmedReference)
                                 <div class="upac-event-notice is-success">
@@ -244,70 +344,84 @@
                     </div>
 
                     <div class="col-xl-4 col-lg-4">
-                        <div class="rs-event-details-sidebar margin-15 rs-sidebar-sticky">
-                            <div class="rs-event-details-meta sidebar-item">
-                                <ul>
-                                    @if($event->event_date)
-                                    <li>
-                                        <i class="ri-calendar-line"></i> {{ $event->event_date->translatedFormat('d F Y') }}
-                                    </li>
-                                    @endif
-                                    @if($event->timeRange())
-                                    <li>
-                                        <i class="ri-time-line"></i> {{ $event->timeRange() }}
-                                    </li>
-                                    @endif
-                                    <li>
-                                        <i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-2-line' }}"></i> {{ $event->placeLabel() }}
-                                    </li>
-                                    <li>
-                                        <i class="ri-ticket-2-line"></i> {{ $event->priceLabel() }}
-                                    </li>
-                                    @if(! $event->isPast() && $event->remainingTickets() !== null)
-                                    <li>
-                                        <i class="ri-group-line"></i> {{ $event->remainingTickets() }} place(s) restante(s)
-                                    </li>
-                                    @endif
-                                </ul>
-                                @if($event->canRegister() && ! $confirmedReference)
-                                <div class="rs-event-details-btn">
-                                    <a class="rs-btn hover-yellow w-100" href="#inscription">
-                                        S'inscrire à l'événement
-                                    </a>
+                        <div class="upac-evd-sidebar">
+
+                            <!-- billet -->
+                            <div class="upac-ticket">
+                                <div class="upac-ticket-top">
+                                    <span class="upac-ticket-label">Billet d'entrée</span>
+                                    <span class="upac-ticket-price">{{ $event->priceLabel() }}</span>
+                                    <span class="upac-ticket-date">{{ ucfirst($event->event_date?->translatedFormat('l d F Y')) }}@if($event->timeRange()) · {{ $event->timeRange() }}@endif</span>
                                 </div>
-                                @endif
+                                <div class="upac-ticket-bottom">
+                                    @if($fill !== null && ! $event->isPast())
+                                    <div class="upac-ev-fill">
+                                        <div class="d-flex justify-content-between mb-5"><small>Places réservées</small><small><strong>{{ $fill }} %</strong></small></div>
+                                        <div class="upac-ev-fill-bar"><span style="width: {{ $fill }}%"></span></div>
+                                        <small>{{ $remaining }} place{{ $remaining > 1 ? 's' : '' }} disponible{{ $remaining > 1 ? 's' : '' }} sur {{ $event->available_tickets }}</small>
+                                    </div>
+                                    @endif
+
+                                    @if($event->startsAt() && $event->startsAt()->isFuture())
+                                        <x-event-countdown :event="$event" compact class="mb-20" />
+                                    @endif
+
+                                    @if($confirmedReference)
+                                        <div class="upac-ticket-ok"><i class="ri-checkbox-circle-fill"></i> Votre place est réservée<br><small>Réf. {{ $confirmedReference }}</small></div>
+                                    @elseif($event->canRegister())
+                                        <a class="rs-btn has-theme-yellow w-100" href="#inscription">Je réserve ma place</a>
+                                    @elseif(! $event->isPast())
+                                        <div class="upac-ticket-closed">{{ $event->registration_enabled ? 'Complet' : 'Inscriptions fermées' }}</div>
+                                    @endif
+
+                                    @if($event->hasDocument())
+                                    <a class="upac-ticket-link" href="{{ route('event-document', $event->slug) }}"><i class="ri-download-2-line"></i> Télécharger : {{ $event->documentLabel() }}</a>
+                                    @endif
+
+                                    <div class="upac-share">
+                                        <span>Partager</span>
+                                        <a href="https://wa.me/?text={{ $shareText }}%20{{ $shareUrl }}" target="_blank" rel="noopener" title="WhatsApp" class="is-wa"><i class="ri-whatsapp-line"></i></a>
+                                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener" title="Facebook" class="is-fb"><i class="ri-facebook-fill"></i></a>
+                                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener" title="LinkedIn" class="is-in"><i class="ri-linkedin-fill"></i></a>
+                                        <a href="https://twitter.com/intent/tweet?text={{ $shareText }}&url={{ $shareUrl }}" target="_blank" rel="noopener" title="X" class="is-x"><i class="ri-twitter-x-line"></i></a>
+                                        <button type="button" title="Copier le lien" data-copy-link="{{ route('event-details', $event->slug) }}"><i class="ri-link"></i></button>
+                                    </div>
+                                </div>
                             </div>
 
                             @if(! $event->is_online && $event->location)
-                            <div class="rs-event-details-map sidebar-item" wire:ignore>
-                                <h5 class="rs-event-details-map-title mb-15">Trouver le lieu</h5>
-                                <div class="rs-google-map">
-                                    <iframe src="https://maps.google.com/maps?q={{ urlencode($event->location) }}&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                                    </iframe>
+                            <div class="upac-evd-side-card" wire:ignore>
+                                <h5 class="upac-evd-side-title"><i class="ri-map-pin-2-line"></i> Trouver le lieu</h5>
+                                <p class="small mb-15">{{ $event->location }}</p>
+                                <div class="upac-evd-map">
+                                    <iframe src="https://maps.google.com/maps?q={{ urlencode($event->location) }}&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : {{ $event->location }}"></iframe>
                                 </div>
+                                <a class="upac-ticket-link" href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode($event->location) }}" target="_blank" rel="noopener"><i class="ri-route-line"></i> Itinéraire</a>
                             </div>
                             @endif
 
                             @if($otherEvents->isNotEmpty())
-                            <div class="sidebar-item">
-                                <h5 class="rs-event-details-map-title mb-15">Autres événements à venir</h5>
-                                <ul class="upac-other-events">
-                                    @foreach($otherEvents as $other)
-                                    <li>
-                                        <a href="{{ route('event-details', $other->slug) }}">{{ $other->title }}</a>
-                                        <small>{{ $other->event_date?->translatedFormat('d F Y') }}</small>
-                                    </li>
-                                    @endforeach
-                                </ul>
+                            <div class="upac-evd-side-card">
+                                <h5 class="upac-evd-side-title"><i class="ri-calendar-event-line"></i> À ne pas manquer</h5>
+                                @foreach($otherEvents as $other)
+                                <a class="upac-mini-event" href="{{ route('event-details', $other->slug) }}" wire:key="other-{{ $other->id }}">
+                                    <img src="{{ $other->coverUrl() }}" alt="{{ $other->title }}" loading="lazy">
+                                    <span>
+                                        <small>{{ $other->event_date?->translatedFormat('d M Y') }}</small>
+                                        <strong>{{ $other->title }}</strong>
+                                    </span>
+                                </a>
+                                @endforeach
+                                <a class="upac-ticket-link" href="{{ route('events') }}">Tout l'agenda <i class="ri-arrow-right-line"></i></a>
                             </div>
                             @endif
 
                             @if($socials->isNotEmpty())
-                            <div class="rs-event-details-social sidebar-item">
-                                <h5 class="rs-event-details-social-title mb-15">Suivez-nous</h5>
+                            <div class="upac-evd-side-card">
+                                <h5 class="upac-evd-side-title"><i class="ri-heart-line"></i> Suivez-nous</h5>
                                 <div class="theme-social has-border">
                                     @foreach($socials as $social)
-                                    <a href="{{ $social->url }}" target="_blank"><i class="{{ $social->icon }}"></i></a>
+                                    <a href="{{ $social->url }}" target="_blank" rel="noopener"><i class="{{ $social->icon }}"></i></a>
                                     @endforeach
                                 </div>
                             </div>
@@ -319,12 +433,120 @@
         </section>
         <!-- event details area end -->
 
+        @if($event->canRegister() && ! $confirmedReference)
+        <!-- barre d'inscription mobile -->
+        <div class="upac-evd-mobile-cta">
+            <span><small>{{ $event->event_date?->translatedFormat('d M') }}</small><strong>{{ $event->priceLabel() }}</strong></span>
+            <a class="rs-btn has-theme-yellow" href="#inscription">Réserver</a>
+        </div>
+        @endif
+
     </main>
     <!-- Body main wrapper end -->
 
     <style>
-        .upac-event-registration { background: #fff; border-radius: 15px; padding: 35px; }
-        .upac-event-description img { max-width: 100%; height: auto; }
+        /* ---------- Hero ---------- */
+        .upac-evd-hero { position: relative; z-index: 1; padding: 170px 0 140px; color: #fff; isolation: isolate; }
+        /* Le menu « agenda » doit passer au-dessus de la bande d'infos quand il est ouvert */
+        .upac-evd-hero:has(.upac-evd-cal.is-open) { z-index: 5; }
+        .upac-evd-hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+        .upac-evd-hero-bg { position: absolute; inset: -20px; z-index: -2; background-size: cover; background-position: center; animation: upac-kenburns 22s ease-in-out infinite alternate; }
+        @keyframes upac-kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+        .upac-evd-hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 24, 44, .95) 0%, rgba(0, 58, 101, .85) 55%, rgba(0, 58, 101, .55) 100%); }
+        .upac-evd-hero-overlay::before { content: ""; position: absolute; left: -160px; bottom: -220px; width: 520px; height: 520px; border-radius: 50%; border: 70px solid rgba(253, 199, 47, .08); }
+        .upac-evd-crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+        .upac-evd-crumbs a { color: rgba(255, 255, 255, .85); }
+        .upac-evd-crumbs a:hover { color: var(--rs-theme-yellow, #FDC72F); }
+        .upac-evd-hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+        .upac-evd-format { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 30px; background: var(--rs-theme-yellow, #FDC72F); color: var(--rs-title-tertiary, #051435); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+        .upac-evd-title { color: #fff; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.12; margin-bottom: 22px; text-wrap: balance; }
+        .upac-evd-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .upac-ev-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .upac-ev-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 30px; font-size: 14px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .15); }
+        .upac-ev-chips span i { color: var(--rs-theme-yellow, #FDC72F); }
+        .upac-ev-chips span.is-free { background: #15A656; border-color: #15A656; }
+        .upac-ev-chips span.is-free i { color: #fff; }
+        .upac-ev-chips span.is-paid { background: var(--rs-theme-yellow, #FDC72F); color: var(--rs-title-tertiary, #051435); font-weight: 700; }
+        .upac-ev-chips span.is-paid i { color: inherit; }
+        .upac-ev-ghost-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .4); background: transparent; color: #fff; font-weight: 600; transition: background .3s, color .3s; }
+        .upac-ev-ghost-btn:hover { background: #fff; color: var(--rs-theme-blue, #003A65); }
+        .upac-evd-cal { position: relative; }
+        .upac-evd-cal-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; min-width: 220px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all .25s; }
+        .upac-evd-cal.is-open .upac-evd-cal-menu { opacity: 1; visibility: visible; transform: none; }
+        .upac-evd-cal-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: var(--rs-title-tertiary, #051435); font-weight: 500; }
+        .upac-evd-cal-menu a:hover { background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); }
+        .upac-evd-cal-menu i { font-size: 18px; color: var(--rs-theme-blue, #003A65); }
+        .upac-evd-glass { padding: 26px; border-radius: 18px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(10px); }
+        .upac-evd-glass p, .upac-evd-glass a { color: rgba(255, 255, 255, .85); }
+        .upac-evd-glass a { text-decoration: underline; }
+        .upac-evd-glass-label { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--rs-theme-yellow, #FDC72F); }
+        .upac-evd-live { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; }
+        .upac-evd-live span { width: 12px; height: 12px; border-radius: 50%; background: #E53935; animation: upac-pulse-red 1.4s infinite; }
+        @keyframes upac-pulse-red { 0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, .7); } 100% { box-shadow: 0 0 0 14px rgba(229, 57, 53, 0); } }
+
+        /* Badges */
+        .upac-ev-badge { display: inline-block; padding: 6px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(5, 20, 53, .65); }
+        .upac-ev-badge.is-live { background: #E53935; }
+        .upac-ev-badge.is-hot { background: #F57C00; }
+        .upac-ev-badge.is-full { background: #6D6D6D; }
+        .upac-ev-badge.is-soon { background: #fff; color: var(--rs-theme-blue, #003A65); }
+
+        /* ---------- Bande d'infos ---------- */
+        .upac-evd-strip { position: relative; z-index: 3; margin-top: -60px; }
+        .upac-evd-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 18px; box-shadow: 0 25px 50px -25px rgba(0, 31, 56, .45); overflow: hidden; }
+        .upac-evd-strip-item { display: flex; align-items: center; gap: 14px; padding: 24px 26px; border-right: 1px solid var(--rs-border-primary, #eee); }
+        .upac-evd-strip-item:last-child { border-right: 0; }
+        .upac-evd-strip-item > i { flex: none; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); font-size: 22px; transition: transform .4s, background .4s, color .4s; }
+        .upac-evd-strip-item:hover > i { transform: rotate(-8deg) scale(1.08); background: var(--rs-theme-blue, #003A65); color: var(--rs-theme-yellow, #FDC72F); }
+        .upac-evd-strip-item small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--rs-text-secondary, #656565); }
+        .upac-evd-strip-item strong { display: block; color: var(--rs-title-tertiary, #051435); font-size: 15px; line-height: 1.35; }
+        @media (max-width: 991px) { .upac-evd-strip-grid { grid-template-columns: repeat(2, 1fr); } .upac-evd-strip-item:nth-child(2) { border-right: 0; } .upac-evd-strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--rs-border-primary, #eee); } }
+        @media (max-width: 575px) { .upac-evd-strip-grid { grid-template-columns: 1fr; } .upac-evd-strip-item { border-right: 0; border-bottom: 1px solid var(--rs-border-primary, #eee); } }
+
+        /* ---------- Corps ---------- */
+        .upac-evd-body { margin-top: -40px; padding: 110px 0 110px; }
+        .upac-evd-card, .upac-event-registration { background: #fff; border-radius: 18px; padding: 38px; }
+        .upac-evd-block { margin-top: 50px; }
+        .upac-evd-section-title { display: flex; align-items: center; gap: 12px; font-size: 24px; margin-bottom: 26px; }
+        .upac-evd-section-title span { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: var(--rs-theme-blue, #003A65); color: var(--rs-theme-yellow, #FDC72F); font-size: 14px; }
+        .upac-event-description img { max-width: 100%; height: auto; border-radius: 12px; }
+        .upac-evd-file { display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: #fff; border-radius: 14px; border: 1px solid var(--rs-border-primary, #eee); color: var(--rs-title-tertiary, #051435); transition: border-color .3s, transform .3s; }
+        .upac-evd-file:hover { border-color: var(--rs-theme-blue, #003A65); transform: translateY(-2px); }
+        .upac-evd-file i { font-size: 28px; color: var(--rs-theme-blue, #003A65); }
+        .upac-evd-file small { display: block; color: var(--rs-text-secondary, #656565); }
+
+        /* Intervenants */
+        .upac-speaker { position: relative; height: 100%; text-align: center; padding: 30px 22px 24px; background: #fff; border-radius: 18px; transition: transform .4s, box-shadow .4s; }
+        .upac-speaker:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(0, 58, 101, .45); }
+        .upac-speaker-photo { position: relative; width: 120px; height: 120px; margin: 0 auto 18px; border-radius: 50%; padding: 5px; background: conic-gradient(var(--rs-theme-yellow, #FDC72F), var(--rs-theme-blue, #003A65), var(--rs-theme-yellow, #FDC72F)); }
+        .upac-speaker-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #fff; background: #fff; }
+        .upac-speaker:hover .upac-speaker-photo { animation: upac-spin-ring 3s linear infinite; }
+        .upac-speaker:hover .upac-speaker-photo img { animation: upac-spin-ring 3s linear infinite reverse; }
+        @keyframes upac-spin-ring { to { transform: rotate(360deg); } }
+        .upac-speaker-role { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 30px; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+        .upac-speaker-name { margin: 12px 0 4px; font-size: 19px; }
+        .upac-speaker-title { display: block; font-size: 14px; color: var(--rs-text-secondary, #656565); }
+        .upac-speaker-socials { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+        .upac-speaker-socials a { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); font-size: 15px; transition: all .3s; }
+        .upac-speaker-socials a:hover { background: var(--rs-theme-blue, #003A65); color: #fff; }
+        .upac-speaker-more { margin-top: 14px; text-align: left; }
+        .upac-speaker-more summary { cursor: pointer; text-align: center; font-size: 14px; font-weight: 600; color: var(--rs-theme-blue, #003A65); list-style: none; }
+        .upac-speaker-more summary::-webkit-details-marker { display: none; }
+        .upac-speaker-more summary::after { content: " +"; }
+        .upac-speaker-more[open] summary::after { content: " −"; }
+        .upac-speaker-more p { margin: 10px 0 0; font-size: 14px; }
+        .upac-speaker.is-keynote { display: flex; align-items: center; gap: 34px; text-align: left; padding: 34px; margin-bottom: 24px; background: linear-gradient(120deg, #fff 60%, rgba(253, 199, 47, .18)); border: 1px solid rgba(253, 199, 47, .5); }
+        .upac-speaker.is-keynote .upac-speaker-photo { flex: none; width: 170px; height: 170px; margin: 0; }
+        .upac-speaker.is-keynote .upac-speaker-role { background: var(--rs-theme-yellow, #FDC72F); color: var(--rs-title-tertiary, #051435); }
+        .upac-speaker.is-keynote .upac-speaker-name { font-size: 26px; }
+        .upac-speaker.is-keynote .upac-speaker-socials { justify-content: flex-start; }
+        .upac-speaker-bio { margin: 12px 0 0; font-size: 15px; }
+        @media (max-width: 767px) { .upac-speaker.is-keynote { flex-direction: column; text-align: center; } .upac-speaker.is-keynote .upac-speaker-socials { justify-content: center; } }
+
+        /* Inscription */
+        .upac-evd-reg-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px dashed var(--rs-border-primary, #ddd); }
+        .upac-evd-reg-price { flex: none; padding: 10px 18px; border-radius: 12px; background: var(--rs-theme-yellow, #FDC72F); font-family: var(--rs-ff-title); font-size: 22px; font-weight: 700; color: var(--rs-title-tertiary, #051435); }
+        .upac-evd-reg-price.is-free { background: #15A656; color: #fff; }
         .upac-event-registration input[type=checkbox] ~ label { color: var(--rs-text-primary, #4C4C4C); font-size: 15px; }
         .upac-event-registration input[type=checkbox] ~ label::after { border-color: var(--rs-theme-blue, #003A65); z-index: 1; }
         .upac-event-registration input[type=checkbox] ~ label::before { color: #fff; z-index: 2; }
@@ -332,14 +554,92 @@
         .upac-event-notice { border-left: 4px solid var(--rs-theme-blue, #003A65); background: var(--rs-bg-primary, #F6F4EE); padding: 20px 25px; border-radius: 8px; }
         .upac-event-notice.is-success { border-color: #15A656; }
         .upac-event-notice.is-pending { border-color: var(--rs-theme-yellow, #FDC72F); }
-        .upac-pay-option { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rs-border-primary, #ddd); border-radius: 6px; padding: 14px 16px; cursor: pointer; height: 100%; transition: border-color .2s; }
+        .upac-pay-option { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rs-border-primary, #ddd); border-radius: 10px; padding: 14px 16px; cursor: pointer; height: 100%; transition: border-color .2s, box-shadow .2s; }
         .upac-pay-option.is-active { border-color: var(--rs-theme-blue, #003A65); box-shadow: 0 0 0 1px var(--rs-theme-blue, #003A65); }
         .upac-spinner { width: 32px; height: 32px; border: 3px solid rgba(0, 58, 101, .2); border-top-color: var(--rs-theme-blue, #003A65); border-radius: 50%; animation: upac-spin 1s linear infinite; margin-bottom: 12px; }
         @keyframes upac-spin { to { transform: rotate(360deg); } }
-        .upac-other-events { list-style: none; padding: 0; margin: 0; }
-        .upac-other-events li { padding: 8px 0; border-bottom: 1px solid var(--rs-border-primary, #eee); }
-        .upac-other-events li:last-child { border-bottom: 0; }
-        .upac-other-events a { display: block; font-weight: 600; color: var(--rs-title-tertiary, #051435); }
-        .upac-other-events small { color: var(--rs-text-secondary, #656565); }
+
+        /* ---------- Barre latérale ---------- */
+        .upac-evd-sidebar { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 24px; }
+        .upac-ticket { border-radius: 18px; overflow: hidden; box-shadow: 0 25px 50px -28px rgba(0, 31, 56, .55); }
+        .upac-ticket-top { position: relative; padding: 28px; background: var(--rs-theme-blue, #003A65); color: #fff; }
+        .upac-ticket-top::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: -1px; border-bottom: 2px dashed rgba(255, 255, 255, .35); }
+        .upac-ticket-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--rs-theme-yellow, #FDC72F); font-weight: 700; }
+        .upac-ticket-price { display: block; margin: 6px 0; font-family: var(--rs-ff-title); font-size: 40px; font-weight: 700; line-height: 1.1; }
+        .upac-ticket-date { font-size: 14px; color: rgba(255, 255, 255, .8); }
+        .upac-ticket-bottom { position: relative; padding: 26px 28px 24px; background: #fff; }
+        .upac-ticket-bottom::before, .upac-ticket-bottom::after { content: ""; position: absolute; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--rs-bg-primary, #F6F4EE); }
+        .upac-ticket-bottom::before { left: -14px; }
+        .upac-ticket-bottom::after { right: -14px; }
+        .upac-ev-fill { margin-bottom: 20px; }
+        .upac-ev-fill-bar { height: 8px; border-radius: 8px; background: var(--rs-bg-primary, #F6F4EE); overflow: hidden; }
+        .upac-ev-fill-bar span { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--rs-theme-blue, #003A65), #1f7fc4); }
+        .upac-ev-fill small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--rs-text-secondary, #656565); }
+        .upac-ticket-ok { padding: 14px; border-radius: 10px; background: rgba(21, 166, 86, .1); color: #0f7a3f; font-weight: 600; text-align: center; }
+        .upac-ticket-ok i { font-size: 20px; vertical-align: middle; }
+        .upac-ticket-closed { padding: 14px; border-radius: 10px; background: var(--rs-bg-primary, #F6F4EE); text-align: center; font-weight: 700; color: var(--rs-text-secondary, #656565); }
+        .upac-ticket-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 14.5px; color: var(--rs-theme-blue, #003A65); }
+        .upac-ticket-link:hover { color: #c99700; }
+        .upac-share { display: flex; align-items: center; gap: 6px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rs-border-primary, #eee); }
+        .upac-share > span { margin-right: auto; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--rs-text-secondary, #656565); }
+        .upac-share a, .upac-share button { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: var(--rs-bg-primary, #F6F4EE); color: var(--rs-theme-blue, #003A65); font-size: 16px; transition: transform .25s, background .25s, color .25s; }
+        .upac-share a:hover, .upac-share button:hover { transform: translateY(-3px); color: #fff; }
+        .upac-share .is-wa:hover { background: #25D366; }
+        .upac-share .is-fb:hover { background: #1877F2; }
+        .upac-share .is-in:hover { background: #0A66C2; }
+        .upac-share .is-x:hover { background: #000; }
+        .upac-share button:hover, .upac-share button.is-copied { background: var(--rs-theme-blue, #003A65); color: #fff; }
+        .upac-evd-side-card { padding: 26px; background: #fff; border-radius: 18px; }
+        .upac-evd-side-title { display: flex; align-items: center; gap: 8px; font-size: 18px; margin-bottom: 16px; }
+        .upac-evd-side-title i { color: var(--rs-theme-blue, #003A65); }
+        .upac-evd-map iframe { width: 100%; height: 220px; border: 0; border-radius: 12px; display: block; }
+        .upac-mini-event { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--rs-border-primary, #eee); }
+        .upac-mini-event img { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; transition: transform .4s; }
+        .upac-mini-event:hover img { transform: scale(1.08) rotate(-2deg); }
+        .upac-mini-event small { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--rs-theme-blue, #003A65); }
+        .upac-mini-event strong { display: block; font-size: 15px; line-height: 1.35; color: var(--rs-title-tertiary, #051435); }
+        .upac-mini-event:hover strong { color: var(--rs-theme-blue, #003A65); }
+
+        /* Barre d'inscription mobile */
+        .upac-evd-mobile-cta { display: none; }
+        @media (max-width: 991px) {
+            .upac-evd-sidebar { position: static; }
+            .upac-evd-hero { padding: 130px 0 110px; }
+            .upac-evd-card, .upac-event-registration { padding: 26px 22px; }
+            .upac-evd-reg-head { flex-direction: column; align-items: flex-start; }
+            .upac-evd-mobile-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 14px; background: var(--rs-theme-blue, #003A65); color: #fff; box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .5); }
+            .upac-evd-mobile-cta small { display: block; font-size: 12px; opacity: .75; text-transform: uppercase; }
+            .upac-evd-mobile-cta strong { font-size: 18px; }
+            .upac-evd-mobile-cta .rs-btn { padding: 12px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .upac-evd-hero-bg, .upac-speaker:hover .upac-speaker-photo, .upac-speaker:hover .upac-speaker-photo img { animation: none; }
+        }
     </style>
+
+    <script>
+        // Menu « Ajouter à mon agenda » et copie du lien (délégation : survit aux mises à jour Livewire)
+        if (!window.upacEventDetailsReady) {
+            window.upacEventDetailsReady = true;
+            document.addEventListener('click', async (e) => {
+                const toggle = e.target.closest('[data-cal-toggle]');
+                document.querySelectorAll('.upac-evd-cal.is-open').forEach((menu) => {
+                    if (!toggle || !menu.contains(toggle)) menu.classList.remove('is-open');
+                });
+                if (toggle) {
+                    const wrap = toggle.closest('.upac-evd-cal');
+                    wrap.classList.toggle('is-open');
+                    toggle.setAttribute('aria-expanded', wrap.classList.contains('is-open'));
+                }
+
+                const copy = e.target.closest('[data-copy-link]');
+                if (copy && navigator.clipboard) {
+                    await navigator.clipboard.writeText(copy.dataset.copyLink);
+                    copy.classList.add('is-copied');
+                    copy.innerHTML = '<i class="ri-check-line"></i>';
+                    setTimeout(() => { copy.classList.remove('is-copied'); copy.innerHTML = '<i class="ri-link"></i>'; }, 2000);
+                }
+            });
+        }
+    </script>
 </div>

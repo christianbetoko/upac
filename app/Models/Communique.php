@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\HasDocument;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class Communique extends Model
 {
-    use HasFactory;
+    use HasDocument, HasFactory;
 
     protected $fillable = [
         'user_id',
@@ -73,45 +74,15 @@ class Communique extends Model
         return self::CATEGORIES[$this->category] ?? ucfirst((string) $this->category);
     }
 
-    public function hasDocument(): bool
+    protected function documentFilePrefix(): string
     {
-        return ! empty($this->document);
-    }
-
-    public function documentExtension(): ?string
-    {
-        return $this->document ? strtolower(pathinfo($this->document, PATHINFO_EXTENSION)) : null;
-    }
-
-    public function isPdf(): bool
-    {
-        return $this->documentExtension() === 'pdf';
-    }
-
-    public function isImage(): bool
-    {
-        return in_array($this->documentExtension(), ['jpg', 'jpeg', 'png', 'webp'], true);
-    }
-
-    public function documentUrl(): ?string
-    {
-        return $this->document ? asset('storage/' . $this->document) : null;
-    }
-
-    /** Nom proposé au téléchargement : nom d'origine, sinon dérivé du titre. */
-    public function downloadName(): string
-    {
-        if ($this->document_name) {
-            return $this->document_name;
-        }
-
-        return 'communique-' . Str::slug($this->title) . '.' . ($this->documentExtension() ?? 'pdf');
+        return 'communique';
     }
 
     /** Texte court pour les listes et les balises meta. */
     public function excerpt(int $limit = 180): string
     {
-        $text = $this->summary ?: strip_tags((string) $this->content);
+        $text = $this->summary ?: strip_tags(preg_replace('/<\/(p|div|li|h[1-6])>|<br\s*\/?>/i', ' ', (string) $this->content));
 
         return Str::limit(trim(preg_replace('/\s+/', ' ', $text)), $limit);
     }

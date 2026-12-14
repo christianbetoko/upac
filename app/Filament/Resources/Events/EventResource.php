@@ -6,8 +6,10 @@ use App\Filament\Resources\Events\Pages\CreateEvent;
 use App\Filament\Resources\Events\Pages\EditEvent;
 use App\Filament\Resources\Events\Pages\ListEvents;
 use App\Filament\Resources\Events\RelationManagers\ParticipantsRelationManager;
-use App\Filament\Resources\Events\RelationManagers\SpeakersRelationManager;
+use App\Filament\Resources\EventSpeakers\EventSpeakerResource;
 use App\Models\Event;
+use App\Models\EventSpeaker;
+use App\Models\EventSpeakerRelation;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -86,7 +88,7 @@ class EventResource extends Resource
                         ->columnSpanFull(),
                 ])->columns(2),
 
-            Section::make('Médias & Illustrations')
+            Section::make('Médias & Documents')
                 ->schema([
                     Forms\Components\FileUpload::make('image_cover')
                         ->label('Image de couverture')
@@ -95,6 +97,78 @@ class EventResource extends Resource
                         ->directory('events/covers')
                         ->imageEditor()
                         ->columnSpanFull(),
+
+                    Forms\Components\FileUpload::make('document')
+                        ->label('Document à télécharger')
+                        ->helperText('Programme, affiche, brochure… Les PDF et les images se lisent directement sur la page de l\'événement (20 Mo max).')
+                        ->disk('public')
+                        ->directory('events/documents')
+                        ->acceptedFileTypes([
+                            'application/pdf',
+                            'image/jpeg',
+                            'image/png',
+                            'image/webp',
+                            'application/msword',
+                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            'application/vnd.ms-powerpoint',
+                            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                        ])
+                        ->maxSize(20480)
+                        ->storeFileNamesIn('document_name')
+                        ->openable()
+                        ->downloadable()
+                        ->live(),
+
+                    Forms\Components\TextInput::make('document_title')
+                        ->label('Titre du document')
+                        ->placeholder('Programme de l\'événement')
+                        ->helperText('Affiché au-dessus du lecteur sur le site.')
+                        ->maxLength(255)
+                        ->visible(fn (Get $get): bool => filled($get('document'))),
+                ])->columns(2),
+
+            // INTERVENANTS : plusieurs par événement, avec leur rôle et leur ordre d'affichage
+            Section::make('Intervenants')
+                ->description('Ajoutez un ou plusieurs intervenants. Glissez-les pour changer l\'ordre d\'affichage sur le site. Un intervenant absent de la liste peut être créé directement avec le bouton « + ».')
+                ->icon('heroicon-o-microphone')
+                ->schema([
+                    Forms\Components\Repeater::make('speakerRelations')
+                        ->hiddenLabel()
+                        ->relationship()
+                        ->orderColumn('sort')
+                        ->reorderable()
+                        ->schema([
+                            Forms\Components\Select::make('speaker_id')
+                                ->label('Intervenant')
+                                ->relationship('speaker', 'name')
+                                ->getOptionLabelFromRecordUsing(fn (EventSpeaker $record) => $record->title ? "{$record->name} — {$record->title}" : $record->name)
+                                ->searchable(['name', 'title'])
+                                ->preload()
+                                ->required()
+                                ->distinct()
+                                ->disableOptionsWhenSelectedInSiblingRepeaterItems()
+                                ->createOptionForm(EventSpeakerResource::speakerFields())
+                                ->createOptionModalHeading('Nouvel intervenant')
+                                ->editOptionForm(EventSpeakerResource::speakerFields())
+                                ->editOptionModalHeading('Modifier l\'intervenant')
+                                ->live()
+                                ->columnSpan(2),
+
+                            Forms\Components\Select::make('role')
+                                ->label('Rôle')
+                                ->options(EventSpeakerRelation::ROLES)
+                                ->default('guest')
+                                ->required()
+                                ->native(false),
+                        ])
+                        ->columns(3)
+                        ->itemLabel(fn (array $state): ?string => filled($state['speaker_id'] ?? null)
+                            ? (EventSpeaker::find($state['speaker_id'])?->name . ' · ' . (EventSpeakerRelation::ROLES[$state['role'] ?? 'guest'] ?? ''))
+                            : 'Nouvel intervenant')
+                        ->addActionLabel('Ajouter un intervenant')
+                        ->defaultItems(0)
+                        ->collapsible()
+                        ->cloneable(false),
                 ]),
 
             // SECTION 2 : DATE ET LIEU
@@ -193,6 +267,16 @@ class EventResource extends Resource
                     ->sortable()
                     ->wrap(),
 
+                Tables\Columns\ImageColumn::make('speakers.image')
+                    ->label('Intervenants')
+                    ->disk('public')
+                    ->circular()
+                    ->stacked()
+                    ->limit(4)
+                    ->limitedRemainingText()
+                    ->defaultImageUrl(asset('assets/images/logo.png'))
+                    ->toggleable(),
+
                 Tables\Columns\TextColumn::make('event_date')
                     ->label('Date')
                     ->date('d/m/Y')
@@ -215,6 +299,13 @@ class EventResource extends Resource
                     ->formatStateUsing(fn (Event $record, $state) => $record->available_tickets ? "{$state} / {$record->available_tickets}" : $state)
                     ->badge()
                     ->sortable(),
+
+                Tables\Columns\IconColumn::make('document')
+                    ->label('Document')
+                    ->icon(fn (?string $state) => $state ? 'heroicon-o-document-text' : 'heroicon-o-minus')
+                    ->color(fn (?string $state) => $state ? 'primary' : 'gray')
+                    ->tooltip(fn (Event $record) => $record->document_name)
+                    ->toggleable(),
 
                 Tables\Columns\IconColumn::make('registration_enabled')
                     ->label('Inscriptions')
@@ -284,7 +375,6 @@ class EventResource extends Resource
     public static function getRelations(): array
     {
         return [
-            SpeakersRelationManager::class,
             ParticipantsRelationManager::class,
         ];
     }

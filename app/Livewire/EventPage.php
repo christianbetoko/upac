@@ -30,16 +30,29 @@ class EventPage extends Component
     {
         Carbon::setLocale('fr');
 
-        $query = Event::published();
+        $base = fn () => Event::published()->withActiveSpeakers()->withConfirmedCount();
+
+        // Le prochain événement est mis en avant en haut de la page « À venir »
+        $featured = null;
+        $query = $base();
 
         if ($this->periode === 'passes') {
-            $query->past()->orderBy('event_date', 'desc');
+            $query->past()->orderBy('event_date', 'desc')->orderBy('event_start_time', 'desc');
         } else {
+            $featured = $base()->upcoming()->orderBy('event_date')->orderBy('event_start_time')->first();
             $query->upcoming()->orderBy('event_date')->orderBy('event_start_time');
+            if ($featured) {
+                $query->whereKeyNot($featured->getKey());
+            }
         }
 
         $events = $query->paginate(9);
 
-        return view('livewire.event-page', compact('events'));
+        $counts = [
+            'a-venir' => Event::published()->upcoming()->count(),
+            'passes' => Event::published()->past()->count(),
+        ];
+
+        return view('livewire.event-page', compact('events', 'featured', 'counts'));
     }
 }
