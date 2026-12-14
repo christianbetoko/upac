@@ -14,13 +14,37 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Attributes\Validate;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
-use App\Services\FlexPayService;
+use App\Services\AdmissionPaymentService;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 #[Title('Admission - U.PA.C')]
 class AdmissionPage extends Component
 {
     use WithFileUploads;
-public $payment_method = 'mobile_money'; // 'mobile_money' ou 'card'
-public $payment_amount = 50; // Définissez le montant requis
+
+    // --- Envoi du dossier et paiement des frais d'inscription ---
+    /** 'submit' : envoyer le dossier seulement ; 'pay' : envoyer et payer les frais */
+    public string $submission_mode = 'pay';
+
+    public string $payment_method = 'mobile_money'; // 'mobile_money' ou 'card'
+
+    public ?string $payment_phone = null;
+
+    /** Code du dossier envoyé (affiche l'écran de suivi au lieu du formulaire). */
+    #[Locked]
+    public ?string $dossierCode = null;
+
+    /** Vrai pendant l'attente de validation du paiement Mobile Money sur le téléphone. */
+    #[Locked]
+    public bool $waitingPayment = false;
+
+    #[Locked]
+    public int $pollCount = 0;
+
+    /** Vérifications automatiques (toutes les 5 s) avant d'arrêter d'attendre : ~3 min. */
+    protected const MAX_POLLS = 36;
     // 1. Informations Personnelles & Photo
     #[Validate('nullable|image|max:10240')] 
     public $photo;
@@ -113,178 +137,294 @@ public $payment_amount = 50; // Définissez le montant requis
         $this->selected_level = null;
     }  
 
+    public function mount(): void
+    {
+        // Retour depuis la page de paiement par carte, ou lien « Payer en ligne » reçu par email
+        $code = request()->query('dossier');
+        if (! is_string($code) || $code === '') {
+            return;
+        }
+
+        $admission = Admission::where('code', $code)->first();
+        if (! $admission) {
+            LivewireAlert::title('Dossier introuvable.')->text('Vérifiez le lien reçu par email.')->warning()->show();
+
+            return;
+        }
+
+        $this->dossierCode = $admission->code;
+        $this->payment_phone = $admission->payment_phone ?: $admission->phone;
+        $retour = request()->query('retour');
+
+        if ($retour === 'cancel') {
+            LivewireAlert::title('Le paiement a été annulé.')->text('Votre dossier est bien enregistré : vous pouvez payer quand vous le souhaitez.')->warning()->show();
+
+            return;
+        }
+
+        $status = app(AdmissionPaymentService::class)->sync($admission);
+
+        if ($retour && $status === 'pending' && $admission->order_number) {
+            // Paiement accepté par la banque mais pas encore confirmé par FlexPay : on continue de vérifier
+            $this->waitingPayment = true;
+        } elseif ($retour === 'decline' || $status === 'failed') {
+            LivewireAlert::title('Le paiement a échoué.')->text('Réessayez ou choisissez un autre moyen de paiement.')->error()->show();
+        }
+    }
+
+    #[Computed()]
+    public function dossier(): ?Admission
+    {
+        return $this->dossierCode ? Admission::with(['department', 'level'])->where('code', $this->dossierCode)->first() : null;
+    }
+
+    public function getWaitingExpiredProperty(): bool
+    {
+        return $this->pollCount >= self::MAX_POLLS;
+    }
+
+    /** Messages de validation en français (la langue de l'application est l'anglais). */
+    protected function messages(): array
+    {
+        return [
+            'required' => 'Le champ « :attribute » est obligatoire.',
+            'email' => 'Cette adresse email n\'est pas valide.',
+            'numeric' => 'Le champ « :attribute » doit être un nombre.',
+            'date' => 'Cette date n\'est pas valide.',
+            'string' => 'Le champ « :attribute » n\'est pas valide.',
+            'image' => 'Le fichier doit être une image (JPG, PNG…).',
+            'file' => 'Le fichier n\'a pas pu être lu.',
+            'mimes' => 'Formats acceptés : :values.',
+            'school_percentage.min' => 'Le pourcentage doit être d\'au moins :min %.',
+            'school_percentage.max' => 'Le pourcentage ne peut pas dépasser :max %.',
+            'university_percentage.min' => 'Le pourcentage doit être d\'au moins :min %.',
+            'university_percentage.max' => 'Le pourcentage ne peut pas dépasser :max %.',
+            'max.file' => 'Le fichier ne doit pas dépasser 10 Mo.',
+            'max.string' => 'Le champ « :attribute » est trop long.',
+        ];
+    }
+
+    protected function validationAttributes(): array
+    {
+        return [
+            'first_name' => 'prénom', 'last_name' => 'nom', 'middle_name' => 'postnom', 'gender' => 'genre',
+            'email' => 'adresse email', 'phone' => 'téléphone', 'birth_date' => 'date de naissance',
+            'school_name' => 'école secondaire', 'school_option' => 'option', 'school_grad_year' => 'année d\'obtention',
+            'school_percentage' => 'pourcentage', 'university_name' => 'université', 'university_option' => 'filière',
+            'university_grad_year' => 'année d\'obtention', 'university_mention' => 'mention', 'university_percentage' => 'pourcentage',
+            'selected_program' => 'filière souhaitée', 'selected_level' => 'niveau', 'photo' => 'photo',
+            'payment_phone' => 'numéro Mobile Money', 'payment_method' => 'moyen de paiement',
+        ];
+    }
+
+    protected function paymentRules(): array
+    {
+        return [
+            'payment_method' => 'required|in:mobile_money,card',
+            'payment_phone' => 'required_if:payment_method,mobile_money|nullable|string|min:9|max:20|regex:/^[0-9+\s().-]+$/',
+        ];
+    }
+
+    protected function paymentMessages(): array
+    {
+        return [
+            'payment_method.required' => 'Choisissez un moyen de paiement.',
+            'payment_method.in' => 'Choisissez un moyen de paiement.',
+            'payment_phone.required_if' => 'Indiquez le numéro Mobile Money qui va payer.',
+            'payment_phone.min' => 'Ce numéro de téléphone est trop court.',
+            'payment_phone.max' => 'Ce numéro de téléphone est trop long.',
+            'payment_phone.regex' => 'Ce numéro de téléphone n\'est pas valide.',
+        ];
+    }
+
+    protected static function generateCode(): string
+    {
+        do {
+            $random = Str::upper(Str::random(6));
+            $code = substr($random, 0, 3) . 'UPAC' . substr($random, 3);
+        } while (Admission::where('code', $code)->exists());
+
+        return $code;
+    }
+
     /**
      * Traitement de la soumission du formulaire
      */
-    // public function envoyer(FlexPayService $flexPayService)
-    public function envoyer()
+    public function envoyer(AdmissionPaymentService $payments)
     {
-         function generateRandomCodeWithUPAC($length = 10) {
-            $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            $randomString = '';
-            $UPACPosition = rand(0, $length - 4); // Position aléatoire pour "UPAC"
-
-            // Ajout de "UPAC" à la position aléatoire
-            $randomString .= substr($characters, rand(0, strlen($characters) - 1), $UPACPosition);
-            $randomString .= 'UPAC';
-            $randomString .= substr($characters, rand(0, strlen($characters) - 1), $length - $UPACPosition - 4);
-
-            // On mélange les caractères pour rendre le code plus aléatoire
-            $randomString = str_shuffle($randomString);
-
-            return $randomString;
+        $this->submission_mode = $this->submission_mode === 'submit' || ! $payments->isAvailable() ? 'submit' : 'pay';
+        if ($this->submission_mode === 'pay' && blank($this->payment_phone)) {
+            $this->payment_phone = $this->phone;
         }
 
         // 1. Validation globale de tous les champs selon les attributs #[Validate]
         $this->validate();
+        if ($this->submission_mode === 'pay') {
+            $this->validate($this->paymentRules(), $this->paymentMessages());
+        }
 
         // 2. Traitement des fichiers (Uploads)
-        if($this->photo){
-            $photoPath = $this->photo->store('admissions/photos', 'public');
-        } else {
-            $photoPath = null;
+        $store = fn ($file, string $dir) => $file ? $file->store($dir, 'public') : null;
+        $photoPath = $store($this->photo, 'admissions/photos');
+        $schoolFilePath = $store($this->school_file, 'admissions/documents_scolaires');
+        $universityFilePath = $store($this->university_file, 'admissions/documents_universitaires');
+        $nationalIdPath = $store($this->national_id, 'admissions/documents_personnels');
+        $birthCertificatePath = $store($this->birth_certificate, 'admissions/documents_personnels');
+        $goodConductCertificatePath = $store($this->good_conduct_certificate, 'admissions/documents_personnels');
+
+        try {
+            $formattedBirthDate = Carbon::parse($this->birth_date)->format('Y-m-d');
+        } catch (\Exception $e) {
+            $this->addError('birth_date', 'Le format de la date de naissance est invalide.');
+
+            return;
         }
-        
-        // Fichier école secondaire (optionnel mais recommandé)
-        if($this->school_file){
-            $schoolFilePath = $this->school_file->store('admissions/documents_scolaires', 'public');
-        } else {
-            $schoolFilePath = null;
-        }
-        if ($this->university_file){
-            $universityFilePath = $this->university_file->store('admissions/documents_universitaires', 'public');
-        } else {
-            $universityFilePath = null;
-        }
-        if ($this->national_id){
-            $nationalIdPath = $this->national_id->store('admissions/documents_personnels', 'public');
-        } else {
-            $nationalIdPath = null;
-        }
-        if ($this->birth_certificate){
-            $birthCertificatePath = $this->birth_certificate->store('admissions/documents_personnels', 'public');
-        } else {
-            $birthCertificatePath = null;
-        }
-        if ($this->good_conduct_certificate){
-            $goodConductCertificatePath = $this->good_conduct_certificate->store('admissions/documents_personnels', 'public');
-        } else {
-            $goodConductCertificatePath = null;
-        }
-       
-// --- PARSAGE ET REFORMATAGE DE LA DATE POUR MYSQL ---
-    try {
-        // Convertit 'November 4, 1990' en '1990-11-04'
-        $formattedBirthDate = \Carbon\Carbon::parse($this->birth_date)->format('Y-m-d');
-    } catch (\Exception $e) {
-        // En cas d'échec de parsing, on ajoute une erreur de validation manuelle
-        $this->addError('birth_date', 'Le format de la date de naissance est invalide.');
-        return;
-    }
+
         // 3. Création de l'enregistrement en base de données
-      $admission=  Admission::create([
-            // Perso
-            'code'                  => generateRandomCodeWithUPAC(10),
+        $admission = Admission::create([
+            'code'                  => self::generateCode(),
             'first_name'            => $this->first_name,
             'last_name'             => $this->last_name,
             'middle_name'           => $this->middle_name,
             'email'                 => $this->email,
             'phone'                 => $this->phone,
             'gender'                => $this->gender,
-            'birth_date'             => $formattedBirthDate, // Mappé sur la colonne de ta table 'birth_date'
-            'photo'            => $photoPath, // Pense à rajouter cette colonne dans ta migration si elle manque ou utilise un des champs file
-
-            // École secondaire
+            'birth_date'            => $formattedBirthDate,
+            'photo'                 => $photoPath,
             'school_name'           => $this->school_name,
             'school_option'         => $this->school_option,
             'school_grad_year'      => $this->school_grad_year,
             'school_percentage'     => $this->school_percentage,
             'school_file'           => $schoolFilePath,
-
-            // Université antérieure
             'university_name'       => $this->university_name,
             'university_option'     => $this->university_option,
             'university_grad_year'  => $this->university_grad_year,
             'university_mention'    => $this->university_mention,
             'university_percentage' => $this->university_percentage,
             'university_file'       => $universityFilePath,
-
-            // Choix Académiques U.PA.C
             'department_id'         => $this->selected_program,
             'level_id'              => $this->selected_level,
-            // Documents personnels
             'national_id'           => $nationalIdPath,
             'birth_certificate'     => $birthCertificatePath,
             'good_conduct_certificate' => $goodConductCertificatePath,
-            // Suivi
             'status'                => 'pending',
-            'payment_status'        => 'pending', // Valeur par défaut
-            'order_number'          => null, // Valeur par défaut
-
-            // Autres documents
-
+            'payment_status'        => 'unpaid',
+            'order_number'          => null,
         ]);
-// --- ENVOI DE L'EMAIL AVEC LA CARTE PDF EN PIÈCE JOINTE ---
+
+        $this->dossierCode = $admission->code;
+        $paymentPhone = $this->payment_phone;
+        $this->resetForm();
+        $this->payment_phone = $paymentPhone;
+
+        // 4. Paiement des frais d'inscription, si demandé
+        $result = $this->submission_mode === 'pay'
+            ? $payments->start($admission, $this->payment_method, $paymentPhone)
+            : null;
+
+        // 5. Email de confirmation du dossier (carte d'admission en pièce jointe) ;
+        //    il indique s'il reste des frais à payer et donne le lien de paiement.
+        $this->sendDossierMail($admission->fresh());
+
+        if ($result === null) {
+            return;
+        }
+
+        return $this->handlePaymentResult($result);
+    }
+
+    /** Paiement des frais d'un dossier déjà envoyé (écran de suivi ou lien reçu par email). */
+    public function payNow(AdmissionPaymentService $payments)
+    {
+        $admission = $this->dossier;
+        if (! $admission || $admission->isPaid()) {
+            return;
+        }
+
+        $this->validate($this->paymentRules(), $this->paymentMessages());
+
+        return $this->handlePaymentResult($payments->start($admission, $this->payment_method, $this->payment_phone));
+    }
+
+    protected function handlePaymentResult(array $result)
+    {
+        unset($this->dossier);
+
+        if ($result['type'] === 'redirect') {
+            return redirect()->away($result['url']);
+        }
+
+        if ($result['type'] === 'push') {
+            $this->waitingPayment = true;
+            $this->pollCount = 0;
+
+            return;
+        }
+
+        LivewireAlert::title('Le paiement n\'a pas abouti.')
+            ->text($result['message'] ?? 'Réessayez dans un instant.')
+            ->error()
+            ->show();
+    }
+
+    /** Appelée toutes les 5 s pendant l'attente de validation Mobile Money. */
+    public function checkPayment(AdmissionPaymentService $payments): void
+    {
+        $admission = $this->dossier;
+        if (! $this->waitingPayment || ! $admission) {
+            $this->waitingPayment = false;
+
+            return;
+        }
+
+        $this->pollCount++;
+        $status = $payments->sync($admission);
+        unset($this->dossier);
+
+        if ($status === 'paid') {
+            $this->waitingPayment = false;
+        } elseif ($status === 'failed') {
+            $this->waitingPayment = false;
+            LivewireAlert::title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
+        }
+    }
+
+    public function retryCheck(): void
+    {
+        $this->pollCount = 0;
+        $this->waitingPayment = true;
+    }
+
+    public function stopWaiting(): void
+    {
+        $this->waitingPayment = false;
+        $this->pollCount = 0;
+    }
+
+    /** Revenir au formulaire pour déposer un autre dossier. */
+    public function nouveauDossier(): void
+    {
+        $this->reset(['dossierCode', 'waitingPayment', 'pollCount', 'submission_mode', 'payment_method', 'payment_phone']);
+        $this->resetErrorBag();
+    }
+
+    protected function sendDossierMail(Admission $admission): void
+    {
         try {
-            \Illuminate\Support\Facades\Mail::to($admission->email)->send(new \App\Mail\AdmissionConfirmationMail($admission));
-        } catch (\Exception $e) {
-            // Optionnel : Tu peux logger l'erreur si la configuration SMTP échoue temporairement
-            \Log::error("Échec d'envoi de l'email d'admission : " . $e->getMessage());
+            Mail::to($admission->email)->send(new \App\Mail\AdmissionConfirmationMail($admission));
+        } catch (\Throwable $e) {
+            Log::error("Échec d'envoi de l'email d'admission : " . $e->getMessage());
         }
-        // 4. Notification Flash de succès
-        // Reset the form after sending the message
-        LivewireAlert::title('Votre dossier d\'admission a été enregistré avec succès !')
-        ->success()
-        ->show();
-       /*  if ($this->payment_method === 'mobile_money') {
-        $response = $flexPayService->payMobileMoney(
-            $this->phone,
-            $this->payment_amount,
-            $admission->code,
-            'USD'
-        );
+    }
 
-        if (isset($response['code']) && $response['code'] == '0') {
-            $admission->update(['order_number' => $response['orderNumber']]);
-            
-            LivewireAlert::title('Demande de paiement envoyée ! Veuillez valider le message push sur votre téléphone.')
-                ->success()
-                ->show();
-        } else {
-            LivewireAlert::title('Échec de la demande de paiement Mobile Money.')
-                ->error()
-                ->show();
-            return;
-        }
-    } elseif ($this->payment_method === 'card') {
-        $response = $flexPayService->payCard(
-            $this->payment_amount,
-            $admission->code,
-            'USD',
-            'Frais d admission - ' . $admission->code
-        );
-
-        if (isset($response['code']) && $response['code'] == '0' && !empty($response['url'])) {
-            $admission->update(['order_number' => $response['orderNumber']]);
-            
-            // Redirection vers le guichet de paiement par carte
-            return redirect()->away($response['url']);
-        } else {
-            LivewireAlert::title('Échec de la génération de l\'URL de paiement par carte.')
-                ->error()
-                ->show();
-            return;
-        }
-    } */
-       // session()->flash('success', 'Votre dossier d\'admission complet a été enregistré avec succès !');
-
-        // 5. Réinitialisation complète du formulaire
+    protected function resetForm(): void
+    {
         $this->reset([
             'photo', 'first_name', 'last_name', 'middle_name', 'gender', 'email', 'phone', 'birth_date',
             'school_name', 'school_option', 'school_grad_year', 'school_percentage', 'school_file',
             'university_name', 'university_option', 'university_grad_year', 'university_mention', 'university_percentage', 'university_file',
             'selected_program', 'selected_level',
-            'national_id', 'birth_certificate', 'good_conduct_certificate'
+            'national_id', 'birth_certificate', 'good_conduct_certificate',
         ]);
     }
 
@@ -292,6 +432,9 @@ public $payment_amount = 50; // Définissez le montant requis
     {
         Carbon::setLocale('fr');
         $enterprise = Enterprise::first();
-        return view('livewire.admission-page', compact('enterprise'));
+        $fee = Admission::feeLabel();
+        $paymentAvailable = app(AdmissionPaymentService::class)->isAvailable();
+
+        return view('livewire.admission-page', compact('enterprise', 'fee', 'paymentAvailable'));
     }
 }

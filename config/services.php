@@ -38,6 +38,9 @@ return [
     'flexpay' => [
         'token' => env('FLEXPAY_TOKEN'),
         'merchant' => env('FLEXPAY_MERCHANT', 'UPAC'),
+        // Frais d'inscription payables avec le dossier d'admission
+        'admission_fee' => env('FLEXPAY_ADMISSION_FEE', 50),
+        'admission_currency' => env('FLEXPAY_ADMISSION_CURRENCY', 'USD'),
     ],
 
 ];

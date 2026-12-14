@@ -1,69 +1,42 @@
   <!-- Body main wrapper start -->
    <main class="bg-primary upac-admission">
 
-          <!-- breadcrumb area start -->
-        <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-            <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
+        @php($academicYear = now()->month >= 7 ? now()->year : now()->year - 1)
+        <x-upac-hero
+            :kicker="'Admissions ' . $academicYear . '-' . ($academicYear + 1)"
+            title="Votre avenir commence <em>ici</em>"
+            subtitle="Constituez votre dossier en ligne en une quinzaine de minutes, réglez les frais d'inscription en toute sécurité et suivez votre candidature par email."
+            :image="asset('storage/pages/seed/amphitheatre.jpg')"
+            :crumbs="['Admission']"
+            wave="#f4f7fb">
+            <div class="upac-hero-stats">
+                <span><i class="ri-computer-line"></i>Dossier 100 % en ligne</span>
+                <span><i class="ri-wallet-3-line"></i>Frais d'inscription : <strong>{{ $fee }}</strong></span>
+                <span><i class="ri-graduation-cap-line"></i><strong>{{ $this->departments->count() }}</strong> filières</span>
             </div>
-             <div class="rs-breadcrumb-shape">
-                <img src="{{asset('assets/images/shape/arrow-shape-two.webp')}}" alt="image">
-            </div>
-            <div class="container-fluid g-0">
-                <div class="row">
-                    <div class="col-xl-6 col-lg-10">
-                        <div class="rs-breadcrumb-wrapper">
-                            <div class="rs-breadcrumb-menu">
-                                <nav>
-                                     <ul>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('home')}}">
-                                                Accueil
-                                            </a>
-                                            <span class="rs-breadcrumb-icon">
-                                    <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                          d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </li>
-                                        <li class="rs-breadcumb-item">
-                                            Admission et inscription
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">Admission et inscription</h1>
-                                <span class="rs-breadcrumb-line"></span>
-                            </div>
-                            <p class="rs-breadcrumb-desc">Inscrivez-vous dès maintenant pour rejoindre notre communauté étudiante</p>
-                        </div>
-                    </div>
-                </div>
+        </x-upac-hero>
+
+        <!-- Parcours de candidature -->
+        <section class="upac-adm-steps" wire:ignore aria-label="Étapes de la candidature">
+            <div class="container">
+                <ol>
+                    <li style="--d: 0ms"><span class="upac-adm-step-num">01</span><i class="ri-edit-2-line" aria-hidden="true"></i><strong>Remplissez</strong><small>Identité, études et filière choisie</small></li>
+                    <li style="--d: 90ms"><span class="upac-adm-step-num">02</span><i class="ri-upload-cloud-2-line" aria-hidden="true"></i><strong>Joignez vos pièces</strong><small>Diplôme, pièce d'identité… (PDF ou photo)</small></li>
+                    <li style="--d: 180ms"><span class="upac-adm-step-num">03</span><i class="ri-secure-payment-line" aria-hidden="true"></i><strong>Envoyez &amp; payez</strong><small>{{ $fee }} par Mobile Money, carte ou au guichet</small></li>
+                    <li style="--d: 270ms"><span class="upac-adm-step-num">04</span><i class="ri-mail-check-line" aria-hidden="true"></i><strong>Recevez la réponse</strong><small>Carte d'admission et suivi par email</small></li>
+                </ol>
             </div>
         </section>
-        <!-- breadcrumb area end -->
 
         <!-- scholarship area start -->
-        <section class="rs-scholarships-area bg-primary section-space-bottom">
+        <section class="rs-scholarships-area upac-adm-body" id="candidature">
             <div class="container">
-               {{--  <div class="row">
-                    <div class="col-xl-12">
-                        <div class="rs-sec-wrapper mb-40">
-                            <h3 class="section-title mb-20 has-theme-blue"> Postulez dès maintenant</h3>
-                           
 
-                            <p class="section-desc">Les coûts de nos programmes sont étudiés pour rester transparents, compétitifs et accessibles aux étudiants de tous horizons. Chaque programme académique comprend les frais de scolarité, les frais d'inscription et les ressources d'apprentissage essentielles, garantissant ainsi aux étudiants une formation de haute qualité et un accompagnement académique complet. Les coûts peuvent varier selon le type de programme, la charge de cours et le mode d'apprentissage (sur campus, hybride ou en ligne). Notre objectif est d'offrir une valeur exceptionnelle grâce à des installations modernes, un corps professoral expert et des programmes alignés sur les exigences du marché, afin que votre investissement dans l'éducation soit à la fois porteur de sens et tourné vers l'avenir.</p>
-                        </div>
-                    </div>
-                </div> --}}
-                <br>
                 <div class="row g-5">
                     <div class="col-xl-8 col-lg-8">
                         <div class="rs-contact-three">
                             <div class="rs-contact-form-wrapper upac-admission__form-card">
+                                @if(! $dossierCode)
                                 <div class="upac-admission__form-intro">
                                     <span class="upac-admission__eyebrow">Candidature en ligne</span>
                                     <h2>Constituez votre dossier d’admission</h2>
@@ -73,7 +46,7 @@
                                <form wire:submit.prevent='envoyer' class="upac-admission__form">
     
    
-     <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mb-20">
+     <h5 id="sec-identite" class="form-title upac-admission__section-title mb-20">
                                     Informations personnelles
                                 </h5>
     <div class="row justify-content-center mb-4">
@@ -207,7 +180,7 @@
     
     <div class="row">
         <div class="col-md-12" >
-            <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
+            <h5 id="sec-secondaire" class="form-title upac-admission__section-title mt-20 mb-20">
         Informations scolaires
     </h5>
             <div class="row">
@@ -271,7 +244,7 @@
         </div>
         <hr></hr>
         <div class="col-md-12" >
-            <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
+            <h5 id="sec-universite" class="form-title upac-admission__section-title mt-20 mb-20">
         Informations académiques si applicable
     </h5>
             <div class="row">
@@ -353,7 +326,7 @@
         </div>
     </div>
 
-    <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
+    <h5 id="sec-filiere" class="form-title upac-admission__section-title mt-20 mb-20">
         Programme d'Études Choisi
     </h5>
     
@@ -405,7 +378,7 @@
     </div>
 </div>
 
-     <h5 class="form-title upac-admission__section-title rs-split-text-enable split-in-left mt-20 mb-20">
+     <h5 id="sec-documents" class="form-title upac-admission__section-title mt-20 mb-20">
        Autres documents 
     </h5>
      <div class="row">
@@ -441,94 +414,182 @@
     </div>
      </div>
     
-    <!-- <h5 class="form-title rs-split-text-enable split-in-left mt-20 mb-20">
-    Mode de paiement
-</h5>
+    <!-- Envoi du dossier et frais d'inscription -->
+    <h5 class="form-title upac-admission__section-title mt-20 mb-20" id="paiement">
+        Envoi du dossier &amp; frais d'inscription
+    </h5>
 
-
-<div class="row mb-4">
-    <div class="col-md-6 mb-3">
-        <label class="form-check-label d-flex align-items-center border p-3 rounded cursor-pointer">
-            <input type="radio" wire:model.live="payment_method" value="mobile_money" class="form-check-input me-2">
-            <span><strong>Mobile Money</strong> (M-Pesa, Orange Money, Airtel Money, Africell)</span>
+    @if($paymentAvailable)
+    <div class="upac-pay-modes" role="radiogroup" aria-label="Mode d'envoi">
+        <label class="upac-pay-mode {{ $submission_mode === 'pay' ? 'is-active' : '' }}">
+            <input type="radio" wire:model.live="submission_mode" value="pay">
+            <span class="upac-pay-mode-icon"><i class="ri-secure-payment-line" aria-hidden="true"></i></span>
+            <span class="upac-pay-mode-text">
+                <strong>Envoyer et payer maintenant</strong>
+                <small>Réglez les frais d'inscription de <b>{{ $fee }}</b> en ligne : votre dossier est complet tout de suite.</small>
+            </span>
+            <span class="upac-pay-mode-badge">Recommandé</span>
+        </label>
+        <label class="upac-pay-mode {{ $submission_mode === 'submit' ? 'is-active' : '' }}">
+            <input type="radio" wire:model.live="submission_mode" value="submit">
+            <span class="upac-pay-mode-icon"><i class="ri-send-plane-line" aria-hidden="true"></i></span>
+            <span class="upac-pay-mode-text">
+                <strong>Envoyer mon dossier seulement</strong>
+                <small>Vous paierez les {{ $fee }} plus tard, en ligne (lien reçu par email) ou au guichet de l'université.</small>
+            </span>
         </label>
     </div>
-    <div class="col-md-6 mb-3">
-        <label class="form-check-label d-flex align-items-center border p-3 rounded cursor-pointer">
-            <input type="radio" wire:model.live="payment_method" value="card" class="form-check-input me-2">
-            <span><strong>Carte Bancaire</strong> (Visa / Mastercard)</span>
-        </label>
-    </div>
-</div> -->
+
+    @if($submission_mode === 'pay')
+        @include('livewire.partials.admission-payment-fields')
+    @endif
+    @else
+    <p class="upac-pay-note"><i class="ri-information-line" aria-hidden="true"></i> Les frais d'inscription de <b>{{ $fee }}</b> se règlent au guichet de l'université (paiement en ligne momentanément indisponible).</p>
+    @endif
 
     <div class="rs-contact-btn">
-        <button type="submit" wire:loading.attr="disabled" class="rs-btn hover-yellow radius-6 w-100">
-            <span wire:loading.remove wire:target="envoyer">Soumettre ma candidature</span>
+        <button type="submit" wire:loading.attr="disabled" wire:target="envoyer" class="rs-btn hover-yellow radius-6 w-100">
+            <span wire:loading.remove wire:target="envoyer">
+                @if($paymentAvailable && $submission_mode === 'pay')
+                    <i class="ri-lock-line" aria-hidden="true"></i> Envoyer mon dossier et payer {{ $fee }}
+                @else
+                    Envoyer ma candidature
+                @endif
+            </span>
             <span wire:loading wire:target="envoyer">Traitement en cours...</span>
         </button>
     </div>
 </form>
+                                @else
+                                    @include('livewire.partials.admission-dossier')
+                                @endif
                                 <div id="form-messages"></div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4" wire:ignore>
-                        <div class="rs-sidebar-sticky">
-                            <div class="rs-cta-two">
-                                <div class="rs-cta-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
-                                </div>
-                                <div class="rs-cta-content">
-                                    <div class="rs-cta-icon">
-                                        <img src="{{asset('storage/'.$enterprise->logo_without_bg)}}" alt="{{$enterprise->name}}">
+                    <div class="col-xl-4 col-lg-4">
+                        <aside class="upac-adm-side">
+                            @if(! $dossierCode)
+                            <!-- Progression du dossier (calculée en direct depuis le formulaire) -->
+                            <div class="upac-adm-card upac-adm-progress" x-data="{
+                                    groups: [
+                                        { id: 'sec-identite', label: 'Identité', fields: ['first_name', 'last_name', 'email', 'phone', 'birth_date', 'gender'] },
+                                        { id: 'sec-secondaire', label: 'Études secondaires', fields: ['school_name', 'school_option', 'school_grad_year', 'school_percentage'] },
+                                        { id: 'sec-universite', label: 'Parcours universitaire', fields: [], optional: true },
+                                        { id: 'sec-filiere', label: 'Filière & niveau', fields: ['selected_program', 'selected_level'] },
+                                        { id: 'sec-documents', label: 'Pièces jointes', fields: [], optional: true },
+                                    ],
+                                    filled(f) { const v = $wire[f]; return v !== null && v !== undefined && String(v).trim() !== ''; },
+                                    done(g) { return g.fields.filter((f) => this.filled(f)).length; },
+                                    get total() { return this.groups.reduce((n, g) => n + g.fields.length, 0); },
+                                    get count() { return this.groups.reduce((n, g) => n + this.done(g), 0); },
+                                    get percent() { return Math.round(this.count / this.total * 100); },
+                                    go(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' }); },
+                                }">
+                                <div class="upac-adm-progress-head">
+                                    <div class="upac-adm-ring" :style="`--p: ${percent}`">
+                                        <span x-text="percent + '%'">0%</span>
                                     </div>
-                                    <h6 class="rs-cta-title">Vous avez besoin d'aide ?</h6>
-                                    <div class="rs-cta-contact">
-                                        @foreach($enterprise->phones() as $phone)
-                                        <a href="{{ $enterprise->telLink($phone) }}" class="contact-phone">
-                                            {{ $phone }}
-                                        </a>
-                                        @endforeach
-
-                                        @if($enterprise->email)
-                                        <a href="mailto:{{$enterprise->email}}" class="contact-email">
-                                            {{$enterprise->email}}
-                                        </a>
-                                        @endif
-                                    </div>
-                                    <div class="rs-cta-btn">
-                                        <a class="rs-btn has-icon has-bg-white hover-yellow" href="{{route('contact')}}">
-                                            <span class="btn-text-wrap">
-                                    <span class="text-default">Contacter maintenant</span>
-                                            <span class="text-hover">Contacter maintenant</span>
-                                            </span>
-                                            <span class="icon-box has-rotate">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 15">
-                                       <path
-                                          d="M10.5 7.5C10.5 8.32843 9.82843 9 9 9C8.17157 9 7.5 8.32843 7.5 7.5C7.5 6.67157 8.17157 6 9 6C9.82843 6 10.5 6.67157 10.5 7.5Z">
-                                       </path>
-                                       <path
-                                          d="M10.5 13.5C10.5 14.3284 9.82843 15 9 15C8.17157 15 7.5 14.3284 7.5 13.5C7.5 12.6716 8.17157 12 9 12C9.82843 12 10.5 12.6716 10.5 13.5Z">
-                                       </path>
-                                       <path
-                                          d="M3 7.5C3 8.32843 2.32843 9 1.5 9C0.671573 9 0 8.32843 0 7.5C0 6.67157 0.671573 6 1.5 6C2.32843 6 3 6.67157 3 7.5Z">
-                                       </path>
-                                       <path
-                                          d="M18 7.5C18 8.32843 17.3284 9 16.5 9C15.6716 9 15 8.32843 15 7.5C15 6.67157 15.6716 6 16.5 6C17.3284 6 18 6.67157 18 7.5Z">
-                                       </path>
-                                       <path
-                                          d="M10.5 1.5C10.5 2.32843 9.82843 3 9 3C8.17157 3 7.5 2.32843 7.5 1.5C7.5 0.671573 8.17157 0 9 0C9.82843 0 10.5 0.671573 10.5 1.5Z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </a>
+                                    <div>
+                                        <strong>Votre dossier</strong>
+                                        <small x-text="percent === 100 ? 'Prêt à être envoyé !' : (total - count) + ' champ' + (total - count > 1 ? 's' : '') + ' obligatoire' + (total - count > 1 ? 's' : '') + ' restant' + (total - count > 1 ? 's' : '')">Champs obligatoires à remplir</small>
                                     </div>
                                 </div>
+                                <ul>
+                                    <template x-for="g in groups" :key="g.id">
+                                        <li>
+                                            <button type="button" @click="go(g.id)" :class="{ 'is-done': !g.optional && done(g) === g.fields.length, 'is-optional': g.optional }">
+                                                <i :class="g.optional ? 'ri-checkbox-blank-circle-line' : (done(g) === g.fields.length ? 'ri-checkbox-circle-fill' : 'ri-checkbox-blank-circle-line')" aria-hidden="true"></i>
+                                                <span x-text="g.label"></span>
+                                                <small x-text="g.optional ? 'facultatif' : done(g) + '/' + g.fields.length"></small>
+                                            </button>
+                                        </li>
+                                    </template>
+                                </ul>
                             </div>
-                        </div>
+                            @endif
+
+                            <!-- Frais d'inscription -->
+                            <div class="upac-adm-card upac-adm-fee">
+                                <span class="upac-adm-fee-label">Frais d'inscription</span>
+                                <strong class="upac-adm-fee-amount">{{ $fee }}</strong>
+                                <p>Payables à l'envoi du dossier, plus tard en ligne via le lien reçu par email, ou au guichet de l'université.</p>
+                                <div class="upac-adm-fee-ways">
+                                    <span><i class="ri-smartphone-line" aria-hidden="true"></i> Mobile Money</span>
+                                    <span><i class="ri-bank-card-line" aria-hidden="true"></i> Visa / Mastercard</span>
+                                    <span><i class="ri-store-2-line" aria-hidden="true"></i> Guichet</span>
+                                </div>
+                                <small><i class="ri-shield-check-line" aria-hidden="true"></i> Paiement sécurisé par FlexPay</small>
+                            </div>
+
+                            <!-- Pièces à préparer -->
+                            <div class="upac-adm-card upac-adm-docs" wire:ignore>
+                                <h3><i class="ri-folder-check-line" aria-hidden="true"></i> Pièces à préparer</h3>
+                                <ul>
+                                    <li>Photo d'identité récente</li>
+                                    <li>Diplôme ou attestation d'État</li>
+                                    <li>Pièce d'identité ou passeport</li>
+                                    <li>Acte de naissance</li>
+                                    <li>Certificat de bonne vie et mœurs</li>
+                                </ul>
+                                <small>PDF, JPG ou PNG, 10 Mo maximum par fichier. Les pièces jointes sont facultatives pour envoyer le dossier, mais elles accélèrent son étude.</small>
+                            </div>
+
+                            <!-- Aide -->
+                            <div class="upac-adm-card upac-adm-help" wire:ignore>
+                                <div class="upac-adm-help-top">
+                                    @if($enterprise?->logo_without_bg)
+                                        <img src="{{ asset('storage/' . $enterprise->logo_without_bg) }}" alt="" width="54" height="54">
+                                    @endif
+                                    <div>
+                                        <strong>Besoin d'aide ?</strong>
+                                        <small>Le Service des Admissions vous répond.</small>
+                                    </div>
+                                </div>
+                                @foreach($enterprise?->phones() ?? [] as $phone)
+                                    <a href="{{ $enterprise->telLink($phone) }}"><i class="ri-phone-line" aria-hidden="true"></i> {{ $phone }}</a>
+                                @endforeach
+                                @if($enterprise?->email)
+                                    <a href="mailto:{{ $enterprise->email }}"><i class="ri-mail-line" aria-hidden="true"></i> {{ $enterprise->email }}</a>
+                                @endif
+                                <a href="{{ route('contact') }}" class="upac-adm-help-btn">Nous écrire <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </div>
         </section>
+        <!-- Questions fréquentes -->
+        <section class="upac-adm-faq" wire:ignore>
+            <div class="container">
+                <div class="upac-adm-faq-grid">
+                    <div>
+                        <span class="upac-admission__eyebrow">Questions fréquentes</span>
+                        <h2>Tout savoir avant de postuler</h2>
+                        <p>Une autre question ? Consultez la <a href="{{ route('faq') }}">FAQ complète</a> ou <a href="{{ route('contact') }}">écrivez-nous</a>.</p>
+                    </div>
+                    <div class="upac-adm-faq-list">
+                        <details open>
+                            <summary>Puis-je envoyer mon dossier sans payer tout de suite ?</summary>
+                            <p>Oui. Choisissez « Envoyer mon dossier seulement » : vous recevrez par email un lien pour payer les {{ $fee }} plus tard, ou vous pourrez les régler au guichet avec votre code de dossier. Le dossier est étudié dès réception des frais.</p>
+                        </details>
+                        <details>
+                            <summary>Comment se passe le paiement Mobile Money ?</summary>
+                            <p>Indiquez le numéro qui paie : une demande de confirmation s'affiche sur le téléphone. Saisissez votre code PIN, la page se met à jour toute seule et un reçu vous est envoyé par email.</p>
+                        </details>
+                        <details>
+                            <summary>Je n'ai pas encore tous mes documents, que faire ?</summary>
+                            <p>Les pièces jointes sont facultatives à l'envoi. Vous pourrez les présenter au Service des Admissions ; les joindre en ligne accélère toutefois l'étude de votre dossier.</p>
+                        </details>
+                        <details>
+                            <summary>Quand vais-je recevoir une réponse ?</summary>
+                            <p>Dès l'envoi, vous recevez par email votre code de dossier et votre carte d'admission. La décision vous est ensuite communiquée par email ou par téléphone après étude du dossier.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- scholarship area end -->
 
         <style>
@@ -817,6 +878,185 @@
                     animation-iteration-count: 1 !important;
                 }
             }
+
+            /* ---- Envoi du dossier & paiement des frais ---- */
+            .upac-pay-modes { display: grid; gap: 12px; margin-bottom: 18px; }
+            .upac-pay-mode { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1.5px solid var(--admission-border); border-radius: 16px; background: #fff; cursor: pointer; transition: border-color .25s, box-shadow .25s, background-color .25s; }
+            .upac-pay-mode:hover { border-color: #b9c9db; }
+            .upac-pay-mode.is-active { border-color: var(--admission-blue); background: #f5f9fd; box-shadow: 0 0 0 4px rgba(0,58,101,.08); }
+            .upac-pay-mode input, .upac-pay-method input { position: absolute; opacity: 0; pointer-events: none; }
+            .upac-pay-mode-icon { flex: none; display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: #eef3f8; color: var(--admission-blue); font-size: 23px; transition: background-color .25s, color .25s; }
+            .upac-pay-mode.is-active .upac-pay-mode-icon { background: var(--admission-blue); color: #FDC72F; }
+            .upac-pay-mode-text strong { display: block; color: var(--admission-ink); font-size: 16px; }
+            .upac-pay-mode-text small { display: block; margin-top: 3px; color: var(--admission-muted); font-size: 13.5px; line-height: 1.5; }
+            .upac-pay-mode-badge { margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 20px; background: #FDC72F; color: #001f38; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+            .upac-pay-box { margin-bottom: 26px; padding: 20px; border-radius: 16px; background: #f6f8fb; }
+            .upac-pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .upac-pay-method { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--admission-border); border-radius: 14px; background: #fff; cursor: pointer; transition: border-color .25s, box-shadow .25s; }
+            .upac-pay-method > i { font-size: 24px; color: var(--admission-blue); }
+            .upac-pay-method strong { display: block; color: var(--admission-ink); font-size: 15px; }
+            .upac-pay-method small { display: block; color: var(--admission-muted); font-size: 12.5px; }
+            .upac-pay-method.is-active { border-color: var(--admission-blue); box-shadow: 0 0 0 3px rgba(0,58,101,.1); }
+            .upac-pay-phone { margin-top: 16px; }
+            .upac-pay-phone label { display: block; margin-bottom: 8px; color: var(--admission-ink); font-size: 14px; font-weight: 600; }
+            .upac-pay-phone label span { color: #d7141a; }
+            .upac-pay-phone-field { position: relative; }
+            .upac-pay-phone-field i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--admission-blue); }
+            .upac-pay-phone-field input { width: 100%; height: 50px; padding: 0 14px 0 40px; border: 1px solid var(--admission-border); border-radius: 10px; background: #fff; }
+            .upac-pay-phone-field input:focus { outline: none; border-color: var(--admission-blue); box-shadow: 0 0 0 3px rgba(0,58,101,.1); }
+            .upac-pay-phone small { display: block; margin-top: 6px; color: var(--admission-muted); font-size: 12.5px; }
+            .upac-pay-note { display: flex; gap: 8px; margin: 14px 0 0; color: var(--admission-muted); font-size: 13.5px; }
+            .upac-pay-note i { color: var(--admission-blue); font-size: 17px; }
+            .upac-pay-modes + .rs-contact-btn, .upac-pay-note + .rs-contact-btn { margin-top: 10px; }
+
+            /* ---- Écran de suivi du dossier ---- */
+            .upac-dossier { animation: upac-dossier-in .6s cubic-bezier(.2,.8,.2,1) both; }
+            @keyframes upac-dossier-in { from { opacity: 0; transform: translateY(16px); } }
+            .upac-dossier-head { text-align: center; padding-bottom: 26px; border-bottom: 1px solid #edf1f6; }
+            .upac-dossier-icon { display: inline-flex; width: 86px; height: 86px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 50%; font-size: 40px; }
+            .upac-dossier-icon.is-ok { background: rgba(21,166,86,.12); color: #15A656; box-shadow: 0 0 0 10px rgba(21,166,86,.06); }
+            .upac-dossier-icon.is-sent { background: #eef3f8; color: var(--admission-blue); box-shadow: 0 0 0 10px rgba(0,58,101,.04); }
+            .upac-dossier-icon.is-warn { background: #fff4d6; color: #b7860a; }
+            .upac-dossier-head .upac-admission__eyebrow { display: block; }
+            .upac-dossier-head h2 { margin: 6px 0 10px; color: var(--admission-ink); font-size: clamp(24px, 3vw, 30px); }
+            .upac-dossier-head p { margin: 0 auto 16px; max-width: 460px; color: var(--admission-muted); font-size: 15px; }
+            .upac-dossier-code { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border: 1.5px dashed #b9c9db; border-radius: 14px; background: #f6f8fb; }
+            .upac-dossier-code strong { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; letter-spacing: 2px; color: var(--admission-blue); }
+            .upac-dossier-code button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--admission-blue); color: #fff; font-size: 13px; font-weight: 700; }
+            .upac-dossier-program { display: block; margin-top: 14px; color: var(--admission-muted); font-size: 14px; }
+            .upac-dossier-pay { margin-top: 26px; padding: 22px; border-radius: 18px; background: #fff8e6; border: 1px solid #fbe4a6; }
+            .upac-dossier-pay.is-paid { background: #eaf8f0; border-color: #bfe8cf; }
+            .upac-dossier-pay.is-failed { background: #fdeeee; border-color: #f5c6c7; }
+            .upac-dossier-status { display: flex; align-items: flex-start; gap: 14px; }
+            .upac-dossier-status > i { flex: none; font-size: 30px; color: #b7860a; }
+            .upac-dossier-pay.is-paid .upac-dossier-status > i { color: #15A656; }
+            .upac-dossier-pay.is-failed .upac-dossier-status > i { color: #d7141a; }
+            .upac-dossier-status strong { display: block; margin-bottom: 3px; color: var(--admission-ink); font-size: 17px; }
+            .upac-dossier-status span { display: block; color: #4d5b6d; font-size: 14px; line-height: 1.55; }
+            .upac-dossier-spinner { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(0,58,101,.15); border-top-color: var(--admission-blue); animation: upac-dossier-spin .9s linear infinite; }
+            @keyframes upac-dossier-spin { to { transform: rotate(360deg); } }
+            .upac-dossier-form { margin-top: 18px; }
+            .upac-dossier-form .upac-pay-box { background: #fff; margin-bottom: 14px; }
+            .upac-dossier-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+            .upac-dossier-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border: 0; border-radius: 50px; background: var(--admission-blue); color: #fff; font-weight: 700; transition: background-color .25s, color .25s; }
+            .upac-dossier-btn:hover { background: #FDC72F; color: #001f38; }
+            .upac-dossier-btn.is-ghost { background: #fff; color: var(--admission-blue); border: 1px solid #d6e0ea; }
+            .upac-dossier-btn.is-pay { width: 100%; padding: 16px; font-size: 16px; }
+            .upac-dossier-btn:disabled { opacity: .7; }
+            .upac-dossier-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 26px; }
+            .upac-dossier-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: var(--admission-blue); font-weight: 700; font-size: 14.5px; }
+            @media (max-width: 575px) {
+                .upac-pay-methods { grid-template-columns: 1fr; }
+                .upac-pay-mode { align-items: flex-start; padding: 16px; }
+                .upac-pay-mode-badge { position: absolute; top: -10px; right: 14px; }
+                .upac-dossier-code strong { font-size: 18px; letter-spacing: 1px; }
+            }
+
+            /* =========== Refonte 2026 : en-tête, étapes, colonne latérale, FAQ =========== */
+            .upac-admission { background: #f4f7fb; }
+            .upac-admission .upac-hero { padding-bottom: 190px; }
+
+            /* Étapes, posées à cheval sur l'en-tête */
+            .upac-adm-steps { position: relative; z-index: 2; margin-top: -150px; }
+            .upac-adm-steps ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+            .upac-adm-steps li { position: relative; padding: 26px 24px 24px; border-radius: 22px; background: rgba(255,255,255,.96); box-shadow: 0 30px 60px -38px rgba(0,31,56,.55); animation: upac-adm-up .8s cubic-bezier(.2,.8,.2,1) var(--d) both; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+            .upac-adm-steps li:hover { transform: translateY(-6px); box-shadow: 0 36px 60px -34px rgba(0,31,56,.6); }
+            @keyframes upac-adm-up { from { opacity: 0; transform: translateY(30px); } }
+            .upac-adm-steps li::after { content: ""; position: absolute; top: 50%; right: -12px; width: 8px; height: 8px; border-top: 2px solid #c9d6e3; border-right: 2px solid #c9d6e3; transform: translateY(-50%) rotate(45deg); }
+            .upac-adm-steps li:last-child::after { display: none; }
+            .upac-adm-step-num { position: absolute; top: 18px; right: 20px; font-family: var(--rs-ff-title); font-size: 34px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px #c9d6e3; }
+            .upac-adm-steps li > i { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; margin-bottom: 16px; border-radius: 16px; background: var(--admission-blue); color: #FDC72F; font-size: 24px; }
+            .upac-adm-steps li:nth-child(3) > i { background: #FDC72F; color: #001f38; }
+            .upac-adm-steps strong { display: block; color: var(--admission-ink); font-size: 17px; }
+            .upac-adm-steps small { display: block; margin-top: 4px; color: var(--admission-muted); font-size: 13.5px; line-height: 1.5; }
+
+            /* Corps */
+            .upac-admission .upac-adm-body { padding: 60px 0 90px; background: transparent; }
+            .upac-admission .rs-contact-three .rs-contact-form-wrapper { border: 0; border-radius: 28px; box-shadow: 0 40px 80px -56px rgba(0,31,56,.55); }
+            .upac-admission__form-intro { position: relative; padding-left: 0; }
+            .upac-admission__form-intro h2 { font-family: var(--rs-ff-title); }
+            .upac-admission__section-title { scroll-margin-top: 130px; }
+
+            /* Colonne latérale */
+            .upac-adm-side { position: sticky; top: 110px; display: grid; gap: 18px; }
+            .upac-adm-card { padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 24px 50px -40px rgba(0,31,56,.5); }
+            .upac-adm-progress-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid #edf1f6; }
+            .upac-adm-ring { --p: 0; flex: none; position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(#15A656 calc(var(--p) * 1%), #e8eef5 0); transition: background .5s; }
+            .upac-adm-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+            .upac-adm-ring span { position: relative; font-family: var(--rs-ff-title); font-size: 18px; font-weight: 700; color: var(--admission-ink); }
+            .upac-adm-progress-head strong { display: block; color: var(--admission-ink); font-size: 18px; }
+            .upac-adm-progress-head small { display: block; color: var(--admission-muted); font-size: 13.5px; }
+            .upac-adm-progress ul { margin: 0; padding: 0; list-style: none; }
+            .upac-adm-progress button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-radius: 12px; background: none; text-align: left; color: var(--admission-ink); font-size: 14.5px; font-weight: 600; transition: background-color .2s; }
+            .upac-adm-progress button:hover { background: #f4f7fb; }
+            .upac-adm-progress button i { font-size: 19px; color: #c2cfdc; transition: color .3s, transform .3s; }
+            .upac-adm-progress button.is-done i { color: #15A656; transform: scale(1.1); }
+            .upac-adm-progress button small { margin-left: auto; color: var(--admission-muted); font-size: 12.5px; font-weight: 600; }
+            .upac-adm-progress button.is-optional span { color: var(--admission-muted); }
+
+            .upac-adm-fee { position: relative; overflow: hidden; background: radial-gradient(400px 220px at 100% 0%, rgba(253,199,47,.25), transparent 60%), linear-gradient(140deg, #001f38, #003A65); color: #fff; }
+            .upac-adm-fee-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #FDC72F; }
+            .upac-adm-fee-amount { display: block; margin: 6px 0 8px; font-family: var(--rs-ff-title); font-size: 46px; line-height: 1; color: #fff; }
+            .upac-adm-fee p { margin: 0 0 16px; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.6; }
+            .upac-adm-fee-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+            .upac-adm-fee-ways span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 20px; background: rgba(255,255,255,.1); font-size: 12.5px; font-weight: 600; }
+            .upac-adm-fee > small { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6); font-size: 12.5px; }
+
+            .upac-adm-docs h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 18px; color: var(--admission-ink); }
+            .upac-adm-docs h3 i { color: var(--admission-blue); }
+            .upac-adm-docs ul { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 9px; }
+            .upac-adm-docs li { display: flex; align-items: center; gap: 9px; color: #3c4a5c; font-size: 14.5px; }
+            .upac-adm-docs li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 6px; background: #eef3f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23003A65' d='M10 15.17 19.19 6l1.42 1.41L10 18 3.39 11.39 4.8 9.98z'/%3E%3C/svg%3E") center / 13px no-repeat; }
+            .upac-adm-docs small { display: block; color: var(--admission-muted); font-size: 12.5px; line-height: 1.55; }
+
+            .upac-adm-help-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+            .upac-adm-help-top img { flex: none; object-fit: contain; }
+            .upac-adm-help-top strong { display: block; color: var(--admission-ink); font-size: 17px; }
+            .upac-adm-help-top small { color: var(--admission-muted); font-size: 13px; }
+            .upac-adm-help > a { display: flex; align-items: center; gap: 8px; padding: 7px 0; color: #3c4a5c; font-size: 14.5px; font-weight: 600; word-break: break-word; }
+            .upac-adm-help > a i { color: var(--admission-blue); }
+            .upac-adm-help > a:hover { color: var(--admission-blue); }
+            .upac-adm-help > a.upac-adm-help-btn { justify-content: center; margin-top: 10px; padding: 13px; border-radius: 50px; background: #f4f7fb; color: var(--admission-blue); transition: background-color .25s, color .25s; }
+            .upac-adm-help > a.upac-adm-help-btn:hover { background: var(--admission-blue); color: #fff; }
+            .upac-adm-help > a.upac-adm-help-btn:hover i { color: #FDC72F; }
+
+            /* FAQ */
+            .upac-adm-faq { padding: 0 0 110px; }
+            .upac-adm-faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; padding: 50px; border-radius: 30px; background: #fff; box-shadow: 0 40px 80px -60px rgba(0,31,56,.5); }
+            .upac-adm-faq h2 { margin: 8px 0 12px; font-size: clamp(26px, 3vw, 36px); color: var(--admission-ink); }
+            .upac-adm-faq-grid > div:first-child p { color: var(--admission-muted); }
+            .upac-adm-faq-grid > div:first-child a { font-weight: 700; color: var(--admission-blue); border-bottom: 2px solid #FDC72F; }
+            .upac-adm-faq-list { display: grid; gap: 10px; }
+            .upac-adm-faq details { border: 1px solid #e8eef5; border-radius: 16px; background: #fbfcfe; transition: background-color .25s, border-color .25s; }
+            .upac-adm-faq details[open] { background: #fff; border-color: #cfdbe7; box-shadow: 0 16px 30px -26px rgba(0,31,56,.5); }
+            .upac-adm-faq summary { position: relative; padding: 18px 52px 18px 20px; list-style: none; cursor: pointer; color: var(--admission-ink); font-weight: 700; font-size: 15.5px; }
+            .upac-adm-faq summary::-webkit-details-marker { display: none; }
+            .upac-adm-faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eef3f8; color: var(--admission-blue); font-size: 18px; transform: translateY(-50%); transition: transform .3s, background-color .3s, color .3s; }
+            .upac-adm-faq details[open] summary::after { content: "–"; background: var(--admission-blue); color: #fff; }
+            .upac-adm-faq details p { margin: 0; padding: 0 20px 18px; color: #4d5b6d; font-size: 14.5px; line-height: 1.7; }
+
+            @media (max-width: 1199px) {
+                .upac-adm-steps ol { grid-template-columns: repeat(2, 1fr); }
+                .upac-adm-steps li::after { display: none; }
+            }
+            @media (max-width: 991px) {
+                .upac-adm-side { position: static; }
+                .upac-adm-faq-grid { grid-template-columns: 1fr; gap: 26px; padding: 34px 26px; }
+            }
+            @media (max-width: 575px) {
+                .upac-admission .upac-hero { padding-bottom: 150px; }
+                .upac-adm-steps { margin-top: -110px; }
+                .upac-adm-steps ol { grid-template-columns: 1fr 1fr; gap: 10px; }
+                .upac-adm-steps li { padding: 18px 16px; border-radius: 18px; }
+                .upac-adm-steps li > i { width: 42px; height: 42px; font-size: 20px; margin-bottom: 10px; border-radius: 12px; }
+                .upac-adm-step-num { font-size: 24px; top: 14px; right: 14px; }
+                .upac-adm-steps strong { font-size: 15px; }
+                .upac-adm-steps small { font-size: 12.5px; }
+                .upac-admission .upac-adm-body { padding: 40px 0 60px; }
+                .upac-admission .rs-contact-three .rs-contact-form-wrapper { border-radius: 22px; }
+                .upac-adm-faq-grid { border-radius: 22px; padding: 26px 18px; }
+            }
+            @media (prefers-reduced-motion: reduce) { .upac-adm-steps li { animation: none; } }
         </style>
  
     </main>

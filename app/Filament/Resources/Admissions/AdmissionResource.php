@@ -160,6 +160,32 @@ class AdmissionResource extends Resource
                         ])
                         ->disabled(), // Reste en lecture seule dans le formulaire global
                 ])->columns(3),
+
+            // SECTION 4 : FRAIS D'INSCRIPTION
+            Section::make('Frais d\'inscription')
+                ->schema([
+                    Forms\Components\Select::make('payment_status')
+                        ->label('Paiement')
+                        ->options(Admission::PAYMENT_STATUSES)
+                        ->disabled(),
+                    Forms\Components\Select::make('payment_method')
+                        ->label('Moyen de paiement')
+                        ->options(Admission::PAYMENT_METHODS)
+                        ->disabled(),
+                    Forms\Components\TextInput::make('amount_paid')
+                        ->label('Montant payé')
+                        ->suffix(fn (?Admission $record) => $record?->payment_currency ?? Admission::feeCurrency())
+                        ->disabled(),
+                    Forms\Components\TextInput::make('payment_phone')
+                        ->label('Numéro Mobile Money')
+                        ->disabled(),
+                    Forms\Components\TextInput::make('order_number')
+                        ->label('N° de transaction FlexPay')
+                        ->disabled(),
+                    Forms\Components\DateTimePicker::make('paid_at')
+                        ->label('Payé le')
+                        ->disabled(),
+                ])->columns(3),
         ]);
     }
 
@@ -198,6 +224,21 @@ Tables\Columns\TextColumn::make('phone')
                     ->label('Niveau')
                     ->sortable(),
 
+                Tables\Columns\TextColumn::make('payment_status')
+                    ->label('Frais')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state) => Admission::PAYMENT_STATUSES[$state ?: 'unpaid'] ?? $state)
+                    ->color(fn (?string $state) => match ($state) {
+                        'paid' => 'success',
+                        'pending' => 'warning',
+                        'failed' => 'danger',
+                        default => 'gray',
+                    })
+                    ->description(fn (Admission $record) => $record->isPaid()
+                        ? trim(number_format((float) $record->amount_paid, 2, ',', ' ') . ' ' . $record->payment_currency . ' · ' . (Admission::PAYMENT_METHODS[$record->payment_method] ?? ''))
+                        : null)
+                    ->sortable(),
+
                 // Permet de modifier l'état directement depuis la liste sans passer par un formulaire complet
                 Tables\Columns\SelectColumn::make('status')
                     ->label('Statut')
@@ -217,12 +258,47 @@ Tables\Columns\TextColumn::make('phone')
                         'approved' => 'Approuvé',
                         'rejected' => 'Rejeté',
                     ]),
+                Tables\Filters\SelectFilter::make('payment_status')
+                    ->label('Frais d\'inscription')
+                    ->options(Admission::PAYMENT_STATUSES),
                 Tables\Filters\SelectFilter::make('department_id')
                     ->label('Département')
                     ->relationship('department', 'name'),
             ])
             ->actions([
                ViewAction::make(),
+
+                // Revérifie le paiement auprès de FlexPay (si le retour automatique n'est pas arrivé)
+                Action::make('syncPayment')
+                    ->label('Vérifier le paiement')
+                    ->icon('heroicon-o-arrow-path-rounded-square')
+                    ->color('gray')
+                    ->visible(fn (Admission $record) => ! $record->isPaid() && filled($record->order_number))
+                    ->action(function (Admission $record): void {
+                        $status = app(\App\Services\AdmissionPaymentService::class)->sync($record);
+                        \Filament\Notifications\Notification::make()
+                            ->title(match ($status) {
+                                'paid' => 'Paiement confirmé par FlexPay',
+                                'failed' => 'Paiement refusé ou échoué',
+                                default => 'Paiement toujours en attente chez FlexPay',
+                            })
+                            ->color($status === 'paid' ? 'success' : ($status === 'failed' ? 'danger' : 'warning'))
+                            ->send();
+                    }),
+
+                // Paiement reçu en dehors du site (guichet, banque…)
+                Action::make('markPaid')
+                    ->label('Encaisser au guichet')
+                    ->icon('heroicon-o-banknotes')
+                    ->color('success')
+                    ->visible(fn (Admission $record) => ! $record->isPaid())
+                    ->requiresConfirmation()
+                    ->modalHeading('Enregistrer le paiement des frais ?')
+                    ->modalDescription(fn () => 'Le dossier sera marqué comme payé (' . Admission::feeLabel() . ') et le candidat recevra un reçu par email.')
+                    ->action(function (Admission $record): void {
+                        app(\App\Services\AdmissionPaymentService::class)->markPaid($record, 'cash');
+                        \Filament\Notifications\Notification::make()->title('Paiement enregistré')->success()->send();
+                    }),
               
 
                 // Action pour changer le statut dans une modale dédiée
