@@ -23,6 +23,28 @@ class ContactPage extends Component
   #[Validate('required|boolean|accepted')]
     public $terms = false;
 
+    /** Le message vient d'être envoyé : la page affiche une confirmation à la place du formulaire. */
+    public bool $sent = false;
+
+    protected function messages(): array
+    {
+        return [
+            'first_name.required' => 'Indiquez votre prénom.',
+            'last_name.required' => 'Indiquez votre nom.',
+            'email.required' => 'Indiquez votre adresse e-mail.',
+            'email.email' => 'Cette adresse e-mail n\'est pas valide.',
+            'message.required' => 'Écrivez votre message.',
+            '*.max' => 'Ce champ est trop long.',
+            'terms.accepted' => 'Vous devez accepter les conditions d\'utilisation.',
+            'terms.required' => 'Vous devez accepter les conditions d\'utilisation.',
+        ];
+    }
+
+    public function nouveauMessage(): void
+    {
+        $this->sent = false;
+    }
+
     public function envoyer(){
         
         $this->validate();
@@ -58,6 +80,7 @@ LivewireAlert::title('Message envoyé !')
         ->show();
         // Réinitialiser les champs du formulaire
   $this->reset(['first_name', 'last_name', 'email', 'message', 'terms']);
+        $this->sent = true;
     }
 
     public function render()

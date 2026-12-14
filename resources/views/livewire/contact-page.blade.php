@@ -1,257 +1,308 @@
- <main class="bg-primary">
-    {{-- Do what you can, with what you have, where you are. - Theodore Roosevelt --}}
- 
- <!-- breadcrumb area start -->
-        <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative section-space" wire:ignore>
-            <div class="rs-breadcrumb-bg-thumb include-bg" data-background="{{asset('assets/upacvue.jpg')}}">
-            </div>
-             <div class="rs-breadcrumb-shape">
-                <img src="{{asset('assets/images/shape/arrow-shape-two.webp')}}" alt="image">
-            </div>
-            <div class="container-fluid g-0">
-                <div class="row">
-                    <div class="col-xl-6 col-lg-10">
-                        <div class="rs-breadcrumb-wrapper">
-                            <div class="rs-breadcrumb-menu">
-                                <nav>
-                                    <ul>
-                                        <li class="rs-breadcumb-item">
-                                            <a href="{{route('home')}}">
-                                                Accueil
-                                            </a>
-                                            <span class="rs-breadcrumb-icon">
-                                    <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                          d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z">
-                                       </path>
-                                    </svg>
-                                 </span>
-                                        </li>
-                                        <li class="rs-breadcumb-item">
-                                            Contact
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                            <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">Contact</h1>
-                                <span class="rs-breadcrumb-line"></span>
-                            </div>
-                            <p class="rs-breadcrumb-desc">Contactez-nous pour plus d'informations</p>
-                        </div>
-                    </div>
-                </div>
+@php
+    $phones = $enterprise?->phones() ?? [];
+    $whatsapp = $phones ? preg_replace('/^0/', '243', preg_replace('/[^0-9]/', '', $phones[0])) : null;
+    $mapsQuery = urlencode('Université Panafricaine du Congo, Mont-Ngafula, Kinshasa');
+@endphp
+
+<div class="upac-ct">
+    <main>
+
+        {{-- ============ EN-TÊTE ============ --}}
+        <section class="upac-ct-hero" wire:ignore>
+            <div class="upac-ct-hero-bg" style="background-image: url('{{ asset('storage/pages/seed/facade-upac.jpg') }}')"></div>
+            <div class="container">
+                <nav class="upac-ct-crumbs upac-reveal" aria-label="Fil d'Ariane">
+                    <a href="{{ route('home') }}">Accueil</a><i class="ri-arrow-right-s-line" aria-hidden="true"></i><span>Contact</span>
+                </nav>
+                <span class="upac-ct-kicker upac-reveal" style="--d: 80ms">Contact</span>
+                <h1 class="upac-reveal" style="--d: 140ms">Parlons de <em>votre projet</em></h1>
+                <p class="upac-reveal" style="--d: 200ms">Une question sur nos formations, l'admission ou la vie à l'UPAC ? Notre équipe vous répond.</p>
             </div>
         </section>
-        <!-- breadcrumb area end -->
- <!-- contact area start -->
-        <div class="rs-contact-area rs-contact-five section-space-top pb-30">
+
+        {{-- ============ MOYENS DE CONTACT ============ --}}
+        <div class="upac-ct-cards-wrap" wire:ignore>
             <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="rs-contact-wrapper">
-                            <div class="rs-contact-item">
-                                <div class="rs-contact-shape">
-                                    <img src="assets/images/shape/three-line-shape.webp" alt="image">
-                                </div>
-                                <div class="rs-contact-icon">
-                                    <span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="29" viewBox="0 0 40 29">
-                                 <path
-                                    d="M33.3359 0C29.6563 0 26.6719 2.98438 26.6719 6.66406C26.6719 10.3438 29.6563 13.3281 33.3359 13.3281C37.0156 13.3281 40 10.3438 40 6.66406C40 2.98438 37.0156 0 33.3359 0ZM37.1484 3.97656L34.6875 11.0078C34.3906 11.8516 33.1719 11.7812 32.9844 10.9062L32.2812 7.72656L29.1016 7.02344C28.2266 6.82812 28.1562 5.60938 29 5.32031L36.0234 2.85156C36.7188 2.60156 37.3984 3.27344 37.1484 3.97656ZM25 16.1016L36.1641 27.2656C35.4375 27.9922 34.4375 28.4375 33.3359 28.4375H4C2.89844 28.4375 1.89844 27.9922 1.17188 27.2656L12.3359 16.1016L15.2891 19.0547C16.1953 19.9609 17.3906 20.4531 18.6719 20.4531C19.9531 20.4531 21.1484 19.9531 22.0547 19.0547L25 16.1016ZM37.3359 12.9453V24.4453C37.3359 25.2656 37.0859 26.0312 36.6641 26.6641L25.5469 15.5547L28.6484 12.4531C29.9297 13.4922 31.5547 14.1094 33.3281 14.1094C34.8047 14.1094 36.1797 13.6797 37.3359 12.9453ZM11.7891 15.5547L0.671875 26.6641C0.25 26.0312 0 25.2656 0 24.4375V6.66406C0 5.84375 0.25 5.07812 0.671875 4.44531L11.7891 15.5547ZM28.0703 11.9297L21.5 18.5C19.9375 20.0625 17.4062 20.0625 15.8438 18.5L1.17188 3.83594C1.89844 3.10937 2.89844 2.66406 4 2.66406H27.0547C26.3125 3.82031 25.8828 5.19531 25.8828 6.66406C25.8828 8.71875 26.7188 10.5781 28.0703 11.9297Z">
-                                 </path>
-                              </svg>
-                           </span>
-                                </div>
-                                <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Adresse Email </h5>
-                                    <div class="rs-contact-links">
-                                        <a href="mailto:{{$enterprise->email}}">{{ $enterprise->email }}</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rs-contact-item">
-                                <div class="rs-contact-shape">
-                                    <img src="{{asset('assets/images/shape/three-line-shape.webp')}}" alt="image">
-                                </div>
-                                <div class="rs-contact-icon">
-                                    <span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="35" height="34" viewBox="0 0 35 34">
-                                 <path
-                                    d="M1.87389 11.9812C2.39774 12.3353 2.99607 12.564 3.62253 12.6496C4.24898 12.7353 4.88674 12.6755 5.48639 12.475L7.74264 11.7313C8.17107 11.5646 8.55284 11.2969 8.85538 10.9508C9.15793 10.6047 9.37228 10.1906 9.48014 9.74375C10.1051 7.78125 14.8864 6.31875 16.9489 6.19375H18.1301C20.1551 6.33125 24.8801 7.76875 25.5051 9.7C25.6117 10.153 25.8266 10.5734 26.1314 10.925C26.4362 11.2766 26.8218 11.549 27.2551 11.7188L29.4864 12.4563C30.0933 12.6591 30.7388 12.7196 31.3729 12.6329C32.0069 12.5462 32.6125 12.3146 33.1426 11.9562C33.9793 11.407 34.5759 10.5602 34.8114 9.5875C35.0275 8.55649 34.9891 7.48834 34.6994 6.47553C34.4097 5.46273 33.8775 4.5358 33.1489 3.775C30.9676 1.59375 21.0426 0 17.4989 0C13.9551 0 4.03014 1.59375 1.83639 3.7875C1.11058 4.54508 0.579531 5.46753 0.288862 6.47562C-0.00180662 7.48371 -0.0434054 8.54729 0.167639 9.575C0.407307 10.566 1.01802 11.4272 1.87389 11.9812Z">
-                                 </path>
-                                 <path
-                                    d="M4.7125 33.7501H30.2875C31.5373 33.7501 32.736 33.2536 33.6197 32.3698C34.5035 31.4861 35 30.2874 35 29.0376V28.6064C35.0027 25.4512 33.9806 22.3805 32.0875 19.8564L28.525 15.1064C28.2051 14.6835 27.7913 14.3408 27.3162 14.1054C26.8411 13.8701 26.3177 13.7484 25.7875 13.7501H25.75C25.3657 13.7507 24.9938 13.6146 24.7006 13.3662C24.4075 13.1177 24.2123 12.773 24.15 12.3939L24.05 11.7689C23.9852 11.3269 23.7812 10.9171 23.4677 10.599C23.1541 10.281 22.7472 10.0712 22.3063 10.0001C22.0174 9.96062 21.7234 9.98378 21.4443 10.068C21.1651 10.1523 20.9074 10.2956 20.6886 10.4883C20.4698 10.681 20.2951 10.9186 20.1762 11.1848C20.0574 11.4511 19.9973 11.7398 20 12.0314V12.1314C20 12.3439 19.9581 12.5544 19.8768 12.7508C19.7954 12.9472 19.6762 13.1257 19.5259 13.276C19.3756 13.4263 19.1971 13.5455 19.0007 13.6269C18.8043 13.7082 18.5938 13.7501 18.3813 13.7501H16.6188C16.1894 13.7501 15.7777 13.5796 15.4741 13.276C15.1705 12.9724 15 12.5607 15 12.1314C15.0146 11.6247 14.8455 11.1299 14.5238 10.7382C14.2022 10.3465 13.7498 10.0844 13.25 10.0001C12.7266 9.92774 12.1956 10.0622 11.7697 10.3749C11.3437 10.6876 11.0564 11.154 10.9688 11.6751L10.85 12.3751C10.7917 12.7577 10.5983 13.1068 10.3048 13.359C10.0112 13.6113 9.63703 13.75 9.25 13.7501H9.20625C8.67498 13.7499 8.15096 13.8734 7.67578 14.111C7.20059 14.3486 6.78732 14.6937 6.46875 15.1189L2.90625 19.8689C1.01795 22.3903 -0.00180095 25.4562 2.38766e-06 28.6064V29.0376C2.38766e-06 30.2874 0.496497 31.4861 1.38026 32.3698C2.26403 33.2536 3.46267 33.7501 4.7125 33.7501ZM17.025 16.2501C18.2676 16.1647 19.5101 16.4184 20.6197 16.9842C21.7293 17.55 22.6644 18.4067 23.325 19.4626C23.4911 19.7321 23.5821 20.0411 23.5886 20.3576C23.595 20.674 23.5167 20.9865 23.3618 21.2626C23.2069 21.5386 22.981 21.7682 22.7075 21.9276C22.434 22.0869 22.1228 22.1702 21.8063 22.1689H21.5625C21.3139 22.1689 21.0754 22.2676 20.8996 22.4434C20.7238 22.6193 20.625 22.8577 20.625 23.1064C20.625 23.355 20.7238 23.5934 20.8996 23.7693C21.0754 23.9451 21.3139 24.0439 21.5625 24.0439H21.8063C22.1201 24.043 22.4286 24.1253 22.7002 24.2825C22.9719 24.4397 23.197 24.666 23.3526 24.9386C23.5083 25.2111 23.5889 25.5201 23.5862 25.8339C23.5836 26.1477 23.4977 26.4552 23.3375 26.7251C22.5382 28.0135 21.3353 29.0016 19.9162 29.5355C18.4971 30.0694 16.9412 30.1191 15.4909 29.677C14.0405 29.2349 12.777 28.3258 11.8969 27.0911C11.0169 25.8563 10.5697 24.3653 10.625 22.8501C10.7011 21.158 11.3942 19.5523 12.5733 18.3363C13.7524 17.1203 15.336 16.3782 17.025 16.2501Z">
-                                 </path>
-                                 <path
-                                    d="M17.5 20C18.0178 20 18.4375 19.5803 18.4375 19.0625C18.4375 18.5447 18.0178 18.125 17.5 18.125C16.9822 18.125 16.5625 18.5447 16.5625 19.0625C16.5625 19.5803 16.9822 20 17.5 20Z">
-                                 </path>
-                                 <path
-                                    d="M17.5 28.125C18.0178 28.125 18.4375 27.7053 18.4375 27.1875C18.4375 26.6697 18.0178 26.25 17.5 26.25C16.9822 26.25 16.5625 26.6697 16.5625 27.1875C16.5625 27.7053 16.9822 28.125 17.5 28.125Z">
-                                 </path>
-                                 <path
-                                    d="M21.0278 20.9149C21.3939 20.5487 21.3939 19.9552 21.0278 19.589C20.6617 19.2229 20.0681 19.2229 19.702 19.589C19.3359 19.9552 19.3359 20.5487 19.702 20.9149C20.0681 21.281 20.6617 21.281 21.0278 20.9149Z">
-                                 </path>
-                                 <path
-                                    d="M15.2856 26.6644C15.6517 26.2983 15.6517 25.7047 15.2856 25.3386C14.9195 24.9724 14.3259 24.9724 13.9598 25.3386C13.5937 25.7047 13.5937 26.2983 13.9598 26.6644C14.3259 27.0305 14.9195 27.0305 15.2856 26.6644Z">
-                                 </path>
-                                 <path
-                                    d="M13.4375 24.0625C13.9553 24.0625 14.375 23.6428 14.375 23.125C14.375 22.6072 13.9553 22.1875 13.4375 22.1875C12.9197 22.1875 12.5 22.6072 12.5 23.125C12.5 23.6428 12.9197 24.0625 13.4375 24.0625Z">
-                                 </path>
-                                 <path
-                                    d="M21.0317 26.661C21.3978 26.2948 21.3978 25.7013 21.0317 25.3351C20.6656 24.969 20.072 24.969 19.7059 25.3351C19.3398 25.7013 19.3398 26.2948 19.7059 26.661C20.072 27.0271 20.6656 27.0271 21.0317 26.661Z">
-                                 </path>
-                                 <path
-                                    d="M15.2817 20.9173C15.6478 20.5512 15.6478 19.9576 15.2817 19.5915C14.9156 19.2254 14.322 19.2254 13.9559 19.5915C13.5898 19.9576 13.5898 20.5512 13.9559 20.9173C14.322 21.2834 14.9156 21.2834 15.2817 20.9173Z">
-                                 </path>
-                                 <path
-                                    d="M17.5 24.375C18.1904 24.375 18.75 23.8154 18.75 23.125C18.75 22.4346 18.1904 21.875 17.5 21.875C16.8096 21.875 16.25 22.4346 16.25 23.125C16.25 23.8154 16.8096 24.375 17.5 24.375Z">
-                                 </path>
-                              </svg>
-                           </span>
-                                </div>
-                                <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Téléphone</h5>
-                                    <div class="rs-contact-links">
-                                        @forelse($enterprise->phones() as $phone)
-                                            <a href="{{ $enterprise->telLink($phone) }}">{{ $phone }}</a>
-                                        @empty
-                                            <a href="#contact-form">Écrivez-nous via le formulaire</a>
-                                        @endforelse
-                                       
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rs-contact-item">
-                                <div class="rs-contact-shape">
-                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="image">
-                                </div>
-                                <div class="rs-contact-icon">
-                                    <span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="36" viewBox="0 0 32 36">
-                                 <path
-                                    d="M15.8203 0C9.49465 0 4.21875 5.09555 4.21875 11.6016C4.21875 14.0767 4.96252 16.2838 6.38993 18.352L14.9325 31.6818C15.3469 32.3298 16.2946 32.3286 16.7081 31.6818L25.2878 18.3066C26.6844 16.3322 27.4219 14.0138 27.4219 11.6016C27.4219 5.20446 22.2174 0 15.8203 0ZM15.8203 16.875C12.9127 16.875 10.5469 14.5092 10.5469 11.6016C10.5469 8.69393 12.9127 6.32812 15.8203 6.32812C18.7279 6.32812 21.0938 8.69393 21.0938 11.6016C21.0938 14.5092 18.7279 16.875 15.8203 16.875Z">
-                                 </path>
-                                 <path
-                                    d="M24.0654 24.2363L18.7547 32.5393C17.38 34.6826 14.253 34.6756 12.8849 32.5414L7.56549 24.2385C2.8852 25.3206 0 27.3029 0 29.6718C0 33.7824 8.15119 36 15.8203 36C23.4894 36 31.6406 33.7824 31.6406 29.6718C31.6406 27.3012 28.7514 25.3179 24.0654 24.2363Z">
-                                 </path>
-                              </svg>
-                           </span>
-                                </div>
-                                <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Adresse</h5>
-                                    <div class="rs-contact-links">
-                                        <p> {{$enterprise->address}} </p>
-                                    </div>
-                                </div>
-                            </div>
-                           {{--  <div class="rs-contact-item">
-                                <div class="rs-contact-shape">
-                                    <img src="{{asset('assets/images/shape/three-line-shape.webp')}}" alt="image">
-                                </div>
-                                <div class="rs-contact-icon">
-                                    <span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="34" height="38" viewBox="0 0 34 38">
-                                 <path
-                                    d="M27.459 18.9304C27.3572 18.8767 26.5426 18.4673 25.6911 18.5796L23.9201 17.2346V15.9061C24.5823 15.6223 25.1323 15.1277 25.4845 14.4991C25.6302 14.5397 25.7808 14.5605 25.932 14.5611C26.3725 14.5611 26.9083 14.3765 27.3916 13.6984C27.7642 13.1753 27.9493 12.6387 27.9416 12.1038C27.9389 11.8021 27.8324 11.5104 27.64 11.2779C28.4561 10.7135 30.1084 9.6427 30.6912 9.07576V12.4844C30.3189 12.5606 29.9813 12.755 29.7285 13.0387C29.4756 13.3223 29.3212 13.68 29.2882 14.0586C29.2451 14.5071 29.2569 14.9592 29.3234 15.4049C29.4099 16.0165 28.7618 16.3968 28.7361 16.4119C28.6695 16.4492 28.6151 16.505 28.5795 16.5725C28.5438 16.64 28.5285 16.7164 28.5352 16.7924C28.542 16.8685 28.5706 16.941 28.6176 17.0011C28.6646 17.0613 28.728 17.1066 28.8001 17.1316C29.3627 17.34 29.9558 17.4539 30.5555 17.4686C31.0466 17.4816 31.5314 17.3561 31.9545 17.1066C32.2094 16.9443 32.4189 16.72 32.5633 16.4546C32.7078 16.1893 32.7825 15.8916 32.7804 15.5895V14.1991C32.7797 13.8144 32.6523 13.4406 32.4178 13.1356C32.1833 12.8305 31.8549 12.6113 31.4833 12.5117V7.57054C31.4827 7.55096 31.4808 7.53145 31.4774 7.51216C31.4613 7.13159 31.3158 6.76792 31.065 6.48123C28.8497 3.98852 26.2121 1.90607 23.2734 0.32957C22.8679 0.11319 22.4154 0 21.9558 0C21.4962 0 21.0437 0.11319 20.6382 0.32957C17.6998 1.90591 15.0625 3.98817 12.8474 6.48066C12.57 6.7988 12.4219 7.20936 12.4324 7.63132C12.4429 8.05329 12.6111 8.456 12.904 8.75998C13.5501 9.42686 14.2562 10.0328 15.0135 10.5702L16.1639 11.4292C16.0397 11.6325 15.9728 11.8656 15.9702 12.1038C15.9625 12.6385 16.1476 13.1751 16.5203 13.6984C17.0022 14.3751 17.5352 14.5622 17.9773 14.5622C18.1298 14.5616 18.2815 14.5404 18.4284 14.4992C18.7549 15.0851 19.2552 15.5552 19.8602 15.8447V17.1819L18.2043 17.981C18.0735 17.7893 17.902 17.6288 17.7021 17.511C17.5022 17.3932 17.2787 17.3209 17.0476 17.2993C16.6533 17.2666 16.2564 17.3175 15.8832 17.4489C15.7946 17.3563 9.3655 10.0817 8.03271 8.57353C7.96287 8.49473 7.91913 8.39625 7.90749 8.2916C7.89584 8.18696 7.91686 8.08127 7.96765 7.98905C9.41721 5.3703 10.1583 3.19756 10.5768 1.37408C11.1621 1.51971 11.7101 1.7873 12.1848 2.15935C12.6596 2.53139 13.0504 2.99949 13.3317 3.53302C13.4037 3.66753 13.4274 3.82258 13.3991 3.97246C13.3708 4.12233 13.2921 4.25803 13.1761 4.35702C11.8065 5.53857 10.5604 6.85605 9.45692 8.28921C9.39082 8.37263 9.35977 8.4785 9.37033 8.58441C9.38088 8.69033 9.43222 8.78798 9.51349 8.85672C9.55469 8.88927 9.60196 8.9133 9.65254 8.92742C9.70313 8.94153 9.75601 8.94544 9.80812 8.93893C9.86022 8.93241 9.91051 8.91559 9.95606 8.88945C10.0016 8.86332 10.0415 8.82838 10.0734 8.78668C11.1474 7.39011 12.3607 6.10648 13.6946 4.95564C13.947 4.73958 14.118 4.44366 14.1791 4.11703C14.2402 3.7904 14.1877 3.45269 14.0304 3.16C13.5967 2.34788 12.5398 0.923443 10.3333 0.5072C10.2805 0.497242 10.2262 0.498135 10.1738 0.509822C10.1213 0.52151 10.0718 0.543749 10.0282 0.575185C9.98467 0.60662 9.94794 0.646595 9.92031 0.692676C9.89268 0.738757 9.87471 0.78998 9.8675 0.843226C9.86649 0.851033 9.83605 1.06091 9.74973 1.43925C9.51349 1.41487 9.27576 1.40821 9.03853 1.41934C8.72318 1.43396 8.42344 1.56081 8.19339 1.77698C7.96334 1.99316 7.81811 2.28443 7.78391 2.59826C7.68594 3.49727 7.34493 5.30672 6.18128 7.48354C5.73795 7.48973 5.31274 7.66046 4.98822 7.96257C4.45395 8.45992 3.97293 9.01155 3.55293 9.60853C3.37451 9.86185 3.26411 10.1567 3.23227 10.4649C3.20044 10.7731 3.24824 11.0843 3.37111 11.3688C2.49458 12.3017 1.54222 13.1604 0.523824 13.936C0.268706 14.1315 0.092541 14.4123 0.0275893 14.7271C-0.0373624 15.0419 0.0132462 15.3695 0.170147 15.65C0.290833 15.8618 0.43191 16.0612 0.591368 16.2456C0.472345 16.3624 0.352605 16.4789 0.232148 16.5949C0.169611 16.655 0.128504 16.7339 0.115138 16.8195C0.101771 16.9052 0.116883 16.9929 0.158155 17.0691C0.581867 17.7686 1.1527 18.3675 1.83105 18.8243C2.5094 19.2811 3.27902 19.5848 4.08649 19.7143C4.46732 19.7682 4.8544 19.6756 5.1697 19.4553C5.32654 19.3419 5.45917 19.1983 5.55982 19.033C5.66048 18.8677 5.72713 18.6839 5.75588 18.4925C6.00115 16.9816 6.42311 15.5046 7.01309 14.0922C7.30473 14.1444 7.57188 14.2889 7.7752 14.5044L9.43667 16.2758C9.49573 20.2037 8.95016 24.0539 7.53761 24.9924C6.25697 25.8438 5.6545 25.1351 5.58266 25.0407C5.52247 24.9451 4.78762 23.7328 4.64246 21.3325C4.63947 21.2806 4.62625 21.2297 4.60356 21.183C4.58088 21.1362 4.54918 21.0943 4.51029 21.0598C4.47139 21.0253 4.42606 20.9989 4.37691 20.9819C4.32775 20.965 4.27574 20.9579 4.22385 20.9611C4.12078 20.9717 4.02544 21.0206 3.95668 21.0981C3.88793 21.1757 3.85076 21.2761 3.85252 21.3797C3.74289 23.4571 3.81858 28.0471 8.41411 27.5572C8.89608 27.5058 9.39096 27.4942 9.86626 27.6573C14.9935 29.4175 14.4203 36.9907 14.4138 37.0671C14.405 37.1717 14.4381 37.2756 14.5059 37.3558C14.5736 37.436 14.6704 37.486 14.7751 37.4949C14.7864 37.4958 14.7977 37.4962 14.809 37.4962H33.5166C33.6209 37.4962 33.7209 37.4551 33.795 37.3818C33.8692 37.3086 33.9114 37.209 33.9126 37.1048C34.0006 29.3539 32.2691 24.8452 30.8013 22.4278C29.2194 19.8245 27.6054 19.0012 27.459 18.9304ZM4.97295 18.3725C4.95982 18.4604 4.92926 18.5449 4.88306 18.6208C4.83686 18.6968 4.77595 18.7628 4.7039 18.8149C4.63407 18.8661 4.55473 18.9029 4.47052 18.9231C4.3863 18.9433 4.29891 18.9465 4.21344 18.9325C2.92675 18.7146 1.77788 17.9981 1.0161 16.9385C2.0511 15.9305 3.02716 14.8837 3.92086 13.8235L4.1055 13.6125L5.69105 15.3981C5.37307 16.3689 5.13294 17.3635 4.97295 18.3725ZM8.38718 13.9992C8.18317 13.7748 7.9351 13.5948 7.65844 13.4705C7.38179 13.3462 7.08249 13.2803 6.77923 13.2769C6.59486 13.2776 6.41218 13.2417 6.24188 13.171C6.07157 13.1004 5.91704 12.9965 5.78733 12.8655L4.30259 11.3585C4.13664 11.1887 4.03555 10.9661 4.01694 10.7294C3.99833 10.4928 4.06339 10.2571 4.20077 10.0635C4.58923 9.51159 5.03412 9.00167 5.52824 8.54196C5.7165 8.36747 5.9643 8.27147 6.22098 8.27357C6.47766 8.27567 6.72385 8.37572 6.90923 8.55328L8.31069 10.0766C8.67338 10.471 8.91445 10.9617 9.00492 11.4898C9.2126 12.6767 9.34463 13.8757 9.40024 15.0793L8.38718 13.9992ZM25.0681 19.1005L24.2825 20.4243L22.4874 19.0276L23.5597 17.9551L25.0681 19.1005ZM23.875 21.1106L22.9777 22.6226L22.6769 20.1788L23.875 21.1106ZM21.8905 18.5044L20.8903 17.5042L23.1283 16.5221V17.2665L21.8905 18.5044ZM26.8296 11.6349C26.9245 11.6742 27.0055 11.7409 27.0625 11.8264C27.1194 11.9118 27.1498 12.0123 27.1495 12.115C27.1548 12.4779 27.0192 12.856 26.7464 13.239C26.4551 13.6479 26.1388 13.819 25.7853 13.7576C25.806 13.6837 25.8252 13.6082 25.8419 13.5301C25.9374 13.0829 25.9731 12.625 25.9481 12.1684C26.0412 12.0038 26.158 11.8538 26.2948 11.7231C26.3651 11.6571 26.4535 11.6134 26.5486 11.5977C26.6438 11.582 26.7415 11.5949 26.8294 11.6349H26.8296ZM17.1656 13.2389C16.8929 12.8558 16.7573 12.4777 16.7625 12.115C16.7623 12.0123 16.7926 11.9118 16.8496 11.8263C16.9066 11.7408 16.9877 11.6741 17.0826 11.6348C17.1703 11.5948 17.268 11.5819 17.3631 11.5976C17.4583 11.6133 17.5466 11.6569 17.6169 11.7229C17.7534 11.8532 17.87 12.0027 17.9631 12.1667C17.9383 12.6239 17.9742 13.0823 18.0699 13.53C18.0869 13.608 18.1064 13.6834 18.1265 13.7573C17.774 13.819 17.4571 13.6482 17.1656 13.2389ZM17.4598 8.55803L17.5206 7.46057C17.5341 7.21045 17.6447 6.97548 17.8288 6.80571C18.4961 6.20861 19.2784 5.75429 20.1277 5.47066C21.3129 5.06607 22.5989 5.06607 23.7841 5.47066C24.6334 5.75427 25.4157 6.2086 26.083 6.80571C26.2672 6.97545 26.3778 7.21044 26.3912 7.46057L26.452 8.55803C25.6842 8.31704 24.1793 7.96393 21.956 7.96393C19.7326 7.96393 18.2278 8.31715 17.4598 8.55803ZM18.8438 13.3618C18.3786 11.4145 19.5 9.52753 19.9405 8.86633C21.2752 8.64626 22.6369 8.64626 23.9716 8.86633C24.4009 9.51123 25.4989 11.4017 25.0681 13.3618C24.5083 15.9051 19.5378 16.2667 18.8438 13.3618ZM20.1753 17.9093L21.2931 19.0272L19.6025 20.3425L18.6136 18.6629L20.1753 17.9093ZM21.2006 20.1026L20.9449 22.6225L20.0078 21.0308L21.2006 20.1026ZM22.2802 26.9675C22.2494 27.0178 22.2063 27.0593 22.1549 27.0881C22.1035 27.1169 22.0455 27.132 21.9866 27.132C21.9277 27.132 21.8698 27.1169 21.8184 27.0881C21.767 27.0593 21.7238 27.0178 21.693 26.9675L16.2921 18.1635C16.5157 18.1067 16.7461 18.0812 16.9768 18.0876C17.101 18.0991 17.2207 18.14 17.326 18.2069C17.4313 18.2738 17.5192 18.3647 17.5824 18.4723L21.6148 25.3209C21.6498 25.3802 21.6995 25.4293 21.7593 25.4635C21.819 25.4977 21.8866 25.5157 21.9554 25.5158C22.0242 25.516 22.0918 25.4981 22.1516 25.4641C22.2115 25.4302 22.2614 25.3812 22.2965 25.322L25.8357 19.3588C26.1794 19.3444 26.5231 19.3898 26.8514 19.4928L22.2802 26.9675Z">
-                                 </path>
-                                 <path
-                                    d="M20.6667 11.9943C20.7717 11.9943 20.8724 11.9526 20.9467 11.8783C21.021 11.8041 21.0627 11.7033 21.0627 11.5983V11.231C21.0627 11.1259 21.021 11.0252 20.9467 10.9509C20.8724 10.8767 20.7717 10.835 20.6667 10.835C20.5617 10.835 20.4609 10.8767 20.3867 10.9509C20.3124 11.0252 20.2707 11.1259 20.2707 11.231V11.5983C20.2707 11.7033 20.3124 11.8041 20.3867 11.8783C20.4609 11.9526 20.5617 11.9943 20.6667 11.9943ZM23.2451 11.9943C23.3502 11.9943 23.4509 11.9526 23.5252 11.8783C23.5994 11.8041 23.6411 11.7033 23.6411 11.5983V11.231C23.6411 11.1259 23.5994 11.0252 23.5252 10.9509C23.4509 10.8767 23.3502 10.835 23.2451 10.835C23.1401 10.835 23.0394 10.8767 22.9651 10.9509C22.8909 11.0252 22.8492 11.1259 22.8492 11.231V11.5983C22.8492 11.7033 22.8909 11.8041 22.9651 11.8783C23.0394 11.9526 23.1401 11.9943 23.2451 11.9943ZM23.5123 13.9155C23.5777 13.8345 23.6086 13.731 23.5983 13.6274C23.5879 13.5238 23.5372 13.4284 23.4571 13.3619C23.3769 13.2954 23.2738 13.2632 23.1701 13.2722C23.0663 13.2812 22.9703 13.3306 22.9028 13.4099C22.8575 13.4641 22.6006 13.7344 21.9506 13.7344C21.3006 13.7344 21.0433 13.4641 20.9983 13.4098C20.9651 13.3698 20.9243 13.3367 20.8783 13.3124C20.8323 13.2881 20.782 13.2732 20.7302 13.2683C20.6256 13.2586 20.5215 13.2908 20.4406 13.3579C20.3598 13.4249 20.3089 13.5214 20.2992 13.626C20.2894 13.7305 20.3216 13.8347 20.3887 13.9155C20.5411 14.0992 20.9984 14.5265 21.9506 14.5265C22.9028 14.5265 23.36 14.0993 23.5123 13.9155Z">
-                                 </path>
-                              </svg>
-                           </span>
-                                </div>
-                                <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Admission</h5>
-                                    <div class="rs-contact-links">
-                                        <a href="{{route('admission')}}"><i class=""></i></a>
-                                        
-                                    </div>
-                                </div>
-                            </div> --}}
-                        </div>
+                <div class="upac-ct-cards">
+                    <div class="upac-ct-card upac-reveal">
+                        <span class="upac-ct-card-icon"><i class="ri-mail-send-line" aria-hidden="true"></i></span>
+                        <h2>Écrivez-nous</h2>
+                        @if($enterprise?->email)
+                            <a href="mailto:{{ $enterprise->email }}">{{ $enterprise->email }}</a>
+                        @endif
+                        <a href="#contact-form" class="upac-ct-card-more">Utiliser le formulaire <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="upac-ct-card upac-reveal" style="--d: 90ms">
+                        <span class="upac-ct-card-icon"><i class="ri-phone-line" aria-hidden="true"></i></span>
+                        <h2>Appelez-nous</h2>
+                        @forelse($phones as $phone)
+                            <a href="{{ $enterprise->telLink($phone) }}">{{ $phone }}</a>
+                        @empty
+                            <p>Laissez-nous votre message : nous vous rappelons ou vous répondons par e-mail.</p>
+                        @endforelse
+                        @if($phones)
+                            <a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener" class="upac-ct-card-more">Écrire sur WhatsApp <i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+                        @endif
+                    </div>
+                    <div class="upac-ct-card upac-reveal" style="--d: 180ms">
+                        <span class="upac-ct-card-icon"><i class="ri-map-pin-2-line" aria-hidden="true"></i></span>
+                        <h2>Rendez-nous visite</h2>
+                        <p>{{ $enterprise?->address ?: 'Mont-Ngafula, Kinshasa — RDC' }}</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" class="upac-ct-card-more">Itinéraire <i class="ri-direction-line" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- contact area end -->
 
-        <!-- contact area start -->
-        <section class="rs-contact-area rs-contact-four section-space-bottom">
+        {{-- ============ FORMULAIRE ============ --}}
+        <section class="upac-ct-main">
             <div class="container">
                 <div class="row g-5">
-                    <div class="col-xl-12">
-                        <div class="rs-contact-wrapper">
-                            <div class="rs-contact-form" id="contact-form">
-                                <div class="section-title-wrapper mb-30">
-                                    <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">
-                                        <span class="split-text">Contactez-nous</span>
-                                    </h3>
+                    <div class="col-lg-7">
+                        <div class="upac-ct-form upac-reveal" id="contact-form" wire:ignore.self>
+                            @if($sent)
+                                <div class="upac-ct-success">
+                                    <span><i class="ri-check-double-line" aria-hidden="true"></i></span>
+                                    <h2>Message envoyé !</h2>
+                                    <p>Merci de nous avoir écrit. Une confirmation vous a été envoyée par e-mail et notre équipe vous répondra dans les meilleurs délais.</p>
+                                    <button type="button" wire:click="nouveauMessage" class="upac-ct-btn is-outline">Écrire un autre message</button>
                                 </div>
-                                <form wire:submit.prevent='envoyer'>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="rs-contact-input-box">
-                                                <div class="rs-contact-input">
-                                                    <input id="first_name" wire:model="first_name" type="text" placeholder="Votre prénom *">
-                                                </div>
-                                                  @error('first_name') <span class="text-danger small">{{ $message }}</span> @enderror
-                                            </div>
+                            @else
+                                <span class="upac-ct-eyebrow">Formulaire de contact</span>
+                                <h2 class="upac-ct-title">Envoyez-nous un message</h2>
+                                <p class="upac-ct-sub">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+                                <form wire:submit.prevent="envoyer" novalidate>
+                                    <div class="upac-ct-grid">
+                                        <div class="upac-ct-field @error('first_name') has-error @enderror">
+                                            <label for="first_name">Prénom *</label>
+                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="first_name" wire:model="first_name" type="text" autocomplete="given-name" placeholder="Votre prénom"></div>
+                                            @error('first_name')<small>{{ $message }}</small>@enderror
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="rs-contact-input-box">
-                                                <div class="rs-contact-input">
-                                                    <input id="last_name" wire:model="last_name" type="text" placeholder="Votre nom *">
-                                                </div>
-                                                  @error('last_name') <span class="text-danger small">{{ $message }}</span> @enderror
-                                            </div>
+                                        <div class="upac-ct-field @error('last_name') has-error @enderror">
+                                            <label for="last_name">Nom *</label>
+                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="last_name" wire:model="last_name" type="text" autocomplete="family-name" placeholder="Votre nom"></div>
+                                            @error('last_name')<small>{{ $message }}</small>@enderror
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="rs-contact-input-box">
-                                                <div class="rs-contact-input">
-                                                    <input id="email" wire:model="email" type="email" placeholder="Email Address*">
-                                                </div>
-                                                @error('email') <span class="text-danger small">{{ $message }}</span> @enderror
-                                            </div>
+                                        <div class="upac-ct-field is-full @error('email') has-error @enderror">
+                                            <label for="email">Adresse e-mail *</label>
+                                            <div class="upac-ct-input"><i class="ri-at-line" aria-hidden="true"></i><input id="email" wire:model="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+                                            @error('email')<small>{{ $message }}</small>@enderror
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="rs-contact-input-box">
-                                                <div class="rs-contact-input">
-                                                    <textarea id="message" wire:model="message" placeholder="Message*"></textarea>
-                                                </div>
-                                                @error('message') <span class="text-danger small">{{ $message }}</span> @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="rs-form-check">
-                                                <input wire:model="terms" id="terms" type="checkbox">
-                                                <label for="terms">j'accepte les conditions d'utilisation</label>
-                                                @error('terms') <span class="text-danger small">{{ $message }}</span> @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="rs-contact-btn">
-                                                <button type="submit" wire:loading.attr="disabled" class="rs-btn has-theme-yellow hover-white w-100">
-                                                   <span wire:loading.remove wire:target="envoyer">Envoyer</span>
-            <span wire:loading wire:target="envoyer">Traitement en cours...</span>
-                                                </button>
-                                            </div>
+                                        <div class="upac-ct-field is-full @error('message') has-error @enderror">
+                                            <label for="message">Message *</label>
+                                            <div class="upac-ct-input is-area"><textarea id="message" wire:model="message" rows="6" placeholder="Comment pouvons-nous vous aider ?"></textarea></div>
+                                            @error('message')<small>{{ $message }}</small>@enderror
                                         </div>
                                     </div>
+
+                                    <label class="upac-ct-check @error('terms') has-error @enderror" for="terms">
+                                        <input wire:model="terms" id="terms" type="checkbox">
+                                        <span class="upac-ct-check-box"><i class="ri-check-line" aria-hidden="true"></i></span>
+                                        <span>J'accepte les conditions d'utilisation et que mes données soient utilisées pour me répondre.</span>
+                                    </label>
+                                    @error('terms')<small class="upac-ct-error">{{ $message }}</small>@enderror
+
+                                    <button type="submit" wire:loading.attr="disabled" wire:target="envoyer" class="upac-ct-btn">
+                                        <span wire:loading.remove wire:target="envoyer">Envoyer le message <i class="ri-send-plane-2-line" aria-hidden="true"></i></span>
+                                        <span wire:loading wire:target="envoyer"><i class="ri-loader-4-line upac-ct-spin" aria-hidden="true"></i> Envoi en cours…</span>
+                                    </button>
                                 </form>
-                                <div id="form-messages"></div>
-                            </div>
-                            <div class="rs-map-one">
-                                <div class="rs-google-map">
-                                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                                </div>
-                            </div>
+                            @endif
                         </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <aside class="upac-ct-aside upac-reveal" style="--d: 120ms" wire:ignore>
+                            <h2>Vous cherchez peut-être…</h2>
+                            <a href="{{ route('admission') }}" class="upac-ct-shortcut">
+                                <i class="ri-user-add-line" aria-hidden="true"></i>
+                                <span><strong>L'admission</strong><small>Conditions, dossier et inscription en ligne</small></span>
+                                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ route('faq') }}" class="upac-ct-shortcut">
+                                <i class="ri-question-answer-line" aria-hidden="true"></i>
+                                <span><strong>Les questions fréquentes</strong><small>Des réponses immédiates</small></span>
+                                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{ route('communiques') }}" class="upac-ct-shortcut">
+                                <i class="ri-megaphone-line" aria-hidden="true"></i>
+                                <span><strong>Les communiqués</strong><small>Calendrier et informations officielles</small></span>
+                                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://ent.upac-rdc.com" target="_blank" rel="noopener" class="upac-ct-shortcut">
+                                <i class="ri-door-open-line" aria-hidden="true"></i>
+                                <span><strong>L'espace étudiant</strong><small>Cours, notes et suivi</small></span>
+                                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                            </a>
+
+                            <div class="upac-ct-promise">
+                                <i class="ri-time-line" aria-hidden="true"></i>
+                                <p>Chaque message est lu par notre équipe et transmis au service concerné.</p>
+                            </div>
+                        </aside>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- contact area start -->
 
-</main>
+        {{-- ============ CARTE ============ --}}
+        <section class="upac-ct-map-wrap" wire:ignore>
+            <div class="container">
+                <div class="upac-ct-map upac-reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" title="Plan d'accès à l'Université Panafricaine du Congo" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <div class="upac-ct-map-card">
+                        <img src="{{ $enterprise?->logo_without_bg ? asset('storage/' . $enterprise->logo_without_bg) : asset('storage/pages/seed/logo-upac.png') }}" alt="" width="56" height="56">
+                        <div>
+                            <strong>Campus de Mont-Ngafula</strong>
+                            <span>Réf. : Paroisse Saint Ignace / Cité verte</span>
+                        </div>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" aria-label="Itinéraire vers l'UPAC"><i class="ri-direction-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <style>
+        .upac-ct { --blue: var(--rs-theme-blue, #003A65); --yellow: var(--rs-theme-yellow, #FDC72F); --red: #d7141a; --navy: #001f38; --ink: var(--rs-title-tertiary, #051435); --cream: #F6F4EE; --muted: #5f6b7a; overflow-x: clip; }
+        .upac-ct .upac-reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+        .upac-ct .upac-reveal.is-visible { opacity: 1; transform: none; }
+        .upac-ct #contact-form { scroll-margin-top: 120px; }
+
+        /* En-tête */
+        .upac-ct-hero { position: relative; overflow: hidden; padding: 150px 0 190px; background: var(--navy); color: #fff; text-align: center; }
+        .upac-ct-hero-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; opacity: .3; animation: upac-ct-zoom 20s ease-in-out infinite alternate; }
+        .upac-ct-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,58,101,.35), transparent 60%), linear-gradient(180deg, rgba(0,31,56,.4), var(--navy)); }
+        .upac-ct-hero .container { position: relative; z-index: 1; }
+        @keyframes upac-ct-zoom { to { transform: scale(1.08); } }
+        .upac-ct-crumbs { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 26px; padding: 8px 16px; border-radius: 30px; background: rgba(255,255,255,.08); font-size: 14px; color: rgba(255,255,255,.7); }
+        .upac-ct-crumbs a { color: #fff; }
+        .upac-ct-crumbs a:hover { color: var(--yellow); }
+        .upac-ct-kicker { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--yellow); }
+        .upac-ct-kicker::before, .upac-ct-kicker::after { content: ""; width: 30px; height: 2px; background: var(--yellow); }
+        .upac-ct-hero h1 { margin: 16px auto 18px; max-width: 760px; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.08; color: #fff; }
+        .upac-ct-hero h1 em { color: var(--yellow); }
+        .upac-ct-hero p { max-width: 600px; margin: 0 auto; font-size: 18px; color: rgba(255,255,255,.75); }
+
+        /* Moyens de contact */
+        .upac-ct-cards-wrap { position: relative; z-index: 2; margin-top: -120px; }
+        .upac-ct-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .upac-ct-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 32px 30px; border-radius: 26px; background: #fff; box-shadow: 0 40px 70px -40px rgba(0,31,56,.55); transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+        .upac-ct-card:hover { transform: translateY(-6px); box-shadow: 0 46px 80px -40px rgba(0,31,56,.7); }
+        .upac-ct-card-icon { display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 18px; background: var(--blue); color: var(--yellow); font-size: 27px; margin-bottom: 14px; transition: transform .4s, background-color .4s, color .4s; }
+        .upac-ct-card:hover .upac-ct-card-icon { transform: rotate(-8deg); background: var(--yellow); color: var(--navy); }
+        .upac-ct-card h2 { margin: 0 0 4px; font-size: 22px; color: var(--ink); }
+        .upac-ct-card > a:not(.upac-ct-card-more) { font-size: 16.5px; font-weight: 600; color: var(--blue); word-break: break-word; }
+        .upac-ct-card > a:not(.upac-ct-card-more):hover { color: var(--red); }
+        .upac-ct-card p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+        .upac-ct-card-more { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 16px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+        .upac-ct-card-more i { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: var(--cream); transition: background-color .3s, transform .3s; }
+        .upac-ct-card-more:hover { color: var(--blue); }
+        .upac-ct-card-more:hover i { background: var(--yellow); transform: translateX(3px); }
+
+        /* Formulaire */
+        .upac-ct-main { padding: 100px 0 90px; }
+        .upac-ct-form { padding: 46px; border-radius: 30px; background: var(--cream); }
+        .upac-ct-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--blue); }
+        .upac-ct-eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--yellow); }
+        .upac-ct-title { margin: 12px 0 6px; font-size: clamp(28px, 3vw, 38px); color: var(--ink); }
+        .upac-ct-sub { margin: 0 0 30px; color: var(--muted); font-size: 15px; }
+        .upac-ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .upac-ct-field.is-full { grid-column: 1 / -1; }
+        .upac-ct-field label { display: block; margin-bottom: 8px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+        .upac-ct-input { position: relative; display: flex; align-items: center; border-radius: 16px; background: #fff; border: 1.5px solid transparent; box-shadow: 0 1px 0 rgba(0,31,56,.04); transition: border-color .25s, box-shadow .25s; }
+        .upac-ct-input > i { position: absolute; left: 18px; font-size: 19px; color: #9aa6b4; transition: color .25s; pointer-events: none; }
+        .upac-ct-input input, .upac-ct-input textarea { width: 100%; height: 56px; padding: 0 18px 0 48px; border: 0; border-radius: 16px; background: transparent; font-size: 16px; color: var(--ink); outline: none; }
+        .upac-ct-input textarea { height: auto; min-height: 160px; padding: 16px 18px; resize: vertical; line-height: 1.6; }
+        .upac-ct-input:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,58,101,.1); }
+        .upac-ct-input:focus-within > i { color: var(--blue); }
+        .upac-ct-field small, .upac-ct-error { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--red); }
+        .upac-ct-field small::before, .upac-ct-error::before { content: "\eca1"; font-family: remixicon; }
+        .upac-ct-field.has-error .upac-ct-input { border-color: rgba(215,20,26,.6); }
+        .upac-ct-check { position: relative; display: flex; align-items: flex-start; gap: 12px; margin: 24px 0 0; cursor: pointer; font-size: 15px; color: var(--muted); line-height: 1.5; }
+        .upac-ct-check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; }
+        .upac-ct-check-box { display: inline-flex; flex: none; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 7px; border: 2px solid #c2cad3; background: #fff; color: transparent; font-size: 16px; transition: background-color .2s, border-color .2s, color .2s; }
+        .upac-ct-check input:checked + .upac-ct-check-box { background: var(--blue); border-color: var(--blue); color: var(--yellow); }
+        .upac-ct-check input:focus-visible + .upac-ct-check-box { box-shadow: 0 0 0 4px rgba(0,58,101,.15); }
+        .upac-ct-check.has-error .upac-ct-check-box { border-color: var(--red); }
+        .upac-ct-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 28px; padding: 18px 28px; border: 0; border-radius: 50px; background: var(--blue); color: #fff; font-size: 16.5px; font-weight: 700; box-shadow: 0 18px 34px -18px rgba(0,58,101,.9); transition: background-color .3s, transform .3s, color .3s; }
+        .upac-ct-btn span { display: inline-flex; align-items: center; gap: 10px; }
+        .upac-ct-btn:hover { background: var(--yellow); color: var(--navy); transform: translateY(-2px); }
+        .upac-ct-btn[disabled] { opacity: .75; transform: none; }
+        .upac-ct-btn.is-outline { width: auto; background: transparent; color: var(--blue); border: 2px solid var(--blue); box-shadow: none; }
+        .upac-ct-btn.is-outline:hover { background: var(--blue); color: #fff; }
+        .upac-ct-spin { display: inline-block; animation: upac-ct-spin 1s linear infinite; }
+        @keyframes upac-ct-spin { to { transform: rotate(360deg); } }
+        .upac-ct-success { padding: 30px 10px; text-align: center; }
+        .upac-ct-success > span { display: inline-flex; width: 86px; height: 86px; align-items: center; justify-content: center; border-radius: 50%; background: #1f9d55; color: #fff; font-size: 40px; box-shadow: 0 0 0 12px rgba(31,157,85,.15); animation: upac-ct-pop .6s cubic-bezier(.2,1.4,.4,1); }
+        @keyframes upac-ct-pop { from { transform: scale(.4); opacity: 0; } }
+        .upac-ct-success h2 { margin: 28px 0 10px; font-size: 30px; color: var(--ink); }
+        .upac-ct-success p { max-width: 460px; margin: 0 auto 26px; color: var(--muted); }
+
+        /* Colonne d'aide */
+        .upac-ct-aside { position: sticky; top: 120px; }
+        .upac-ct-aside > h2 { margin: 0 0 20px; font-size: 24px; color: var(--ink); }
+        .upac-ct-shortcut { display: flex; align-items: center; gap: 16px; padding: 18px 20px; margin-bottom: 12px; border-radius: 20px; border: 1px solid rgba(0,31,56,.08); background: #fff; color: var(--ink); transition: border-color .3s, transform .3s, box-shadow .3s; }
+        .upac-ct-shortcut > i:first-child { display: inline-flex; flex: none; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: var(--cream); color: var(--blue); font-size: 22px; transition: background-color .3s, color .3s; }
+        .upac-ct-shortcut strong { display: block; font-size: 16px; }
+        .upac-ct-shortcut small { display: block; font-size: 13.5px; color: var(--muted); }
+        .upac-ct-shortcut > i:last-child { margin-left: auto; font-size: 19px; color: #a9b4c0; transition: transform .3s, color .3s; }
+        .upac-ct-shortcut:hover { border-color: var(--blue); transform: translateX(4px); box-shadow: 0 20px 40px -30px rgba(0,31,56,.6); color: var(--ink); }
+        .upac-ct-shortcut:hover > i:first-child { background: var(--blue); color: var(--yellow); }
+        .upac-ct-shortcut:hover > i:last-child { color: var(--blue); transform: translate(2px, -2px); }
+        .upac-ct-promise { display: flex; gap: 14px; align-items: center; margin-top: 22px; padding: 20px 22px; border-radius: 20px; background: var(--navy); color: rgba(255,255,255,.85); }
+        .upac-ct-promise i { font-size: 28px; color: var(--yellow); }
+        .upac-ct-promise p { margin: 0; font-size: 15px; color: inherit; }
+
+        /* Carte */
+        .upac-ct-map-wrap { padding-bottom: 110px; }
+        .upac-ct-map { position: relative; height: 460px; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(0,31,56,.7); }
+        .upac-ct-map iframe { width: 100%; height: 100%; border: 0; filter: saturate(.9); }
+        .upac-ct-map-card { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 22px; background: rgba(255,255,255,.95); box-shadow: 0 24px 50px -24px rgba(0,31,56,.6); backdrop-filter: blur(8px); }
+        .upac-ct-map-card img { width: 56px; height: 56px; object-fit: contain; }
+        .upac-ct-map-card strong { display: block; font-size: 16px; color: var(--ink); }
+        .upac-ct-map-card span { display: block; font-size: 13.5px; color: var(--muted); }
+        .upac-ct-map-card a { display: inline-flex; width: 50px; height: 50px; align-items: center; justify-content: center; border-radius: 16px; background: var(--yellow); color: var(--navy); font-size: 22px; transition: background-color .3s, color .3s; }
+        .upac-ct-map-card a:hover { background: var(--blue); color: #fff; }
+
+        @media (max-width: 991px) {
+            .upac-ct-cards { grid-template-columns: 1fr 1fr; }
+            .upac-ct-cards > :last-child { grid-column: 1 / -1; }
+            .upac-ct-aside { position: static; }
+        }
+        @media (max-width: 767px) {
+            .upac-ct-hero { padding: 90px 0 150px; }
+            .upac-ct-cards-wrap { margin-top: -100px; }
+            .upac-ct-cards { grid-template-columns: 1fr; gap: 14px; }
+            .upac-ct-card { padding: 24px; }
+            .upac-ct-main { padding: 60px 0; }
+            .upac-ct-form { padding: 28px 20px; border-radius: 24px; }
+            .upac-ct-grid { grid-template-columns: 1fr; }
+            .upac-ct-map { height: 380px; border-radius: 22px; }
+            .upac-ct-map-card { left: 12px; right: 12px; bottom: 12px; }
+            .upac-ct-map-wrap { padding-bottom: 70px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .upac-ct .upac-reveal { opacity: 1; transform: none; transition: none; }
+            .upac-ct-hero-bg { animation: none; }
+        }
+    </style>
+
+    <script>
+        (() => {
+            const root = document.querySelector('.upac-ct');
+            if (!root) return;
+            const reveal = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    entry.target.addEventListener('transitionend', () => entry.target.classList.remove('upac-reveal', 'is-visible'), { once: true });
+                    reveal.unobserve(entry.target);
+                });
+            }, { threshold: 0.1 });
+            root.querySelectorAll('.upac-reveal').forEach((el) => reveal.observe(el));
+        })();
+    </script>
+</div>

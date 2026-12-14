@@ -190,6 +190,18 @@
         height: 26px;
     }
 
+    /* Pont invisible collé au-dessus de chaque sous-menu : il comble l'écart avec le lien,
+       la souris reste « dans » le menu pendant qu'elle descend et il ne se ferme plus. */
+    .upac-header .upac-menu .submenu::before,
+    .upac-header .upac-menu .mega-menu.mega-grid::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 40px;
+    }
+
     /* Sous-menus simples (Actualités, Médias) */
     .upac-header .upac-menu .submenu {
         top: calc(100% + 18px);

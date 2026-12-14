@@ -24,7 +24,7 @@ class FilieresSeeder extends Seeder
             ),
             'sante' => Faculty::firstOrCreate(
                 ['slug' => 'faculte-de-medecine-et-sciences-de-sante'],
-                ['name' => 'Faculté de Médecine et des Sciences de santé', 'icon' => 'ri-heart-pulse-line', 'status' => true],
+                ['name' => 'Faculté de Médecine et Sciences de santé', 'icon' => 'ri-heart-pulse-line', 'status' => true],
             ),
             'sciences-sociales' => Faculty::firstOrCreate(
                 ['slug' => 'faculte-droit-economie-relations-internationales-communication'],
