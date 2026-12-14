@@ -1,10 +1,20 @@
 @php
-    // Diapositives de repli tant qu'aucun slide n'est saisi dans l'administration
+    // Diapositives : celles de l'administration, sinon des diapositives de repli.
+    // La description sert d'accroche si elle est courte, de paragraphe sinon.
     $heroSlides = $slides->isNotEmpty()
-        ? $slides->map(fn ($s) => ['image' => asset('storage/' . $s->image), 'kicker' => $s->description, 'title' => $s->name, 'link' => $s->link])
+        ? $slides->values()->map(fn ($s) => [
+            'image' => asset('storage/' . $s->image),
+            'kicker' => $s->description && mb_strlen($s->description) <= 70 ? $s->description : null,
+            'title' => $s->name,
+            'text' => $s->description && mb_strlen($s->description) > 70 ? $s->description : null,
+            'link' => $s->link,
+            'cta' => 'Découvrir',
+        ])
         : collect([
-            ['image' => asset('storage/pages/seed/facade-upac.jpg'), 'kicker' => 'Université Panafricaine du Congo', 'title' => 'Former l\'élite qui bâtira l\'Afrique de demain', 'link' => route('admission')],
-            ['image' => asset('storage/pages/seed/amphitheatre.jpg'), 'kicker' => 'Pionnière du système LMD en RDC', 'title' => 'Élitisme, innovation, épanouissement', 'link' => route('page', 'a-propos')],
+            ['image' => asset('storage/pages/seed/amphitheatre.jpg'), 'kicker' => 'Université Panafricaine du Congo', 'title' => 'Former l\'élite qui bâtira l\'Afrique de demain', 'text' => 'Des formations exigeantes, des enseignants de haut niveau et un suivi personnalisé pour révéler votre potentiel.', 'link' => route('page', 'a-propos'), 'cta' => 'Découvrir l\'UPAC'],
+            ['image' => asset('storage/pages/seed/salle-informatique.jpg'), 'kicker' => 'Apprendre en pratiquant', 'title' => 'Des laboratoires et des salles équipées', 'text' => 'Informatique, sciences, économie, droit : chaque filière allie théorie et pratique pour préparer au monde professionnel.', 'link' => '#formations', 'cta' => 'Voir les formations'],
+            ['image' => asset('storage/pages/seed/facade-upac.jpg'), 'kicker' => 'Pionnière du système LMD en RDC', 'title' => 'Élitisme, innovation, épanouissement', 'text' => 'Un établissement agréé par l\'État, des diplômes Licence-Master-Doctorat et une communauté ouverte sur l\'Afrique et le monde.', 'link' => route('page', 'a-propos'), 'cta' => 'Notre histoire'],
+            ['image' => asset('storage/pages/seed/salle-de-cours.jpg'), 'kicker' => 'Cours de jour & du soir', 'title' => 'Étudiez à votre rythme, même en travaillant', 'text' => 'Deux vacations pour concilier études et vie professionnelle, avec le même niveau d\'exigence.', 'link' => route('admission'), 'cta' => 'Déposer mon dossier'],
         ]);
     $shortFaculty = fn ($name) => (string) \Illuminate\Support\Str::of($name)->replaceMatches('/^Facult\x{e9}\s+(de\s+la\s+|de\s+l\'|des\s+|de\s+|du\s+)?/iu', '')->ucfirst();
     $isExternal = fn ($url) => $url && ! str_starts_with($url, url('/')) && ! str_starts_with($url, '/');
@@ -23,53 +33,111 @@
 <div class="upac-hm">
     <main>
 
-        {{-- ============ SLIDES (template Univet, conservé) ============ --}}
-        <section class="rs-banner-area rs-banner-two rs-swiper upac-hm-banner" wire:ignore>
-            <span class="b-line-one"></span>
-            <span class="b-line-two"></span>
-            <span class="b-line-three"></span>
-            <div class="rs-banner-slider-wrapper">
-                <div class="swiper" data-clone-slides="false" data-loop="{{ $heroSlides->count() > 1 ? 'true' : 'false' }}" data-speed="1000" data-autoplay="{{ $heroSlides->count() > 1 ? 'true' : 'false' }}" data-dots-dynamic="true" data-center-mode="true" data-effect="fade" data-no-gap="true" data-auto-height="true" data-observer="true" data-observe-parents="true" data-delay="5000" data-item="1">
-                    <div class="swiper-wrapper">
-                        @foreach($heroSlides as $slide)
-                            <div class="swiper-slide">
-                                <div class="rs-banner-item-wrapper">
-                                    <div class="rs-banner-bg-thumb include-bg" data-background="{{ $slide['image'] }}"></div>
-                                    <div class="rs-banner-wrapper">
-                                        <div class="container">
-                                            <div class="row justify-content-center">
-                                                <div class="col-xl-9 col-lg-10">
-                                                    @if($slide['kicker'])
-                                                        <span class="rs-banner-subtitle upac-hm-banner-kicker">{{ $slide['kicker'] }}</span>
-                                                    @endif
-                                                    <h1 class="rs-banner-title">{{ $slide['title'] }}</h1>
-                                                    <div class="upac-hm-banner-btns">
-                                                        @if($slide['link'])
-                                                            <a class="upac-hm-btn is-yellow" href="{{ $slide['link'] }}" @if($isExternal($slide['link'])) target="_blank" rel="noopener" @endif>
-                                                                En savoir plus <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
-                                                            </a>
-                                                        @endif
-                                                        <a class="upac-hm-btn is-glass" href="#formations">Nos formations <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                    @if($heroSlides->count() > 1)
-                        <div class="rs-banner-navigation">
-                            <button class="swiper-button-prev rs-swiper-btn has-theme-red" aria-label="Diapositive précédente"><i class="ri-arrow-left-s-line"></i></button>
-                            <button class="swiper-button-next rs-swiper-btn has-theme-red" aria-label="Diapositive suivante"><i class="ri-arrow-right-s-line"></i></button>
-                        </div>
-                        <div class="rs-banner-pagination d-block d-md-none">
-                            <div class="swiper-pagination rs-pagination has-theme-red"></div>
-                        </div>
-                    @endif
-                </div>
+        {{-- ============ SLIDER D'ACCUEIL ============ --}}
+        @php($slideCount = $heroSlides->count())
+        <section class="upac-hs" wire:ignore aria-roledescription="carrousel" aria-label="À la une"
+                 x-data="{
+                    i: 0, n: {{ $slideCount }}, delay: 7000, elapsed: 0, last: null,
+                    paused: false, hover: false, reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                    touchX: null,
+                    init() {
+                        this.$el.setAttribute('data-ready', '');
+                        if (this.n < 2) return;
+                        const tick = (t) => {
+                            if (this.last !== null && !this.paused && !this.hover) {
+                                this.elapsed += t - this.last;
+                                if (this.elapsed >= this.delay) this.go(this.i + 1);
+                            }
+                            this.last = t;
+                            this.$el.style.setProperty('--hs-p', Math.min(1, this.elapsed / this.delay));
+                            requestAnimationFrame(tick);
+                        };
+                        requestAnimationFrame(tick);
+                        document.addEventListener('visibilitychange', () => { this.last = null; });
+                    },
+                    go(k) { this.i = (k + this.n) % this.n; this.elapsed = 0; },
+                    next() { this.go(this.i + 1); },
+                    prev() { this.go(this.i - 1); },
+                    swipeStart(e) { this.touchX = e.touches[0].clientX; },
+                    swipeEnd(e) { if (this.touchX === null) return; const dx = e.changedTouches[0].clientX - this.touchX; if (Math.abs(dx) > 50) dx < 0 ? this.next() : this.prev(); this.touchX = null; },
+                 }"
+                 @keydown.arrow-right="next()" @keydown.arrow-left="prev()"
+                 @touchstart.passive="swipeStart($event)" @touchend.passive="swipeEnd($event)">
+
+            <!-- Photos -->
+            <div class="upac-hs-media" aria-hidden="true">
+                @foreach($heroSlides as $k => $slide)
+                    <div class="upac-hs-img" :class="{ 'is-active': i === {{ $k }} }" @if($k === 0) data-first @endif
+                         style="background-image: url('{{ $slide['image'] }}')"></div>
+                @endforeach
+                <div class="upac-hs-shade"></div>
+                <span class="upac-hs-ring"></span>
             </div>
+
+            <div class="container upac-hs-inner">
+                <!-- Textes (empilés dans la même cellule : la hauteur suit le plus long) -->
+                <div class="upac-hs-stack">
+                    @foreach($heroSlides as $k => $slide)
+                        <div class="upac-hs-slide" :class="{ 'is-active': i === {{ $k }} }" @if($k === 0) data-first @endif
+                             role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $slideCount }}"
+                             :aria-hidden="i !== {{ $k }}" :inert="i !== {{ $k }}">
+                            @if($k === 0)
+                                <span class="upac-hs-live"><span aria-hidden="true"></span> Inscriptions {{ $year }} ouvertes</span>
+                            @endif
+                            @if($slide['kicker'])
+                                <span class="upac-hs-kicker">{{ $slide['kicker'] }}</span>
+                            @endif
+                            @if($k === 0)
+                                <h1 class="upac-hs-title">{{ $slide['title'] }}</h1>
+                            @else
+                                <h2 class="upac-hs-title">{{ $slide['title'] }}</h2>
+                            @endif
+                            @if($slide['text'])
+                                <p class="upac-hs-text">{{ $slide['text'] }}</p>
+                            @endif
+                            <div class="upac-hs-btns">
+                                <a class="upac-hm-btn is-yellow" href="{{ route('admission') }}">Candidater maintenant <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                @if($slide['link'])
+                                    <a class="upac-hm-btn is-glass" href="{{ $slide['link'] }}" @if($isExternal($slide['link'])) target="_blank" rel="noopener" @endif>{{ $slide['cta'] }}</a>
+                                @else
+                                    <a class="upac-hm-btn is-glass" href="#formations">Nos formations</a>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+            </div>
+
+            @if($slideCount > 1)
+                <!-- Navigation -->
+                <div class="upac-hs-navwrap">
+                    <div class="container">
+                    <div class="upac-hs-nav">
+                        <div class="upac-hs-tabs" role="tablist" aria-label="Choisir une diapositive">
+                            @foreach($heroSlides as $k => $slide)
+                                <button type="button" role="tab" class="upac-hs-tab" :class="{ 'is-active': i === {{ $k }}, 'is-done': i > {{ $k }} }"
+                                        :aria-selected="i === {{ $k }}" @click="go({{ $k }})">
+                                    <span class="upac-hs-tab-num">{{ str_pad($k + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="upac-hs-tab-title">{{ $slide['title'] }}</span>
+                                    <span class="upac-hs-tab-bar"><span></span></span>
+                                </button>
+                            @endforeach
+                        </div>
+                        <div class="upac-hs-controls">
+                            <span class="upac-hs-count"><b x-text="String(i + 1).padStart(2, '0')">01</b> / {{ str_pad($slideCount, 2, '0', STR_PAD_LEFT) }}</span>
+                            <button type="button" @click="prev()" aria-label="Diapositive précédente"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
+                            <button type="button" @click="paused = !paused" :aria-label="paused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'" :class="{ 'is-paused': paused }">
+                                <i :class="paused ? 'ri-play-fill' : 'ri-pause-fill'" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" @click="next()" aria-label="Diapositive suivante"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            @endif
+
+            <a href="#formations" class="upac-hs-scroll" aria-label="Défiler vers les formations"><span></span></a>
         </section>
 
         {{-- ============ ACCÈS RAPIDES ============ --}}
@@ -506,13 +574,70 @@
         .upac-hm-link.is-light:hover { color: var(--yellow); }
         .upac-hm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
 
-        /* Slides */
-        .upac-hm-banner .rs-banner-bg-thumb::before { background: linear-gradient(180deg, rgba(0,20,38,.35) 0%, rgba(0,20,38,.55) 55%, rgba(0,20,38,.92) 100%); }
-        .upac-hm-banner .rs-banner-wrapper { padding-bottom: 260px; }
-        .upac-hm-banner .rs-banner-title { text-transform: none; text-wrap: balance; text-shadow: 0 6px 40px rgba(0,0,0,.35); }
-        .upac-hm-banner-kicker { padding: 8px 18px; border-radius: 40px; background: rgba(253,199,47,.16); border: 1px solid rgba(253,199,47,.5); color: var(--yellow) !important; font-size: 14px !important; letter-spacing: 1.6px; text-transform: uppercase; backdrop-filter: blur(6px); }
-        .upac-hm-banner-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-        .upac-hm-banner .b-line-three { bottom: 200px; }
+        /* Slider d'accueil */
+        .upac-hs { --hs-p: 0; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: clamp(680px, 94vh, 920px); padding: 150px 0 155px; background: var(--navy); color: #fff; }
+        .upac-hs-media { position: absolute; inset: 0; z-index: -1; }
+        .upac-hs-img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.14); transition: opacity 1.2s ease, transform 1.2s ease; }
+        .upac-hs-img.is-active, .upac-hs:not([data-ready]) .upac-hs-img[data-first] { opacity: 1; transform: scale(1); transition: opacity 1.2s ease, transform 9s cubic-bezier(.2,.6,.3,1); }
+        .upac-hs-shade { position: absolute; inset: 0; background:
+            linear-gradient(90deg, rgba(0,18,36,.96) 0%, rgba(0,26,52,.88) 34%, rgba(0,40,80,.45) 62%, rgba(0,40,80,.12) 100%),
+            linear-gradient(180deg, rgba(0,18,36,.55) 0%, transparent 28%, transparent 62%, rgba(0,18,36,.9) 100%); }
+        .upac-hs-ring { position: absolute; left: -180px; bottom: -260px; width: 620px; height: 620px; border-radius: 50%; border: 80px solid rgba(253,199,47,.07); }
+        .upac-hs-inner { position: relative; flex: 1; display: flex; align-items: center; width: 100%; }
+
+        .upac-hs-stack { display: grid; max-width: 720px; }
+        .upac-hs-slide { grid-area: 1 / 1; align-self: center; visibility: hidden; }
+        .upac-hs-slide.is-active, .upac-hs:not([data-ready]) .upac-hs-slide[data-first] { visibility: visible; }
+        .upac-hs-slide > * { opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .5s ease; }
+        .upac-hs-slide.is-active > *, .upac-hs:not([data-ready]) .upac-hs-slide[data-first] > * { opacity: 1; transform: none; transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+        .upac-hs-slide.is-active > :nth-child(2) { transition-delay: .1s; }
+        .upac-hs-slide.is-active > :nth-child(3) { transition-delay: .2s; }
+        .upac-hs-slide.is-active > :nth-child(4) { transition-delay: .3s; }
+        .upac-hs-slide.is-active > :nth-child(5) { transition-delay: .4s; }
+
+        .upac-hs-live { display: inline-flex; align-items: center; gap: 9px; margin: 0 12px 16px 0; padding: 7px 15px 7px 12px; border-radius: 40px; background: #15A656; color: #fff; font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 30px -10px rgba(21,166,86,.7); }
+        .upac-hs-live span { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: upac-hs-pulse 1.6s infinite; }
+        @keyframes upac-hs-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.8); } 100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+        .upac-hs-kicker { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--yellow); font-size: 14px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; }
+        .upac-hs-kicker::before { content: ""; width: 34px; height: 2px; background: var(--yellow); }
+        .upac-hs-title { margin: 0 0 22px; color: #fff; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -.5px; text-wrap: balance; text-shadow: 0 8px 40px rgba(0,0,0,.3); }
+        .upac-hs-text { max-width: 580px; margin: 0 0 34px; color: rgba(255,255,255,.82); font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.65; }
+        .upac-hs-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+        /* Onglets + contrôles */
+        .upac-hs-navwrap { position: relative; z-index: 2; width: 100%; margin-top: 46px; }
+        .upac-hs-nav { display: flex; align-items: flex-end; gap: 30px; }
+        .upac-hs-tabs { flex: 1; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 22px; }
+        .upac-hs-tab { position: relative; display: grid; gap: 6px; padding: 0 0 14px; border: 0; background: none; text-align: left; color: rgba(255,255,255,.55); transition: color .3s; }
+        .upac-hs-tab:hover, .upac-hs-tab.is-active { color: #fff; }
+        .upac-hs-tab-num { font-family: var(--rs-ff-title); font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--yellow); }
+        .upac-hs-tab-title { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; font-weight: 600; }
+        .upac-hs-tab-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
+        .upac-hs-tab-bar span { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: 0 50%; transform: scaleX(0); }
+        .upac-hs-tab.is-done .upac-hs-tab-bar span { transform: scaleX(1); background: rgba(255,255,255,.55); }
+        .upac-hs-tab.is-active .upac-hs-tab-bar span { transform: scaleX(var(--hs-p)); }
+        .upac-hs-controls { flex: none; display: flex; align-items: center; gap: 8px; }
+        .upac-hs-count { margin-right: 10px; font-family: var(--rs-ff-title); font-size: 15px; color: rgba(255,255,255,.6); }
+        .upac-hs-count b { font-size: 22px; color: #fff; }
+        .upac-hs-controls button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 20px; backdrop-filter: blur(8px); transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
+        .upac-hs-controls button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--navy); transform: translateY(-2px); }
+        .upac-hs-controls button.is-paused { background: #fff; color: var(--navy); }
+        .upac-hs-controls button:focus-visible, .upac-hs-tab:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+
+        .upac-hs-scroll { position: absolute; right: 40px; top: 50%; display: grid; place-items: center; width: 30px; height: 50px; border: 2px solid rgba(255,255,255,.5); border-radius: 20px; transform: translateY(-50%); }
+        .upac-hs-scroll span { width: 4px; height: 9px; border-radius: 4px; background: var(--yellow); animation: upac-hs-mouse 1.8s infinite; }
+        @keyframes upac-hs-mouse { 0% { transform: translateY(-8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+
+        @media (max-width: 1199px) { .upac-hs-scroll { display: none; } }
+        @media (max-width: 991px) {
+            .upac-hs-tab-title { display: none; }
+            .upac-hs-tabs { gap: 10px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .upac-hs-img, .upac-hs-img.is-active { transform: none !important; transition: opacity .4s !important; }
+            .upac-hs-slide > * { transition: opacity .3s !important; transform: none !important; }
+            .upac-hs-live span, .upac-hs-scroll span { animation: none; }
+        }
 
         /* Accès rapides */
         .upac-hm-quick { position: relative; z-index: 5; margin-top: -120px; }
@@ -772,7 +897,18 @@
             .upac-hm-cta { grid-template-columns: 1fr; }
         }
         @media (max-width: 767px) {
-            .upac-hm-banner .rs-banner-wrapper { padding-bottom: 200px; }
+            .upac-hs { min-height: 0; padding: 120px 0 118px; }
+            .upac-hs-inner { align-items: flex-end; }
+            .upac-hs-shade { background: linear-gradient(180deg, rgba(0,18,36,.55) 0%, rgba(0,24,48,.55) 35%, rgba(0,18,36,.95) 78%); }
+            .upac-hs-title { font-size: clamp(32px, 9vw, 44px); }
+            .upac-hs-text { margin-bottom: 26px; font-size: 16px; }
+            .upac-hs-btns .upac-hm-btn { padding-left: 20px; padding-right: 20px; }
+            .upac-hs-navwrap { margin-top: 30px; }
+            .upac-hs-nav { gap: 14px; align-items: center; }
+            .upac-hs-tab { padding-bottom: 0; }
+            .upac-hs-tab-num { display: none; }
+            .upac-hs-count { display: none; }
+            .upac-hs-controls button { width: 40px; height: 40px; font-size: 17px; }
             .upac-hm-quick { margin-top: -90px; }
             .upac-hm-quick-grid { grid-template-columns: 1fr 1fr; gap: 1px; background: #edf0f3; border-radius: 22px; }
             .upac-hm-quick-item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 16px; background: #fff; border: 0 !important; }
