@@ -37,6 +37,7 @@
                                                     <li><a href="{{ \App\Models\Page::link('mot-du-recteur') }}">Le Rectorat</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('secretariat-general') }}">Le Secrétariat Général</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('services-academiques') }}">Les Services Académiques</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('cooperation-internationale') }}">Les Coopérations internationales</a></li>
                                                     
                                                 </ul>
                                             </li>
