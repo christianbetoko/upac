@@ -185,14 +185,6 @@
     .upac-header .upac-menu > ul > li:hover > a::after { color: var(--nav-blue); }
     /* Zone tampon : la souris peut descendre vers le menu sans le fermer */
     .upac-header .upac-menu > ul > li.menu-item-has-children > a { padding-bottom: 10px; }
-    .upac-header .upac-menu > ul > li.menu-item-has-children::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 100%;
-        height: 26px;
-    }
 
     /* Pont invisible collé au-dessus de chaque sous-menu : il comble l'écart avec le lien,
        la souris reste « dans » le menu pendant qu'elle descend et il ne se ferme plus. */
@@ -205,6 +197,9 @@
         bottom: 100%;
         height: 40px;
     }
+    /* Les liens principaux passent au-dessus de ces ponts (méga-menu : z-index 99) :
+       en glissant d'un menu à l'autre, la souris atteint toujours le lien voisin. */
+    .upac-header .upac-menu > ul > li > a { z-index: 100; }
 
     /* Sous-menus simples (Actualités, Médias) */
     .upac-header .upac-menu .submenu {
