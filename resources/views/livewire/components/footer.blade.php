@@ -116,7 +116,9 @@
                     <a href="{{ route('page', 'politique-de-confidentialite') }}">Confidentialité</a>
                     <a href="{{ route('sitemap') }}">Plan du site</a>
                 </nav>
+                @if($enterprise?->show_credit ?? true)
                 <p>Propulsé par <a target="_blank" rel="noopener" href="https://christianbetoko.dev">Christian Betoko</a></p>
+                @endif
             </div>
         </div>
     </div>

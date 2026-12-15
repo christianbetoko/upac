@@ -22,10 +22,12 @@ class Enterprise extends Model
         'longitude',
         'latitude',
         'is_maintenance', // <-- Autoriser le remplissage
+        'show_credit',
 ];
 
 protected $casts = [
     'is_maintenance' => 'boolean', // <-- Cast automatique
+    'show_credit' => 'boolean',
 ];
 
     /** Coordonnées de l'université (fiche « Entreprise » du backoffice), partagées par tout le site. */

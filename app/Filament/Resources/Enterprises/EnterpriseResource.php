@@ -43,6 +43,11 @@ class EnterpriseResource extends Resource
             ->helperText('Activez cette option pour afficher le bandeau de maintenance sur le site vitrine.')
             ->default(false)
             ->columnSpanFull(),
+                    Forms\Components\Toggle::make('show_credit')
+                        ->label('Afficher « Propulsé par Christian Betoko »')
+                        ->helperText('Affiche ou masque la mention du développeur en bas du footer.')
+                        ->default(true)
+                        ->columnSpanFull(),
                     Forms\Components\TextInput::make('name')
                         ->label('Nom de l\'université / entreprise')
                         ->maxLength(255),
