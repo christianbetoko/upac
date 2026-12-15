@@ -130,6 +130,7 @@
         .upac-pp { padding: 60px 0 90px; }
         .upac-pp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 34px; }
         .upac-pp-main { display: grid; gap: 26px; min-width: 0; }
+        .upac-pp-main > * { min-width: 0; }
         .upac-pp-lead { margin: 0; font-size: 19px; line-height: 1.75; color: var(--upac-ink); }
         .upac-pp-notes .upac-prose { margin-top: 14px; }
         .upac-pp-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

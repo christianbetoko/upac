@@ -1,5 +1,7 @@
-<div>
+<div x-data="upacReader()" @keydown.escape.window="open && close()"
+     @if($deepLink) x-init="$nextTick(() => show(@js($deepLink->readerPayload())))" @endif>
     @include('partials.upac-media')
+    @include('partials.upac-doc-viewer-assets')
 
     <x-upac-hero
         kicker="Recherche & savoirs"
@@ -69,12 +71,15 @@
                     <div class="upac-pub-list">
                         @foreach($publications as $pub)
                             <article class="upac-pub upac-list-enter" style="animation-delay: {{ min($loop->index, 6) * 50 }}ms" wire:key="pub-{{ $pub->id }}">
-                                <a href="{{ route('media.publication', $pub->slug) }}" class="upac-pub-cover" tabindex="-1" aria-hidden="true">
+                                @php($canRead = $pub->hasFile() && $pub->isPdf())
+                                <a href="{{ $canRead ? '?lire=' . $pub->slug : route('media.publication', $pub->slug) }}" class="upac-pub-cover" tabindex="-1" aria-hidden="true"
+                                   @if($canRead) @click.prevent="show(@js($pub->readerPayload()))" @endif>
                                     @if($pub->coverUrl())
                                         <img src="{{ $pub->coverUrl() }}" alt="" loading="lazy">
                                     @else
                                         <span class="upac-pub-cover-ph"><i class="{{ $pub->typeIcon() }}"></i><small>{{ $pub->published_at->format('Y') }}</small></span>
                                     @endif
+                                    @if($canRead)<span class="upac-pub-cover-read"><i class="ri-book-read-line"></i> Lire</span>@endif
                                 </a>
                                 <div class="upac-pub-body">
                                     <div class="upac-md-meta">
@@ -88,9 +93,25 @@
                                     @if($pub->journal)<p class="upac-pub-journal"><em>{{ $pub->journal }}</em>@if($pub->volume), vol. {{ $pub->volume }}@endif @if($pub->issue)n° {{ $pub->issue }}@endif @if($pub->pages), p. {{ $pub->pages }}@endif</p>@endif
                                     @if($pub->description)<p class="upac-pub-excerpt">{{ $pub->excerpt(200) }}</p>@endif
                                     <div class="upac-pub-actions">
-                                        <a href="{{ route('media.publication', $pub->slug) }}" class="upac-pub-link">Consulter <i class="ri-arrow-right-line"></i></a>
-                                        @if($pub->hasFile())<a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-pub-link is-ghost" rel="nofollow"><i class="ri-download-2-line"></i> PDF</a>@endif
-                                        @if($pub->doiUrl())<a href="{{ $pub->doiUrl() }}" class="upac-pub-link is-ghost" target="_blank" rel="noopener">DOI</a>@endif
+                                        @if($canRead)
+                                            <a href="?lire={{ $pub->slug }}" class="upac-pub-link is-read" @click.prevent="show(@js($pub->readerPayload()))"><i class="ri-book-read-line"></i> Lire en ligne</a>
+                                        @endif
+                                        @if($pub->hasFile())
+                                            <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-pub-link is-ghost" rel="nofollow" download>
+                                                <i class="ri-download-2-line"></i> Télécharger
+                                                <small>{{ strtoupper(pathinfo($pub->file, PATHINFO_EXTENSION)) }}@if($size = $pub->fileSize()) · {{ $size }}@endif</small>
+                                            </a>
+                                        @elseif($pub->external_url)
+                                            <a href="{{ $pub->external_url }}" class="upac-pub-link is-ghost" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Chez l'éditeur</a>
+                                        @endif
+                                        <a href="{{ route('media.publication', $pub->slug) }}" class="upac-pub-link is-text">Fiche détaillée <i class="ri-arrow-right-line"></i></a>
+                                        @if($pub->doiUrl())<a href="{{ $pub->doiUrl() }}" class="upac-pub-link is-text" target="_blank" rel="noopener">DOI <i class="ri-external-link-line"></i></a>@endif
+                                        @if($pub->views_count || $pub->downloads_count)
+                                            <span class="upac-pub-stats" title="Consultations et téléchargements">
+                                                <span><i class="ri-eye-line"></i> {{ $pub->views_count }}</span>
+                                                <span><i class="ri-download-line"></i> {{ $pub->downloads_count }}</span>
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </article>
@@ -114,6 +135,53 @@
             </div>
         </div>
     </main>
+
+    {{-- Liseuse plein écran --}}
+    <div class="upac-rd" x-show="open" x-cloak x-transition.opacity role="dialog" aria-modal="true" :aria-label="p.title" wire:ignore>
+        <div class="upac-rd-bar">
+            <div class="upac-rd-info">
+                <strong x-text="p.title"></strong>
+                <small x-text="p.meta"></small>
+            </div>
+            <div class="upac-rd-tools">
+                <a :href="p.page" class="upac-rd-btn is-text"><i class="ri-file-info-line"></i> <span>Fiche</span></a>
+                <a :href="p.download" class="upac-rd-btn is-yellow" rel="nofollow" download><i class="ri-download-2-line"></i> <span>Télécharger</span></a>
+                <button type="button" class="upac-rd-btn is-close" @click="close()" aria-label="Fermer la liseuse"><i class="ri-close-line"></i></button>
+            </div>
+        </div>
+        <div class="upac-rd-host" x-ref="host"></div>
+        <template x-ref="tpl">
+            <x-document-viewer url="#upac-src#" download-url="#upac-dl#" type="pdf" title="#upac-title#" file-name="#upac-file#" />
+        </template>
+    </div>
+
+    <script>
+        window.upacReader = () => ({
+            open: false, p: {},
+            esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; },
+            show(p) {
+                this.p = p; this.open = true;
+                document.documentElement.style.overflow = 'hidden';
+                const html = this.$refs.tpl.innerHTML
+                    .replaceAll('#upac-src#', encodeURI(p.src)).replaceAll('#upac-dl#', encodeURI(p.download))
+                    .replaceAll('#upac-title#', this.esc('Lecture')).replaceAll('#upac-file#', this.esc(p.file));
+                this.$refs.host.innerHTML = html;
+                const viewer = this.$refs.host.querySelector('[data-upac-viewer]');
+                const init = () => window.upacInitViewer && window.upacInitViewer(viewer);
+                window.upacInitViewer ? this.$nextTick(init) : window.addEventListener('upac-viewer-ready', init, { once: true });
+                this.$wire.read(p.id);
+                history.replaceState(null, '', '?lire=' + encodeURIComponent(p.page.split('/').pop()));
+            },
+            close() {
+                this.open = false;
+                if (document.fullscreenElement) document.exitFullscreen();
+                this.$refs.host.innerHTML = '';
+                document.documentElement.style.overflow = '';
+                const url = new URL(location.href); url.searchParams.delete('lire');
+                history.replaceState(null, '', url.pathname + url.search);
+            },
+        });
+    </script>
 
     <style>
         .upac-pub-selects { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -143,12 +211,48 @@
         .upac-pub-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 30px; background: var(--upac-blue); color: #fff; font-size: 14px; font-weight: 700; }
         .upac-pub-link:hover { background: var(--upac-yellow); color: var(--upac-navy); }
         .upac-pub-link.is-ghost { background: var(--upac-mist); color: var(--upac-blue); }
+        .upac-pub-link.is-ghost small { font-size: 11.5px; font-weight: 600; opacity: .7; }
+        .upac-pub-link.is-read { background: var(--upac-yellow); color: var(--upac-navy); }
+        .upac-pub-link.is-read:hover { background: var(--upac-blue); color: #fff; }
+        .upac-pub-link.is-text { padding-left: 6px; padding-right: 6px; background: none; color: var(--upac-blue); }
+        .upac-pub-link.is-text:hover { background: none; color: var(--upac-navy); text-decoration: underline; }
+        .upac-pub-stats { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; color: var(--upac-muted); font-size: 13px; }
+        .upac-pub-stats i { color: var(--upac-blue); }
+        .upac-pub-cover { position: relative; }
+        .upac-pub-cover-read { position: absolute; inset: auto 8px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 10px; background: rgba(253, 199, 47, .95); color: var(--upac-navy); font-size: 13.5px; font-weight: 800; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s var(--upac-ease); }
+        .upac-pub:hover .upac-pub-cover-read { opacity: 1; transform: none; }
+
+        .upac-rd { position: fixed; inset: 0; z-index: 10040; display: flex; flex-direction: column; background: var(--upac-navy); }
+        .upac-rd[x-cloak] { display: none !important; }
+        .upac-rd-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; color: #fff; }
+        .upac-rd-info { min-width: 0; }
+        .upac-rd-info strong { display: block; overflow: hidden; color: #fff; font-size: 16px; white-space: nowrap; text-overflow: ellipsis; }
+        .upac-rd-info small { display: block; overflow: hidden; color: rgba(255,255,255,.6); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+        .upac-rd-tools { display: flex; flex: none; align-items: center; gap: 8px; }
+        .upac-rd-btn { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border: 0; border-radius: 30px; background: rgba(255,255,255,.1); color: #fff; font-size: 14px; font-weight: 700; transition: background-color .25s, color .25s; }
+        .upac-rd-btn:hover { background: rgba(255,255,255,.2); color: #fff; }
+        .upac-rd-btn.is-yellow { background: var(--upac-yellow); color: var(--upac-navy); }
+        .upac-rd-btn.is-yellow:hover { background: #fff; color: var(--upac-navy); }
+        .upac-rd-btn.is-close { width: 42px; padding: 0; justify-content: center; font-size: 20px; }
+        .upac-rd-host { flex: 1; min-height: 0; }
+        .upac-rd-host .upac-doc-viewer { display: flex; flex-direction: column; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+        .upac-rd-host .upac-doc-viewer { background: var(--upac-navy); }
+        .upac-rd-host .upac-doc-toolbar { background: rgba(255,255,255,.08); border-top: 1px solid rgba(255,255,255,.08); }
+        .upac-rd-host .upac-doc-title { visibility: hidden; width: 0; overflow: hidden; }
+        .upac-rd-host .upac-doc-toolbar { justify-content: center; }
+        .upac-rd-host .upac-doc-pages { flex: 1; max-height: none; }
         @media (max-width: 767px) {
             .upac-pub { grid-template-columns: 84px 1fr; gap: 16px; padding: 16px; }
             .upac-pub-body h3 { font-size: 18px; }
             .upac-pub-excerpt { display: none; }
             .upac-pub-select, .upac-pub-select select { width: 100%; }
             .upac-pub-selects { width: 100%; }
+            .upac-pub-stats { display: none; }
+            .upac-pub-link { padding: 8px 14px; font-size: 13.5px; }
+            .upac-pub-link.is-ghost small { display: none; }
+            .upac-rd-bar { padding: 10px 12px; }
+            .upac-rd-btn span { display: none; }
+            .upac-rd-btn { width: 42px; padding: 0; justify-content: center; }
         }
     </style>
 </div>

@@ -6,6 +6,7 @@ use App\Models\Concerns\Publishable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /** Publication scientifique ou revue de l'université (PDF téléversé et/ou lien externe). */
@@ -84,6 +85,37 @@ class Publication extends Model
     public function fileUrl(): ?string
     {
         return $this->storageUrl($this->file);
+    }
+
+    /** Taille du fichier, ex. « 2,4 Mo » (null si introuvable). */
+    public function fileSize(): ?string
+    {
+        if (! $this->hasFile()) {
+            return null;
+        }
+        try {
+            $bytes = Storage::disk('public')->size($this->file);
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return $bytes >= 1048576
+            ? number_format($bytes / 1048576, 1, ',', ' ') . ' Mo'
+            : max(1, (int) round($bytes / 1024)) . ' Ko';
+    }
+
+    /** Données pour la fenêtre de lecture de la liste. */
+    public function readerPayload(): array
+    {
+        return [
+            'id' => $this->id,
+            'src' => $this->fileUrl(),
+            'download' => route('media.publication.download', $this->slug),
+            'page' => route('media.publication', $this->slug),
+            'title' => $this->title,
+            'meta' => trim($this->typeLabel() . ' · ' . $this->published_at?->format('Y') . ($this->author ? ' · ' . $this->author : '')),
+            'file' => $this->downloadName(),
+        ];
     }
 
     public function downloadName(): string

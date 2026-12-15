@@ -44,7 +44,11 @@
                     @endif
 
                     @if($pub->hasFile() && $pub->isPdf())
-                        <section class="upac-pd-viewer">
+                        <section class="upac-pd-viewer" id="lecture">
+                            <div class="upac-pd-viewer-head">
+                                <span class="upac-md-kicker">Lire en ligne</span>
+                                <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-md-copy" rel="nofollow" download><i class="ri-download-2-line"></i> Télécharger @if($size = $pub->fileSize())<small>({{ $size }})</small>@endif</a>
+                            </div>
                             <x-document-viewer :url="$pub->fileUrl()" :download-url="route('media.publication.download', $pub->slug)" type="pdf" :title="$pub->typeLabel()" :file-name="$pub->downloadName()" />
                         </section>
                     @endif
@@ -72,8 +76,14 @@
                             @endif
                         </div>
                         <div class="upac-pd-actions">
+                            @if($pub->hasFile() && $pub->isPdf())
+                                <a href="#lecture" class="upac-list-btn is-yellow" onclick="event.preventDefault(); document.getElementById('lecture').scrollIntoView({ behavior: 'smooth', block: 'start' })"><i class="ri-book-read-line"></i> Lire le document</a>
+                            @endif
                             @if($pub->hasFile())
-                                <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-list-btn is-yellow" rel="nofollow"><i class="ri-download-2-line"></i> Télécharger le PDF</a>
+                                <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-list-btn" rel="nofollow" download>
+                                    <i class="ri-download-2-line"></i> Télécharger
+                                    <small class="upac-pd-size">{{ strtoupper(pathinfo($pub->file, PATHINFO_EXTENSION)) }}@if($size = $pub->fileSize()) · {{ $size }}@endif</small>
+                                </a>
                             @endif
                             @if($pub->external_url)
                                 <a href="{{ $pub->external_url }}" class="upac-list-btn" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Voir chez l'éditeur</a>
@@ -90,6 +100,7 @@
                             @if($pub->doiUrl())<div><dt>DOI</dt><dd><a href="{{ $pub->doiUrl() }}" target="_blank" rel="noopener">{{ $pub->doi }}</a></dd></div>@endif
                             @if($pub->department)<div><dt>Filière</dt><dd><a href="{{ route('filiere', $pub->department->slug) }}">{{ $pub->department->name }}</a></dd></div>@endif
                             <div><dt>Consultations</dt><dd>{{ number_format($pub->views_count, 0, ',', ' ') }}</dd></div>
+                            @if($pub->hasFile())<div><dt>Téléchargements</dt><dd>{{ number_format($pub->downloads_count, 0, ',', ' ') }}</dd></div>@endif
                         </dl>
                     </div>
                 </aside>
@@ -125,6 +136,7 @@
         .upac-pd { padding: 70px 0 90px; }
         .upac-pd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 34px; }
         .upac-pd-main { display: grid; gap: 26px; min-width: 0; }
+        .upac-pd-main > * { min-width: 0; }
         .upac-pd-abstract { margin-top: 14px; color: var(--upac-ink); font-size: 16.5px; line-height: 1.85; text-align: justify; }
         .upac-pd-kw { margin-top: 20px; }
         .upac-pd-cite-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
@@ -137,6 +149,10 @@
         .upac-pub-cover-ph small { color: rgba(255,255,255,.75); font-size: 15px; font-weight: 700; letter-spacing: 2px; }
         .upac-pd-actions { display: grid; gap: 10px; margin-bottom: 20px; }
         .upac-pd-actions .upac-list-btn { justify-content: center; }
+        .upac-pd-size { font-size: 12px; font-weight: 600; opacity: .75; }
+        .upac-pd-viewer { scroll-margin-top: 110px; }
+        .upac-pd-viewer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+        .upac-pd-viewer-head small { font-weight: 600; opacity: .7; }
         .upac-pd-facts { display: grid; margin: 0; }
         .upac-pd-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--upac-line); font-size: 14px; }
         .upac-pd-facts dt { color: var(--upac-muted); font-weight: 600; }

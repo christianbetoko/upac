@@ -27,6 +27,10 @@ class PublicationsPage extends Component
     #[Url(as: 'annee')]
     public string $year = '';
 
+    /** Publication ouverte dans la liseuse depuis un lien partagé (?lire=slug). */
+    #[Url(as: 'lire')]
+    public string $reading = '';
+
     public function paginationView(): string
     {
         return 'partials.upac-pagination';
@@ -49,6 +53,17 @@ class PublicationsPage extends Component
     {
         $this->reset('search', 'type', 'department', 'year');
         $this->resetPage();
+    }
+
+    /** Compte une consultation depuis la fenêtre de lecture (une fois par session). */
+    public function read(int $id): void
+    {
+        $key = 'viewed.publication.' . $id;
+        if (! session()->has($key) && Publication::published()->whereKey($id)->exists()) {
+            Publication::whereKey($id)->increment('views_count');
+            session()->put($key, true);
+        }
+        $this->skipRender();
     }
 
     public function render()
@@ -76,8 +91,11 @@ class PublicationsPage extends Component
             ->orderBy('name')->get(['id', 'name', 'slug']);
         $years = (clone $base)->pluck('published_at')->map(fn ($d) => $d->format('Y'))->unique()->sortDesc()->values();
         $total = (clone $base)->count();
+        $deepLink = $this->reading !== ''
+            ? Publication::published()->where('slug', $this->reading)->whereNotNull('file')->first()
+            : null;
         $filtering = $this->search !== '' || $this->type !== '' || $this->department !== '' || $this->year !== '';
 
-        return view('livewire.media.publications-page', compact('publications', 'types', 'departments', 'years', 'total', 'filtering'));
+        return view('livewire.media.publications-page', compact('publications', 'types', 'departments', 'years', 'total', 'filtering', 'deepLink'));
     }
 }
