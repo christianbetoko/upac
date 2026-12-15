@@ -15,6 +15,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="author" content="Christian Betoko">
+    <meta name="designer" content="Christian Betoko">
+    <meta name="web_author" content="Christian Betoko - contact@christianbetoko.dev - +243842090072 - https://www.christianbetoko.dev">
+    <meta name="reply-to" content="contact@christianbetoko.dev">
+    <link rel="author" href="/humans.txt">
     <meta name="theme-color" content="#001F38">
     <title>@yield('title') - U.PA.C</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}">

@@ -1,0 +1,11 @@
+/* TEAM */
+Developpeur & webmaster : Christian Betoko
+Site : https://www.christianbetoko.dev
+Contact : contact@christianbetoko.dev
+Telephone : +243 842 090 072
+Localisation : Kinshasa, RDC
+
+/* SITE */
+Client : Universite Panafricaine du Congo (U.PA.C)
+Technologies : Laravel, Livewire, Filament
+Langue : Francais

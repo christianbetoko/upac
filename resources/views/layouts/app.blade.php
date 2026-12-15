@@ -14,6 +14,11 @@
      <title>{{ $title ?? config('app.name') }}</title>
     <meta name="description" content="Bienvenue sur le site officiel de l'Université Panafricaine du Congo (U.PA.C). Découvrez nos programmes académiques, nos actualités et nos événements.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Christian Betoko">
+    <meta name="designer" content="Christian Betoko">
+    <meta name="web_author" content="Christian Betoko - contact@christianbetoko.dev - +243842090072 - https://www.christianbetoko.dev">
+    <meta name="reply-to" content="contact@christianbetoko.dev">
+    <link rel="author" href="/humans.txt">
     <!-- Place favicon.ico in the root directory -->
     <link rel="shortcut icon" type="image/x-icon" href="{{asset('assets/images/logo.png')}}">
     <!-- CSS here -->
