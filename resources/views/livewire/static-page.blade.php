@@ -112,6 +112,18 @@
     .is-dark .upac-pg-rich ul li::before { color: var(--yellow); }
     .upac-pg-rich strong { color: var(--ink); }
     .is-dark .upac-pg-rich strong { color: #fff; }
+    .upac-pg-rich h3:first-child { margin-top: 0; }
+    .upac-pg-rich table { display: block; width: 100%; max-width: 100%; overflow-x: auto; margin: 22px 0 28px; border-collapse: separate; border-spacing: 0; border-radius: 18px; border: 1px solid rgba(0,31,56,.08); background: #fff; font-size: 15px; line-height: 1.5; box-shadow: 0 22px 40px -34px rgba(0,31,56,.5); -webkit-overflow-scrolling: touch; }
+    .upac-pg-rich thead th { background: var(--blue); color: #fff; font-weight: 700; font-size: 13.5px; letter-spacing: .3px; text-align: left; white-space: nowrap; }
+    .upac-pg-rich th, .upac-pg-rich td { padding: 13px 16px; vertical-align: top; border-bottom: 1px solid rgba(0,31,56,.07); }
+    .upac-pg-rich tbody tr:nth-child(even) td { background: rgba(0,58,101,.035); }
+    .upac-pg-rich tbody tr:last-child td { border-bottom: 0; }
+    .upac-pg-rich tbody tr:hover td { background: rgba(253,199,47,.12); }
+    .upac-pg-rich td:first-child { white-space: nowrap; }
+    .upac-pg-rich td em { color: var(--muted, #5f6b7a); font-size: 13.5px; }
+    .upac-pg-rich ol { padding-left: 22px; }
+    .upac-pg-rich ol li { margin-bottom: 8px; }
+    @media (min-width: 992px) { .upac-pg-rich table { display: table; } }
     .upac-pg-rich blockquote { margin: 24px 0; padding: 18px 24px; border-left: 4px solid var(--yellow); background: rgba(0,58,101,.05); font-family: var(--rs-ff-title); font-style: italic; font-size: 19px; }
 
     /* Texte & image */
@@ -157,6 +169,8 @@
     .is-dark .upac-pg-card:hover { border-color: var(--yellow); }
     .upac-pg-card h3 { font-size: 19px; margin-bottom: 10px; }
     .upac-pg-card p { margin: 0; font-size: 15.5px; line-height: 1.65; }
+    .is-dark .upac-pg-card p { color: rgba(255,255,255,.78); }
+    .is-dark .upac-pg-card h3 { color: #fff; }
     .upac-pg-card-icon { display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 16px; background: var(--blue); color: var(--yellow); font-size: 26px; margin-bottom: 20px; transition: transform .4s; }
     .upac-pg-card:hover .upac-pg-card-icon { transform: rotate(-8deg) scale(1.05); }
     .upac-pg-card-num { display: block; font-family: var(--rs-ff-title); font-size: 52px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--blue); margin-bottom: 16px; }
@@ -292,6 +306,8 @@
     .is-dark .upac-pg-step-date { background: var(--yellow); color: var(--ink); }
     .upac-pg-step h3 { font-size: 20px; margin-bottom: 8px; }
     .upac-pg-step p { margin: 0; line-height: 1.7; }
+    .is-dark .upac-pg-step p { color: rgba(255,255,255,.78); }
+    .is-dark .upac-pg-step h3 { color: #fff; }
     @media (max-width: 767px) { .upac-pg-timeline::before { left: 10px; } .upac-pg-step, .upac-pg-step:nth-child(even) { width: 100%; margin: 0; padding: 0 0 36px 44px; text-align: left; } .upac-pg-step::before, .upac-pg-step:nth-child(even)::before { left: 0; right: auto; } }
 
     /* Chiffres */

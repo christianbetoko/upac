@@ -92,7 +92,5 @@
     @include('partials.upac-alerts')
     @livewireScripts
     @laravelPwa
-{{-- @pwaUpdateNotifier --}}
-@pwaInstallButton
     </body>
 </html>

@@ -12,6 +12,7 @@
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('a-propos') }}">A propos</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('historique') }}">Historique</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('politique-generale') }}">Politique générale</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('identite-visuelle') }}">Symbolisme & identité</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('ouverture-internationale') }}">Ouverture internationale</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('alumni') }}">Nos alumni</a></li>
@@ -24,6 +25,7 @@
                                                 <ul>
                                                     <li><a href="{{ \App\Models\Page::link('organisation-administrative') }}">Organisation administrative</a></li>
                                                     <li><a href="{{ \App\Models\Page::link('strategies-pedagogiques') }}">Stratégies pédagogiques</a></li>
+                                                    <li><a href="{{ \App\Models\Page::link('systeme-lmd') }}">Le système LMD</a></li>
                                                     
                                                     
                                                 </ul>
