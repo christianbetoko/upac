@@ -34,6 +34,15 @@ class PublicationResource extends Resource
     protected static ?string $pluralModelLabel = 'Publications & revues';
     protected static ?string $recordTitleAttribute = 'title';
 
+    /** Adresse de l'admin sans le mot « publication », bloqué dans les URL par l'hébergeur. */
+    protected static ?string $slug = 'revues-scientifiques';
+
+    /** Slug d'URL sans « publication » (mot bloqué dans les adresses par l'hébergeur). */
+    public static function safeSlug(?string $value): string
+    {
+        return trim(preg_replace('/-+/', '-', str_replace('publication', 'pub', Str::slug(Str::limit((string) $value, 150, '')))), '-');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -44,13 +53,15 @@ class PublicationResource extends Resource
                         ->required()
                         ->maxLength(255)
                         ->live(onBlur: true)
-                        ->afterStateUpdated(fn (string $operation, ?string $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug(Str::limit($state, 150, ''))) : null)
+                        ->afterStateUpdated(fn (string $operation, ?string $state, Set $set) => $operation === 'create' ? $set('slug', static::safeSlug($state)) : null)
                         ->columnSpanFull(),
                     Forms\Components\TextInput::make('slug')
                         ->label('Slug / URL')
                         ->required()
                         ->maxLength(191)
-                        ->unique(Publication::class, 'slug', ignoreRecord: true),
+                        ->unique(Publication::class, 'slug', ignoreRecord: true)
+                        ->notRegex('/publication/')
+                        ->validationMessages(['not_regex' => 'Le slug ne doit pas contenir « publication » : l\'hébergeur bloque les adresses qui contiennent ce mot.']),
                     Forms\Components\Select::make('type')
                         ->label('Type')
                         ->options(Publication::TYPES)
@@ -100,7 +111,7 @@ class PublicationResource extends Resource
                     Forms\Components\FileUpload::make('file')
                         ->label('Document (PDF)')
                         ->disk('public')
-                        ->directory('medias/publications')
+                        ->directory('medias/revues')
                         ->acceptedFileTypes(['application/pdf'])
                         ->storeFileNamesIn('file_name')
                         ->maxSize(51200)
@@ -118,7 +129,7 @@ class PublicationResource extends Resource
                         ->image()
                         ->imageEditor()
                         ->disk('public')
-                        ->directory('medias/publications/couvertures')
+                        ->directory('medias/revues/couvertures')
                         ->maxSize(4096)
                         ->columnSpanFull(),
                 ])->columns(2),

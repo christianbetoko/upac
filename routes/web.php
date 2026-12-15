@@ -44,9 +44,10 @@ Route::prefix('medias')->name('media.')->group(function () {
     Route::get('/videos', \App\Livewire\Media\VideoGalleryPage::class)->name('videos');
     Route::get('/ressources-de-marque', \App\Livewire\Media\BrandPage::class)->name('brand');
     Route::get('/ressources-de-marque/{asset}/telecharger', [\App\Http\Controllers\MediaController::class, 'brandAsset'])->name('brand.download');
-    Route::get('/publications', \App\Livewire\Media\PublicationsPage::class)->name('publications');
-    Route::get('/publications/{slug}', \App\Livewire\Media\PublicationPage::class)->name('publication');
-    Route::get('/publications/{slug}/telecharger', [\App\Http\Controllers\MediaController::class, 'publication'])->name('publication.download');
+    // « revues » et non « publications » : l'hébergeur bloque toute URL contenant « publication »
+    Route::get('/revues', \App\Livewire\Media\PublicationsPage::class)->name('publications');
+    Route::get('/revues/{slug}', \App\Livewire\Media\PublicationPage::class)->name('publication');
+    Route::get('/revues/{slug}/telecharger', [\App\Http\Controllers\MediaController::class, 'publication'])->name('publication.download');
     Route::get('/podcasts', \App\Livewire\Media\PodcastsPage::class)->name('podcasts');
     Route::get('/podcasts/{slug}', \App\Livewire\Media\PodcastPage::class)->name('podcast');
 });
