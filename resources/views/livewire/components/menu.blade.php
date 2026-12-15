@@ -138,7 +138,7 @@
                                     <!-- contact menu -->
                                      
 
-                                     <li class="menu-item-has-children">
+                                     <li class="menu-item-has-children {{ request()->routeIs('blog', 'communiques', 'communique-details', 'events', 'event-details') ? 'active' : '' }}">
                                         <a href="javascript:void(0)">Actualités</a>
                                         <ul class="submenu last-children">
                                              <li class="{{ request()->routeIs('blog') ? 'active' : '' }}"><a href="{{ route('blog') }}">À la une (Toutes les infos)</a></li>
@@ -148,14 +148,14 @@
                                         </ul>
                                     </li>
                                     
-                                     <li class="menu-item-has-children">
+                                     <li class="menu-item-has-children {{ request()->routeIs('media.*') ? 'active' : '' }}">
                                         <a href="javascript:void(0)">Médias</a>
                                         <ul class="submenu last-children">
-                                             <li class=""><a href="#">Galérie Photos</a></li>
-                                             <li class=""><a href="#">Galérie Vidéos</a></li>
-                                             <li class=""><a href="#">Ressources de marque</a></li>
-                                             <li class=""><a href="#">Publications & Revues</a></li>
-                                             <li class=""><a href="#">Podcast / Interviews</a></li>
+                                             <li class="{{ request()->routeIs('media.photos', 'media.album') ? 'active' : '' }}"><a href="{{ route('media.photos') }}">Galerie Photos</a></li>
+                                             <li class="{{ request()->routeIs('media.videos') ? 'active' : '' }}"><a href="{{ route('media.videos') }}">Galerie Vidéos</a></li>
+                                             <li class="{{ request()->routeIs('media.brand') ? 'active' : '' }}"><a href="{{ route('media.brand') }}">Ressources de marque</a></li>
+                                             <li class="{{ request()->routeIs('media.publications', 'media.publication') ? 'active' : '' }}"><a href="{{ route('media.publications') }}">Publications & Revues</a></li>
+                                             <li class="{{ request()->routeIs('media.podcasts', 'media.podcast') ? 'active' : '' }}"><a href="{{ route('media.podcasts') }}">Podcasts & Interviews</a></li>
        
                                         </ul>
                                     </li>

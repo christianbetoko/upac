@@ -276,8 +276,12 @@
     .upac-faq-cta-card.is-yellow small { color: rgba(0,31,56,.7); }
     .upac-faq-cta-card.is-yellow:hover { background: #fff; color: var(--navy); }
 
+    .upac-faq-main, .upac-faq-answer-body { min-width: 0; overflow-wrap: anywhere; }
+    .upac-faq-answer-body img, .upac-faq-answer-body iframe, .upac-faq-answer-body table { max-width: 100%; }
     @media (max-width: 991px) {
         .upac-faq-layout { grid-template-columns: 1fr; gap: 26px; }
+        .upac-faq-layout > * { min-width: 0; }
+        .upac-faq-side { width: 100%; max-width: 100%; }
         .upac-faq-side { position: static; }
         .upac-faq-cats { display: flex; overflow-x: auto; scrollbar-width: none; padding: 8px; }
         .upac-faq-cats::-webkit-scrollbar { display: none; }

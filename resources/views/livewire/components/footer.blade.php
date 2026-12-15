@@ -111,6 +111,11 @@
         <div class="container">
             <div class="upac-ft-bottom-inner">
                 <p>© {{ now()->year }} Université Panafricaine du Congo. Tous droits réservés.</p>
+                <nav class="upac-ft-legal" aria-label="Informations légales">
+                    <a href="{{ route('page', 'conditions-d-utilisation') }}">Conditions d'utilisation</a>
+                    <a href="{{ route('page', 'politique-de-confidentialite') }}">Confidentialité</a>
+                    <a href="{{ route('sitemap') }}">Plan du site</a>
+                </nav>
                 <p>Propulsé par <a target="_blank" rel="noopener" href="https://christianbetoko.dev">Christian Betoko</a></p>
             </div>
         </div>
@@ -170,6 +175,9 @@
         .upac-ft-bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 0; }
         .upac-ft-bottom p { margin: 0; font-size: 14px; color: rgba(255,255,255,.6); }
         .upac-ft-bottom a { color: #fff; font-weight: 600; }
+        .upac-ft-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
+        .upac-ft-bottom .upac-ft-legal a { color: rgba(255,255,255,.75); font-size: 14px; font-weight: 500; }
+        .upac-ft-bottom .upac-ft-legal a:hover { color: var(--yellow); }
 
         @media (max-width: 1199px) {
             .upac-ft-main { grid-template-columns: 1fr 1fr 1fr; }

@@ -95,7 +95,7 @@
                                     <label class="upac-ct-check @error('terms') has-error @enderror" for="terms">
                                         <input wire:model="terms" id="terms" type="checkbox">
                                         <span class="upac-ct-check-box"><i class="ri-check-line" aria-hidden="true"></i></span>
-                                        <span>J'accepte les conditions d'utilisation et que mes données soient utilisées pour me répondre.</span>
+                                        <span>J'accepte les <a href="{{ route('page', 'conditions-d-utilisation') }}" target="_blank" class="upac-ct-legal">conditions d'utilisation</a> et que mes données soient utilisées pour me répondre (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" class="upac-ct-legal">confidentialité</a>).</span>
                                     </label>
                                     @error('terms')<small class="upac-ct-error">{{ $message }}</small>@enderror
 
@@ -205,6 +205,7 @@
         .upac-ct-field small::before, .upac-ct-error::before { content: "\eca1"; font-family: remixicon; }
         .upac-ct-field.has-error .upac-ct-input { border-color: rgba(215,20,26,.6); }
         .upac-ct-check { position: relative; display: flex; align-items: flex-start; gap: 12px; margin: 24px 0 0; cursor: pointer; font-size: 15px; color: var(--muted); line-height: 1.5; }
+        .upac-ct-legal { color: var(--upac-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .upac-ct-check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; }
         .upac-ct-check-box { display: inline-flex; flex: none; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 7px; border: 2px solid #c2cad3; background: #fff; color: transparent; font-size: 16px; transition: background-color .2s, border-color .2s, color .2s; }
         .upac-ct-check input:checked + .upac-ct-check-box { background: var(--blue); border-color: var(--blue); color: var(--yellow); }

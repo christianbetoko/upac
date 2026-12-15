@@ -26,3 +26,17 @@
     </div>
     <span class="upac-share-toast" x-show="copied" x-cloak x-transition.opacity>Lien copié !</span>
 </div>
+
+@once
+<style>
+    .upac-share { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .upac-share-label { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted, var(--upac-muted)); }
+    .upac-share-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .upac-share-btns a, .upac-share-btns button { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--upac-cream); color: var(--upac-blue); font-size: 18px; transition: transform .25s, background-color .25s, color .25s; }
+    .upac-share-btns a:hover, .upac-share-btns button:hover { transform: translateY(-3px); color: #fff; }
+    .upac-share-btns .is-fb:hover { background: #1877f2; } .upac-share-btns .is-wa:hover { background: #25d366; }
+    .upac-share-btns .is-in:hover { background: #0a66c2; } .upac-share-btns .is-x:hover { background: #111; }
+    .upac-share-btns button:hover, .upac-share-btns button.is-done { background: var(--upac-blue); color: var(--upac-yellow); }
+    .upac-share-toast { position: absolute; top: -38px; right: 0; padding: 6px 12px; border-radius: 10px; background: var(--upac-navy); color: #fff; font-size: 12.5px; font-weight: 600; }
+</style>
+@endonce

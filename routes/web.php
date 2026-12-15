@@ -37,16 +37,35 @@ Route::get('/newsletter/confirmer/{token}', \App\Livewire\NewsletterPage::class)
 Route::get('/newsletter/desinscription/{token}', \App\Livewire\NewsletterPage::class)->name('newsletter.unsubscribe');
 Route::get('/universite/{slug}', StaticPage::class)->name('page');
 Route::get('/formations/parcours/{slug}/brochure', [ProgramController::class, 'document'])->name('program-document');
+// ---------- Médiathèque ----------
+Route::prefix('medias')->name('media.')->group(function () {
+    Route::get('/photos', \App\Livewire\Media\PhotoGalleryPage::class)->name('photos');
+    Route::get('/photos/{slug}', \App\Livewire\Media\AlbumPage::class)->name('album');
+    Route::get('/videos', \App\Livewire\Media\VideoGalleryPage::class)->name('videos');
+    Route::get('/ressources-de-marque', \App\Livewire\Media\BrandPage::class)->name('brand');
+    Route::get('/ressources-de-marque/{asset}/telecharger', [\App\Http\Controllers\MediaController::class, 'brandAsset'])->name('brand.download');
+    Route::get('/publications', \App\Livewire\Media\PublicationsPage::class)->name('publications');
+    Route::get('/publications/{slug}', \App\Livewire\Media\PublicationPage::class)->name('publication');
+    Route::get('/publications/{slug}/telecharger', [\App\Http\Controllers\MediaController::class, 'publication'])->name('publication.download');
+    Route::get('/podcasts', \App\Livewire\Media\PodcastsPage::class)->name('podcasts');
+    Route::get('/podcasts/{slug}', \App\Livewire\Media\PodcastPage::class)->name('podcast');
+});
+
+// Plan du site (page lisible) et sitemap.xml (moteurs de recherche)
+Route::get('/plan-du-site', \App\Livewire\SitemapPage::class)->name('sitemap');
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'xml'])->name('sitemap.xml');
+
+// Redirections de paiement Carte (avant la route générique des articles, qui les intercepterait)
+Route::get('/flexpay/approve', [FlexPayController::class, 'approve'])->name('flexpay.approve');
+Route::get('/flexpay/cancel', [FlexPayController::class, 'cancel'])->name('flexpay.cancel');
+Route::get('/flexpay/decline', [FlexPayController::class, 'decline'])->name('flexpay.decline');
+
 Route::get('/{subCategory}/{slug}', SinglePostPage::class)->name('single-post');
 
 
 // Webhook FlexPay (Désactiver la protection CSRF dans bootstrap/app.php pour cette route)
 Route::post('/flexpay/callback', [FlexPayController::class, 'handleCallback'])->name('flexpay.callback');
 
-// Redirections de paiement Carte
-Route::get('/flexpay/approve', [FlexPayController::class, 'approve'])->name('flexpay.approve');
-Route::get('/flexpay/cancel', [FlexPayController::class, 'cancel'])->name('flexpay.cancel');
-Route::get('/flexpay/decline', [FlexPayController::class, 'decline'])->name('flexpay.decline');
 Route::redirect('/evaluation-jour1', 'https://docs.google.com/forms/d/e/1FAIpQLSf2Vblhd6p9rC2_BVKkaOs7BiGWjr_i2YqsDE5Bsx2po1T4Eg/viewform?usp=sharing&ouid=102458774941756093843', 301)->name('evaluation-jour1');
 Route::redirect('/evaluation-jour2', 'https://docs.google.com/forms/d/e/1FAIpQLSfKYPL_VbQgtcuqlpZzT6ORHpToiBpIw5TAJcPkEwpv5HLbCQ/viewform?usp=sharing&ouid=102458774941756093843', 301)->name('evaluation-jour2');
 Route::redirect('/evaluation-jour3', 'https://docs.google.com/forms/d/e/1FAIpQLSezjHreAu-n2mmEh7Rll9F9GLhHW8PgOV8PjE7MdGV7195TUA/viewform?usp=sharing&ouid=102458774941756093843', 301)->name('evaluation-jour3');

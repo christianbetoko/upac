@@ -336,7 +336,7 @@
                                         <div class="col-12 mb-20">
                                             <div class="rs-form-check">
                                                 <input wire:model="terms" id="terms" type="checkbox">
-                                                <label for="terms">J'accepte que mes informations soient utilisées pour la gestion de cet événement.</label>
+                                                <label for="terms">J'accepte que mes informations soient utilisées pour la gestion de cet événement (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" style="text-decoration: underline">politique de confidentialité</a>).</label>
                                             </div>
                                             @error('terms') <span class="text-danger small">Veuillez accepter pour continuer.</span> @enderror
                                         </div>
