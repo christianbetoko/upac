@@ -114,7 +114,7 @@ class PublicationResource extends Resource
                         ->directory('medias/revues')
                         ->acceptedFileTypes(['application/pdf'])
                         ->storeFileNamesIn('file_name')
-                        ->maxSize(51200)
+                        ->maxSize(102400)
                         ->downloadable()
                         ->required(fn (Get $get) => blank($get('external_url')))
                         ->validationMessages(['required' => 'Joignez le PDF ou indiquez un lien externe.'])
