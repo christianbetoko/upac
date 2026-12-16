@@ -99,7 +99,7 @@
                     <li><a href="{{ route('blog') }}">Actualités</a></li>
                     <li><a href="{{ route('faq') }}">Foire aux questions</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
-                    <li><a href="https://ent.upac-rdc.com" target="_blank" rel="noopener">Espace étudiant <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                    <li><a href="https://ent.upac.ac.cd" target="_blank" rel="noopener">Espace étudiant <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
                 </ul>
             </nav>
         </div>

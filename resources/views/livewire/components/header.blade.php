@@ -29,7 +29,7 @@
                 <div class="upac-topbar-right">
                     <a href="{{ route('admission') }}"><i class="ri-file-list-3-line" aria-hidden="true"></i> Admission</a>
                     <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> Foire aux questions</a>
-                    <a href="https://ent.upac-rdc.com" class="upac-topbar-ent" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
+                    <a href="https://ent.upac.ac.cd" class="upac-topbar-ent" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
                 </div>
             </div>
         </div>
@@ -83,7 +83,7 @@
                     <div class="upac-offcanvas-quick">
                         <a href="{{ route('admission') }}" class="is-primary"><i class="ri-file-list-3-line" aria-hidden="true"></i> Admission</a>
                         <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> FAQ</a>
-                        <a href="https://ent.upac-rdc.com" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
+                        <a href="https://ent.upac.ac.cd" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
                     </div>
                     <div class="mobile-menu">
                         <div class="rs-offcanvas-menu mb-30">
