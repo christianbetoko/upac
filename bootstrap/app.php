@@ -14,12 +14,17 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // Mesure d'audience maison (pages publiques seulement, robots et backoffice exclus).
+        $middleware->web(append: [\App\Http\Middleware\TrackVisit::class]);
+
         // Exclure la route de callback FlexPay du contrôle CSRF
         $middleware->validateCsrfTokens(except: [
             'flexpay/callback',
             // Ou avec un joker si besoin : 'flexpay/*'
         ]);
     })
+    // Même instance pour handle() et terminate() : la visite est écrite après l'envoi de la page.
+    ->withScopedSingletons([\App\Http\Middleware\TrackVisit::class])
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*'),

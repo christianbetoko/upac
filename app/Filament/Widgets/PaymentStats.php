@@ -9,9 +9,12 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 /** Indicateurs Finance : encaissements du jour et du mois, paiements en attente ou à vérifier. */
 class PaymentStats extends StatsOverviewWidget
 {
-    protected static ?int $sort = 1;
+    protected static ?int $sort = 11;
 
-    protected ?string $pollingInterval = '60s';
+    // Chargé avec la page et sans rafraîchissement automatique : l'hébergeur limite MySQL à 500 connexions/heure.
+    protected static bool $isLazy = false;
+
+    protected ?string $pollingInterval = null;
 
     protected function getHeading(): ?string
     {

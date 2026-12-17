@@ -18,3 +18,8 @@ Artisan::command('inspire', function () {
 \Illuminate\Support\Facades\Schedule::command('payments:sync')
     ->everyFiveMinutes()
     ->withoutOverlapping();
+
+// Audience du site : agrégats journaliers (conservés) et purge du détail de plus de 90 jours.
+\Illuminate\Support\Facades\Schedule::command('visits:aggregate')
+    ->dailyAt('01:15')
+    ->withoutOverlapping();
