@@ -36,6 +36,12 @@ class EventRegistrationMail extends Mailable
 
     public function attachments(): array
     {
-        return [];
+        $payment = $this->participant->payment_status === 'paid'
+            ? $this->participant->payments()->paid()->latest('id')->first()
+            : null;
+
+        return $payment
+            ? [\Illuminate\Mail\Mailables\Attachment::fromData(fn () => \App\Support\PaymentReceipt::content($payment), \App\Support\PaymentReceipt::filename($payment))->withMime('application/pdf')]
+            : [];
     }
 }

@@ -5,8 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class EventParticipant extends Model
+class EventParticipant extends Model implements \App\Contracts\Payable
 {
     use HasFactory;
 
@@ -47,7 +48,56 @@ class EventParticipant extends Model
         'mobile_money' => 'Mobile Money',
         'card' => 'Carte bancaire',
         'manual' => 'Manuel (caisse / virement)',
+        'cash' => 'Espèces (guichet)',
+        'bank' => 'Virement / dépôt bancaire',
     ];
+
+    // --- Journal des transactions (App\Contracts\Payable) ---
+
+    public function payments(): MorphMany
+    {
+        return $this->morphMany(Payment::class, 'payable');
+    }
+
+    public function paymentLabel(): string
+    {
+        return 'Inscription « ' . ($this->event?->title ?? 'événement') . ' » · ' . $this->reference;
+    }
+
+    public function payerName(): string
+    {
+        return $this->fullName();
+    }
+
+    public function payerEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function onPaymentSucceeded(Payment $payment): void
+    {
+        if ($this->payment_status === 'paid') {
+            return;
+        }
+
+        $this->update([
+            'payment_status' => 'paid',
+            'payment_method' => $payment->method,
+            'order_number' => $payment->order_number ?? $this->order_number,
+            'amount_paid' => $payment->amount,
+            'paid_at' => $payment->paid_at ?? now(),
+            'status' => $this->status === 'cancelled' ? 'registered' : $this->status,
+        ]);
+
+        app(\App\Services\EventPaymentService::class)->sendConfirmation($this);
+    }
+
+    public function onPaymentFailed(Payment $payment): void
+    {
+        if ($this->payment_status !== 'paid') {
+            $this->update(['payment_status' => 'failed']);
+        }
+    }
 
     /** Inscription confirmée : gratuite ou payée, et non annulée. */
     public function scopeConfirmed($query)

@@ -62,9 +62,9 @@ class PublicationResource extends Resource
                         ->unique(Publication::class, 'slug', ignoreRecord: true)
                         ->notRegex('/publication/')
                         ->validationMessages(['not_regex' => 'Le slug ne doit pas contenir « publication » : l\'hébergeur bloque les adresses qui contiennent ce mot.']),
-                    Forms\Components\Select::make('type')
+                    \App\Filament\Support\LookupField::select('type', 'publication_type')
                         ->label('Type')
-                        ->options(Publication::TYPES)
+                        
                         ->default('article')
                         ->required(),
                     Forms\Components\TextInput::make('author')
@@ -162,7 +162,7 @@ class PublicationResource extends Resource
                 Tables\Columns\TextColumn::make('type')
                     ->label('Type')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => Publication::TYPES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('publication_type', $state, $state)),
                 Tables\Columns\TextColumn::make('published_at')->label('Parution')->date('Y')->sortable(),
                 Tables\Columns\TextColumn::make('status')
                     ->label('Statut')
@@ -173,7 +173,7 @@ class PublicationResource extends Resource
                 Tables\Columns\TextColumn::make('downloads_count')->label('Téléchargements')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('type')->label('Type')->options(Publication::TYPES),
+                \App\Filament\Support\LookupField::filter('type', 'publication_type')->label('Type'),
                 Tables\Filters\SelectFilter::make('department_id')->label('Filière')->relationship('department', 'name'),
                 Tables\Filters\SelectFilter::make('status')->label('Statut')->options(Publication::statuses()),
             ])

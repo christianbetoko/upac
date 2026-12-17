@@ -3,6 +3,9 @@
 namespace App\Mail;
 
 use App\Models\Admission;
+use App\Models\Payment;
+use App\Support\PaymentReceipt;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -14,7 +17,7 @@ class AdmissionPaymentMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Admission $admission)
+    public function __construct(public Admission $admission, public ?Payment $payment = null)
     {
     }
 
@@ -26,5 +29,16 @@ class AdmissionPaymentMail extends Mailable
     public function content(): Content
     {
         return new Content(view: 'emails.admission-payment');
+    }
+
+    public function attachments(): array
+    {
+        if (! $this->payment) {
+            return [];
+        }
+
+        return [
+            Attachment::fromData(fn () => PaymentReceipt::content($this->payment), PaymentReceipt::filename($this->payment))->withMime('application/pdf'),
+        ];
     }
 }

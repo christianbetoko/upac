@@ -13,3 +13,8 @@ Artisan::command('inspire', function () {
 \Illuminate\Support\Facades\Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')
     ->everyFiveMinutes()
     ->withoutOverlapping();
+
+// Paiements FlexPay : revérifie les transactions en attente si le webhook n'est pas arrivé.
+\Illuminate\Support\Facades\Schedule::command('payments:sync')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();

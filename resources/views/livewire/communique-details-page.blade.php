@@ -64,7 +64,7 @@
                         @endif
 
                         @if($communique->content)
-                            <div class="upac-prose">{!! $communique->content !!}</div>
+                            <div class="upac-prose">{!! \App\Support\SafeHtml::clean($communique->content) !!}</div>
                         @endif
 
                         @if($communique->signatory)

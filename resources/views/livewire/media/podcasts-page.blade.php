@@ -9,7 +9,7 @@
         :crumbs="['Médias', 'Podcasts & interviews']">
         @if($total)
             <div class="upac-hero-stats">
-                @foreach(\App\Models\Podcast::TYPES as $key => $label)
+                @foreach(\App\Models\LookupOption::options('podcast_type') as $key => $label)
                     @if($counts->get($key))<span><i class="{{ $key === 'podcast' ? 'ri-headphone-line' : 'ri-mic-2-line' }}"></i><strong>{{ $counts->get($key) }}</strong> {{ \Illuminate\Support\Str::lower($label) }}{{ $counts->get($key) > 1 ? 's' : '' }}</span>@endif
                 @endforeach
             </div>
@@ -47,7 +47,7 @@
                     @if($counts->count() > 1)
                         <div class="upac-list-chips" role="tablist" aria-label="Formats">
                             <button type="button" wire:click="setType('')" class="{{ $type === '' ? 'is-active' : '' }}">Tous</button>
-                            @foreach(\App\Models\Podcast::TYPES as $key => $label)
+                            @foreach(\App\Models\LookupOption::options('podcast_type') as $key => $label)
                                 @if($counts->get($key))<button type="button" wire:click="setType('{{ $key }}')" class="{{ $type === $key ? 'is-active' : '' }}">{{ $label }}s</button>@endif
                             @endforeach
                         </div>

@@ -18,12 +18,6 @@ protected $casts = [
         'status' => 'boolean',
         'sort' => 'integer',
     ];
-    public const ROLES = [
-        'keynote' => 'Orateur principal',
-        'panelist' => 'Panéliste',
-        'moderator' => 'Modérateur',
-        'guest' => 'Invité',
-    ];
 
     public function event()
     {

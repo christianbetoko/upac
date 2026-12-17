@@ -154,16 +154,16 @@ class EventResource extends Resource
                                 ->live()
                                 ->columnSpan(2),
 
-                            Forms\Components\Select::make('role')
+                            \App\Filament\Support\LookupField::select('role', 'speaker_role')
                                 ->label('Rôle')
-                                ->options(EventSpeakerRelation::ROLES)
+                                
                                 ->default('guest')
                                 ->required()
                                 ->native(false),
                         ])
                         ->columns(3)
                         ->itemLabel(fn (array $state): ?string => filled($state['speaker_id'] ?? null)
-                            ? (EventSpeaker::find($state['speaker_id'])?->name . ' · ' . (EventSpeakerRelation::ROLES[$state['role'] ?? 'guest'] ?? ''))
+                            ? (EventSpeaker::find($state['speaker_id'])?->name . ' · ' . \App\Models\LookupOption::label('speaker_role', $state['role'] ?? 'guest', ''))
                             : 'Nouvel intervenant')
                         ->addActionLabel('Ajouter un intervenant')
                         ->defaultItems(0)
@@ -226,13 +226,9 @@ class EventResource extends Resource
                         ->step('0.01')
                         ->placeholder('Gratuit'),
 
-                    Forms\Components\Select::make('money')
+                    \App\Filament\Support\LookupField::select('money', 'event_currency')
                         ->label('Devise')
-                        ->options([
-                            'USD' => 'USD ($)',
-                            'CDF' => 'CDF (FC)',
-                            'EUR' => 'EUR (€)',
-                        ])
+                        ->helperText('Le paiement en ligne FlexPay accepte USD et CDF.')
                         ->default('USD')
                         ->required(),
 

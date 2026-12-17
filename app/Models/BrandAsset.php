@@ -10,14 +10,6 @@ use Illuminate\Support\Str;
 /** Ressource de marque téléchargeable (logo, charte graphique, modèle de document...). */
 class BrandAsset extends Model
 {
-    public const CATEGORIES = [
-        'logo' => 'Logos',
-        'charte' => 'Charte graphique',
-        'modele' => 'Modèles de documents',
-        'presentation' => 'Présentations',
-        'photo' => 'Photos officielles',
-        'autre' => 'Autres ressources',
-    ];
 
     protected $fillable = [
         'title', 'description', 'category', 'file', 'file_name', 'preview', 'preview_background',
@@ -42,7 +34,7 @@ class BrandAsset extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? ucfirst((string) $this->category);
+        return \App\Models\LookupOption::label('brand_asset_category', $this->category);
     }
 
     public function extension(): string

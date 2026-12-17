@@ -166,8 +166,9 @@
                 wire:model="gender" 
                 class="form-select @error('gender') is-invalid @enderror">
             <option value="">Sélectionner le genre</option>
-            <option value="M">Masculin</option>
-            <option value="F">Féminin</option>
+            @foreach(\App\Models\LookupOption::options('gender') as $value => $label)
+                <option value="{{ $value }}">{{ $label }}</option>
+            @endforeach
         </select>
     </div>
     @error('gender') 
@@ -933,6 +934,8 @@
             .upac-dossier-pay.is-failed .upac-dossier-status > i { color: var(--upac-red); }
             .upac-dossier-status strong { display: block; margin-bottom: 3px; color: var(--admission-ink); font-size: 17px; }
             .upac-dossier-status span { display: block; color: #4d5b6d; font-size: 14px; line-height: 1.55; }
+            .upac-dossier-status .upac-dossier-reason { margin: 4px 0 6px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.7); color: #8a1c1f; font-weight: 600; }
+            .upac-dossier-countdown { display: block; margin-top: 8px; color: var(--admission-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
             .upac-dossier-spinner { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(0,58,101,.15); border-top-color: var(--admission-blue); animation: upac-dossier-spin .9s linear infinite; }
             @keyframes upac-dossier-spin { to { transform: rotate(360deg); } }
             .upac-dossier-form { margin-top: 18px; }

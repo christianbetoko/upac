@@ -121,7 +121,7 @@
                                             </h3>
                                             <div class="upac-faq-answer" id="answer-{{ $faq->id }}" role="region">
                                                 <div>
-                                                    <div class="upac-faq-answer-body">{!! $faq->answer !!}</div>
+                                                    <div class="upac-faq-answer-body">{!! \App\Support\SafeHtml::clean($faq->answer) !!}</div>
                                                     <div class="upac-faq-answer-foot">
                                                         <button type="button" @click="copy({{ $faq->id }})">
                                                             <i :class="copied === '{{ $faq->id }}' ? 'ri-check-line' : 'ri-link'" aria-hidden="true"></i>

@@ -10,12 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ProgramCourse extends Model
 {
-    public const UNIT_TYPES = [
-        'majeure' => 'UE majeures',
-        'mineure' => 'UE mineures',
-        'decouverte' => 'UE de découverte',
-        'stage' => 'Stages & projets',
-    ];
 
     protected $fillable = [
         'program_id', 'semester', 'unit_type', 'code', 'group_title', 'title', 'description',
@@ -42,6 +36,6 @@ class ProgramCourse extends Model
 
     public function unitTypeLabel(): ?string
     {
-        return $this->unit_type ? (self::UNIT_TYPES[$this->unit_type] ?? $this->unit_type) : null;
+        return $this->unit_type ? \App\Models\LookupOption::label('course_unit_type', $this->unit_type) : null;
     }
 }

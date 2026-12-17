@@ -47,9 +47,9 @@ class CoursesRelationManager extends RelationManager
                 ->required()
                 ->native(false),
 
-            Forms\Components\Select::make('unit_type')
+            \App\Filament\Support\LookupField::select('unit_type', 'course_unit_type')
                 ->label('Type d\'unité')
-                ->options(ProgramCourse::UNIT_TYPES)
+                
                 ->placeholder('Aucun')
                 ->native(false),
 
@@ -110,7 +110,7 @@ class CoursesRelationManager extends RelationManager
 
                 Tables\Columns\TextColumn::make('unit_type')
                     ->label('Type')
-                    ->formatStateUsing(fn (?string $state) => ProgramCourse::UNIT_TYPES[$state] ?? $state)
+                    ->formatStateUsing(fn (?string $state) => \App\Models\LookupOption::label('course_unit_type', $state, $state))
                     ->badge()
                     ->color(fn (?string $state) => match ($state) {
                         'majeure' => 'primary',
@@ -134,9 +134,9 @@ class CoursesRelationManager extends RelationManager
                 Tables\Filters\SelectFilter::make('semester')
                     ->label('Semestre')
                     ->options(static::semesterOptions()),
-                Tables\Filters\SelectFilter::make('unit_type')
+                \App\Filament\Support\LookupField::filter('unit_type', 'course_unit_type')
                     ->label('Type d\'unité')
-                    ->options(ProgramCourse::UNIT_TYPES),
+                    ,
             ])
             ->headerActions([
                 CreateAction::make()->label('Ajouter un cours'),

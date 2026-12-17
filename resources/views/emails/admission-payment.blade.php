@@ -16,7 +16,7 @@
         @endif
         <tr><td style="background:#F6F4EE;"><strong>Date</strong></td><td>{{ $admission->paid_at?->format('d/m/Y à H:i') }}</td></tr>
     </table>
-    <p>Votre dossier est désormais complet côté paiement et sera étudié par le Service des Admissions. Conservez cet email comme justificatif.</p>
+    <p>Votre dossier est désormais complet côté paiement et sera étudié par le Service des Admissions. Votre reçu officiel est joint à cet email au format PDF.</p>
     <p>Cordialement,<br>Le Service des Admissions<br>U.PA.C</p>
 </body>
 </html>

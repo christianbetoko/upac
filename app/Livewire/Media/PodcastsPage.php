@@ -32,7 +32,7 @@ class PodcastsPage extends Component
 
     public function setType(string $type): void
     {
-        $this->type = array_key_exists($type, Podcast::TYPES) ? $type : '';
+        $this->type = \App\Models\LookupOption::has('podcast_type', $type) ? $type : '';
         $this->resetPage();
     }
 

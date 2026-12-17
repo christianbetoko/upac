@@ -63,9 +63,9 @@ class MemberResource extends Resource
                             ->placeholder('Ex : Professeur Jean MUKENDI')
                             ->required()
                             ->maxLength(255),
-                        Forms\Components\Select::make('category')
+                        \App\Filament\Support\LookupField::select('category', 'member_category')
                             ->label('Catégorie')
-                            ->options(Member::CATEGORIES)
+                            
                             ->required()
                             ->native(false),
                         Forms\Components\TextInput::make('role')
@@ -145,7 +145,7 @@ class MemberResource extends Resource
                 Tables\Columns\ToggleColumn::make('status')->label('Visible'),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')->label('Catégorie')->options(Member::CATEGORIES),
+                \App\Filament\Support\LookupField::filter('category', 'member_category')->label('Catégorie'),
                 Tables\Filters\TernaryFilter::make('status')->label('Visible'),
             ])
             ->recordActions([
@@ -158,7 +158,7 @@ class MemberResource extends Resource
                         ->label('Changer de catégorie')
                         ->icon('heroicon-o-arrows-right-left')
                         ->schema([
-                            Forms\Components\Select::make('category')->label('Catégorie')->options(Member::CATEGORIES)->required(),
+                            \App\Filament\Support\LookupField::select('category', 'member_category')->label('Catégorie')->required(),
                         ])
                         ->action(fn (Collection $records, array $data) => $records->each->update(['category' => $data['category']]))
                         ->deselectRecordsAfterCompletion(),

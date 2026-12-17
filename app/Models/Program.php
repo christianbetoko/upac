@@ -16,12 +16,6 @@ class Program extends Model
 {
     use HasDocument;
 
-    public const DEGREES = [
-        'licence' => 'Licence',
-        'master' => 'Master',
-        'doctorat' => 'Doctorat',
-        'certificat' => 'Certificat',
-    ];
 
     protected $fillable = [
         'department_id', 'name', 'short_name', 'slug', 'degree', 'mention', 'diploma',
@@ -57,7 +51,7 @@ class Program extends Model
 
     public function degreeLabel(): string
     {
-        return self::DEGREES[$this->degree] ?? ucfirst((string) $this->degree);
+        return \App\Models\LookupOption::label('program_degree', $this->degree);
     }
 
     /** Libellé court : « Licence », « Master »... */

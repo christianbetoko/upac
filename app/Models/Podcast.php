@@ -13,10 +13,6 @@ class Podcast extends Model
 {
     use Publishable;
 
-    public const TYPES = [
-        'podcast' => 'Podcast',
-        'interview' => 'Interview',
-    ];
 
     protected $fillable = [
         'user_id', 'title', 'slug', 'type', 'episode_number', 'guest_name', 'guest_role', 'guest_photo',
@@ -38,7 +34,7 @@ class Podcast extends Model
 
     public function typeLabel(): string
     {
-        return self::TYPES[$this->type] ?? ucfirst((string) $this->type);
+        return \App\Models\LookupOption::label('podcast_type', $this->type);
     }
 
     public function coverUrl(): ?string

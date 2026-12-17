@@ -107,7 +107,7 @@
                 </div>
 
                 @forelse($others as $category => $items)
-                    <h3 class="upac-br-cat">{{ \App\Models\BrandAsset::CATEGORIES[$category] ?? $category }}</h3>
+                    <h3 class="upac-br-cat">{{ \App\Models\LookupOption::label('brand_asset_category', $category) }}</h3>
                     <div class="upac-br-assets">
                         @foreach($items as $asset)
                             @include('livewire.media.partials.brand-asset', ['asset' => $asset])

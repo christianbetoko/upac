@@ -14,15 +14,6 @@ class Publication extends Model
 {
     use HasFactory, Publishable;
 
-    public const TYPES = [
-        'article' => 'Article scientifique',
-        'revue' => 'Numéro de revue',
-        'ouvrage' => 'Ouvrage',
-        'chapitre' => "Chapitre d'ouvrage",
-        'actes' => 'Actes de colloque',
-        'rapport' => "Rapport d'étude",
-        'these' => 'Thèse & mémoire',
-    ];
 
     public const TYPE_ICONS = [
         'article' => 'ri-article-line',
@@ -59,7 +50,7 @@ class Publication extends Model
 
     public function typeLabel(): string
     {
-        return self::TYPES[$this->type] ?? ucfirst((string) $this->type);
+        return \App\Models\LookupOption::label('publication_type', $this->type);
     }
 
     public function typeIcon(): string

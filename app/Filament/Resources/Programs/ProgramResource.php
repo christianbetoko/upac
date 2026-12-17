@@ -55,9 +55,9 @@ class ProgramResource extends Resource
                                         ->preload()
                                         ->required(),
 
-                                    Forms\Components\Select::make('degree')
+                                    \App\Filament\Support\LookupField::select('degree', 'program_degree')
                                         ->label('Type de diplôme')
-                                        ->options(Program::DEGREES)
+                                        
                                         ->default('licence')
                                         ->required()
                                         ->native(false),
@@ -237,7 +237,7 @@ class ProgramResource extends Resource
 
                 Tables\Columns\TextColumn::make('degree')
                     ->label('Diplôme')
-                    ->formatStateUsing(fn (string $state) => Program::DEGREES[$state] ?? $state)
+                    ->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('program_degree', $state, $state))
                     ->badge()
                     ->color('info'),
 
@@ -265,9 +265,9 @@ class ProgramResource extends Resource
                     ->relationship('department', 'name')
                     ->preload(),
 
-                Tables\Filters\SelectFilter::make('degree')
+                \App\Filament\Support\LookupField::filter('degree', 'program_degree')
                     ->label('Diplôme')
-                    ->options(Program::DEGREES),
+                    ,
             ])
             ->recordActions([
                 Action::make('voir')

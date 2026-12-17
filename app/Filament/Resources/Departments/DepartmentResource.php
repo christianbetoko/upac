@@ -186,9 +186,9 @@ class DepartmentResource extends Resource
                                         ->required()
                                         ->columnSpan(1),
                                     \Filament\Schemas\Components\Group::make([
-                                        Forms\Components\Select::make('context')
+                                        \App\Filament\Support\LookupField::select('context', 'department_photo_context')
                                             ->label('Où l\'afficher ?')
-                                            ->options(Department::PHOTO_CONTEXTS)
+                                            
                                             ->default('vie')
                                             ->native(false)
                                             ->required(),
@@ -204,7 +204,7 @@ class DepartmentResource extends Resource
                                 ->collapsible()
                                 ->defaultItems(0)
                                 ->addActionLabel('Ajouter une photo')
-                                ->itemLabel(fn (array $state) => ($state['caption'] ?? null) ?: (Department::PHOTO_CONTEXTS[$state['context'] ?? ''] ?? 'Photo')),
+                                ->itemLabel(fn (array $state) => ($state['caption'] ?? null) ?: \App\Models\LookupOption::label('department_photo_context', $state['context'] ?? null, 'Photo')),
                         ]),
 
                     Tab::make('Admission & contact')

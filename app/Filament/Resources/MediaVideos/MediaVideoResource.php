@@ -80,9 +80,9 @@ class MediaVideoResource extends Resource
                         ->required()
                         ->maxLength(191)
                         ->unique(MediaVideo::class, 'slug', ignoreRecord: true),
-                    Forms\Components\Select::make('category')
+                    \App\Filament\Support\LookupField::select('category', 'video_category')
                         ->label('Catégorie')
-                        ->options(MediaVideo::CATEGORIES)
+                        
                         ->default('campus')
                         ->required(),
                     Forms\Components\TextInput::make('duration')
@@ -151,7 +151,7 @@ class MediaVideoResource extends Resource
                 Tables\Columns\TextColumn::make('views_count')->label('Lectures')->sortable()->toggleable(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')->label('Catégorie')->options(MediaVideo::CATEGORIES),
+                \App\Filament\Support\LookupField::filter('category', 'video_category')->label('Catégorie'),
                 Tables\Filters\SelectFilter::make('status')->label('Statut')->options(MediaVideo::statuses()),
             ])
             ->recordActions([

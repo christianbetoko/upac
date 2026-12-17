@@ -60,9 +60,9 @@ class MediaAlbumResource extends Resource
                         ->required()
                         ->maxLength(191)
                         ->unique(MediaAlbum::class, 'slug', ignoreRecord: true),
-                    Forms\Components\Select::make('category')
+                    \App\Filament\Support\LookupField::select('category', 'album_category')
                         ->label('Catégorie')
-                        ->options(MediaAlbum::CATEGORIES)
+                        
                         ->default('campus')
                         ->required(),
                     Forms\Components\DatePicker::make('event_date')
@@ -191,7 +191,7 @@ class MediaAlbumResource extends Resource
                     ->toggleable(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')->label('Catégorie')->options(MediaAlbum::CATEGORIES),
+                \App\Filament\Support\LookupField::filter('category', 'album_category')->label('Catégorie'),
                 Tables\Filters\SelectFilter::make('status')->label('Statut')->options(MediaAlbum::statuses()),
             ])
             ->recordActions([

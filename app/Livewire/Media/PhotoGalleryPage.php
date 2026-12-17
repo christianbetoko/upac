@@ -33,7 +33,7 @@ class PhotoGalleryPage extends Component
 
     public function setCategory(string $category): void
     {
-        $this->category = array_key_exists($category, MediaAlbum::CATEGORIES) ? $category : '';
+        $this->category = \App\Models\LookupOption::has('album_category', $category) ? $category : '';
         $this->resetPage();
     }
 
@@ -61,7 +61,7 @@ class PhotoGalleryPage extends Component
 
         $published = MediaAlbum::published()->whereHas('photos');
         $categories = (clone $published)->select('category')->distinct()->pluck('category')
-            ->mapWithKeys(fn ($key) => [$key => MediaAlbum::CATEGORIES[$key] ?? $key]);
+            ->mapWithKeys(fn ($key) => [$key => \App\Models\LookupOption::label('album_category', $key)]);
         $totalAlbums = (clone $published)->count();
         $totalPhotos = MediaAlbumPhoto::whereIn('media_album_id', (clone $published)->select('id'))->count();
 

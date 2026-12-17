@@ -14,13 +14,6 @@ class Department extends Model
 {
     use HasFactory;
 
-    /** Sections de la page publique où une photo peut s'afficher. */
-    public const PHOTO_CONTEXTS = [
-        'presentation' => 'Présentation de la filière',
-        'pratique' => 'Cours, labos & travaux pratiques',
-        'debouches' => 'Stages, débouchés & carrières',
-        'vie' => 'Vie de la filière (galerie)',
-    ];
 
     protected $fillable = [
         'name', 'faculty_id', 'icon', 'image', 'slug', 'description', 'status',
@@ -81,7 +74,7 @@ class Department extends Model
             ->map(fn ($item) => [
                 'url' => asset('storage/' . $item['image']),
                 'caption' => filled($item['caption'] ?? null) ? $item['caption'] : null,
-                'context' => array_key_exists($item['context'] ?? '', self::PHOTO_CONTEXTS) ? $item['context'] : 'vie',
+                'context' => \App\Models\LookupOption::has('department_photo_context', $item['context'] ?? null) ? $item['context'] : 'vie',
             ])
             ->when($context, fn ($photos) => $photos->where('context', $context))
             ->values();

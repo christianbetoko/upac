@@ -1,0 +1,4 @@
+# Sécurité : aucun script ne doit s'exécuter depuis les fichiers envoyés (servis via public/storage).
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

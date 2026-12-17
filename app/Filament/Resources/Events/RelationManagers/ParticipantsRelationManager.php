@@ -202,6 +202,26 @@ class ParticipantsRelationManager extends RelationManager
                             })
                             ->send();
                     }),
+                Action::make('cashPayment')
+                    ->label('Encaisser au guichet')
+                    ->icon('heroicon-o-banknotes')
+                    ->color('success')
+                    ->visible(fn (EventParticipant $record) => ! $this->getOwnerRecord()->isFree() && $record->payment_status !== 'paid')
+                    ->requiresConfirmation()
+                    ->modalHeading('Enregistrer le paiement de cette inscription ?')
+                    ->modalDescription(fn () => 'Montant : ' . $this->getOwnerRecord()->priceLabel() . '. La transaction sera ajoutée au journal Finance et le participant recevra sa confirmation avec le reçu PDF.')
+                    ->schema([
+                        Forms\Components\Select::make('method')
+                            ->label('Moyen de paiement')
+                            ->options(['cash' => 'Espèces (guichet)', 'bank' => 'Virement / dépôt bancaire'])
+                            ->default('cash')
+                            ->required(),
+                        Forms\Components\TextInput::make('notes')->label('N° de bordereau / remarque')->maxLength(255),
+                    ])
+                    ->action(function (EventParticipant $record, array $data) {
+                        app(EventPaymentService::class)->markPaid($record, $data['method'] ?? 'cash', $data['notes'] ?? null);
+                        Notification::make()->title('Paiement enregistré, confirmation envoyée.')->success()->send();
+                    }),
                 Action::make('resendConfirmation')
                     ->label('Renvoyer la confirmation')
                     ->icon('heroicon-o-envelope')

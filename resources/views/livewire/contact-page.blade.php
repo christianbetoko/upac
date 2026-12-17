@@ -69,6 +69,7 @@
                                 <p class="upac-ct-sub">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 
                                 <form wire:submit.prevent="envoyer" novalidate>
+                                    <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label for="website">Ne pas remplir</label><input id="website" type="text" wire:model="website" tabindex="-1" autocomplete="off"></div>
                                     <div class="upac-ct-grid">
                                         <div class="upac-ct-field @error('first_name') has-error @enderror">
                                             <label for="first_name">Prénom *</label>

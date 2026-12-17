@@ -21,7 +21,7 @@ use Livewire\Attributes\Locked;
 #[Title('Admission - U.PA.C')]
 class AdmissionPage extends Component
 {
-    use \App\Livewire\Concerns\WithUpacAlerts;
+    use \App\Livewire\Concerns\WithUpacAlerts, \App\Livewire\Concerns\ThrottlesSubmissions;
     use WithFileUploads;
 
     // --- Envoi du dossier et paiement des frais d'inscription ---
@@ -58,7 +58,7 @@ class AdmissionPage extends Component
     #[Validate('nullable|string|max:255')]
     public $middle_name;
 
-    #[Validate('required|string|max:50')] // M ou F
+    /** Valeurs possibles gérées dans le backoffice (Listes de référence › Genres). */
     public $gender;
 
     #[Validate('required|email|max:255')]
@@ -153,7 +153,8 @@ class AdmissionPage extends Component
         }
 
         $this->dossierCode = $admission->code;
-        $this->payment_phone = $admission->payment_phone ?: $admission->phone;
+        // Le numéro n'est pas pré-rempli : quiconque possède le lien du dossier le verrait.
+        $this->payment_phone = '';
         $retour = request()->query('retour');
 
         if ($retour === 'cancel') {
@@ -164,13 +165,15 @@ class AdmissionPage extends Component
 
         $status = app(AdmissionPaymentService::class)->sync($admission);
 
-        if ($retour && $status === 'pending' && $admission->order_number) {
-            // Paiement accepté par la banque mais pas encore confirmé par FlexPay : on continue de vérifier
+        if ($status === 'pending') {
+            // Une demande est en cours chez FlexPay : on continue de vérifier automatiquement
             $this->waitingPayment = true;
         } elseif ($retour && $status === 'paid') {
-            $this->alertSuccess('Paiement confirmé !', null, 'Les frais d\'inscription de votre dossier <b>' . e($admission->code) . '</b> sont réglés. Un reçu vous a été envoyé par email.');
-        } elseif ($retour === 'decline' || $status === 'failed') {
-            $this->livewireAlert()->title('Le paiement a échoué.')->text('Réessayez ou choisissez un autre moyen de paiement.')->error()->show();
+            $this->alertSuccess('Paiement confirmé !', null, 'Les frais d\'inscription de votre dossier <b>' . e($admission->code) . '</b> sont réglés. Votre reçu vous a été envoyé par email.');
+        } elseif ($retour && $status === 'review') {
+            $this->alertWarning('Paiement reçu, vérification en cours', 'Le service Finance contrôle votre paiement. Vous recevrez votre reçu par email.');
+        } elseif ($retour === 'decline' || ($retour && in_array($status, ['failed', 'expired'], true))) {
+            $this->alertError('Le paiement n\'a pas abouti', ($this->lastPayment?->failure_reason ?: 'La banque a refusé la transaction.') . ' Réessayez ou choisissez un autre moyen de paiement.');
         }
     }
 
@@ -180,9 +183,35 @@ class AdmissionPage extends Component
         return $this->dossierCode ? Admission::with(['department', 'level'])->where('code', $this->dossierCode)->first() : null;
     }
 
+    /** Dernière tentative de paiement du dossier (motif d'échec, reçu…). */
+    #[Computed()]
+    public function lastPayment(): ?\App\Models\Payment
+    {
+        return $this->dossier?->payments()->latest('id')->first();
+    }
+
+    #[Computed()]
+    public function receiptUrl(): ?string
+    {
+        return $this->dossier?->payments()->paid()->latest('id')->first()?->receiptUrl();
+    }
+
+    public function getRemainingSecondsProperty(): int
+    {
+        return max(0, (self::MAX_POLLS - $this->pollCount) * 10);
+    }
+
     public function getWaitingExpiredProperty(): bool
     {
         return $this->pollCount >= self::MAX_POLLS;
+    }
+
+    /** Règles dynamiques (complètent les attributs #[Validate]) : listes gérées dans le backoffice. */
+    protected function rules(): array
+    {
+        return [
+            'gender' => ['required', \Illuminate\Validation\Rule::in(array_keys(\App\Models\LookupOption::options('gender')))],
+        ];
     }
 
     /** Messages de validation en français (la langue de l'application est l'anglais). */
@@ -265,9 +294,14 @@ class AdmissionPage extends Component
             $this->validate($this->paymentRules(), $this->paymentMessages());
         }
 
+        if ($this->tooManySubmissions('admission', 3, 3600)) {
+            return;
+        }
+
         // 2. Traitement des fichiers (Uploads)
-        $store = fn ($file, string $dir) => $file ? $file->store($dir, 'public') : null;
-        $photoPath = $store($this->photo, 'admissions/photos');
+        // Photo : disque public (carte d'admission, backoffice). Pièces justificatives : disque PRIVÉ, jamais servies sur le web.
+        $store = fn ($file, string $dir) => $file ? $file->store($dir, 'local') : null;
+        $photoPath = $this->photo ? $this->photo->store('admissions/photos', 'public') : null;
         $schoolFilePath = $store($this->school_file, 'admissions/documents_scolaires');
         $universityFilePath = $store($this->university_file, 'admissions/documents_universitaires');
         $nationalIdPath = $store($this->national_id, 'admissions/documents_personnels');
@@ -357,7 +391,7 @@ class AdmissionPage extends Component
 
     protected function handlePaymentResult(array $result)
     {
-        unset($this->dossier);
+        unset($this->dossier, $this->lastPayment, $this->receiptUrl);
 
         if ($result['type'] === 'redirect') {
             return redirect()->away($result['url']);
@@ -366,15 +400,12 @@ class AdmissionPage extends Component
         if ($result['type'] === 'push') {
             $this->waitingPayment = true;
             $this->pollCount = 0;
-            $this->alertInfo('Validez le paiement sur votre téléphone', null, 'Une demande de <b>' . e(\App\Models\Admission::feeLabel()) . '</b> vient d\'être envoyée sur votre numéro Mobile Money. Saisissez votre code PIN : cette page se mettra à jour toute seule.');
+            $this->alertInfo('Validez le paiement sur votre téléphone', null, 'Une demande de <b>' . e(\App\Models\Admission::feeLabel()) . '</b> vient d\'être envoyée au <b>' . e($result['payment']->maskedPhone()) . '</b>. Saisissez votre code PIN : cette page se mettra à jour toute seule.');
 
             return;
         }
 
-        $this->livewireAlert()->title('Le paiement n\'a pas abouti.')
-            ->text($result['message'] ?? 'Réessayez dans un instant.')
-            ->error()
-            ->show();
+        $this->alertError('Le paiement n\'a pas abouti', $result['message'] ?? 'Réessayez dans un instant.');
     }
 
     /** Appelée toutes les 10 s pendant l'attente de validation Mobile Money. */
@@ -389,14 +420,17 @@ class AdmissionPage extends Component
 
         $this->pollCount++;
         $status = $payments->sync($admission);
-        unset($this->dossier);
+        unset($this->dossier, $this->lastPayment, $this->receiptUrl);
 
         if ($status === 'paid') {
             $this->waitingPayment = false;
             $this->alertSuccess('Paiement confirmé !', null, 'Merci ! Les frais d\'inscription du dossier <b>' . e($admission->code) . '</b> sont réglés. Votre reçu arrive par email.');
-        } elseif ($status === 'failed') {
+        } elseif (in_array($status, ['failed', 'expired'], true)) {
             $this->waitingPayment = false;
-            $this->livewireAlert()->title('Le paiement a échoué ou a été refusé.')->text('Vous pouvez réessayer.')->error()->show();
+            $this->alertError($status === 'expired' ? 'Délai de validation dépassé' : 'Le paiement n\'a pas abouti', ($this->lastPayment?->failure_reason ?: 'Aucun montant n\'a été débité.') . ' Vous pouvez réessayer.');
+        } elseif ($status === 'review') {
+            $this->waitingPayment = false;
+            $this->alertWarning('Paiement reçu, vérification en cours', 'Le service Finance contrôle votre paiement. Vous recevrez votre reçu par email.');
         }
     }
 

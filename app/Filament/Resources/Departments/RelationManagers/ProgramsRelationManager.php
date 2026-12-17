@@ -26,7 +26,7 @@ class ProgramsRelationManager extends RelationManager
             ->defaultSort('sort')
             ->columns([
                 Tables\Columns\TextColumn::make('name')->label('Parcours')->description(fn (Program $record) => $record->mention)->wrap(),
-                Tables\Columns\TextColumn::make('degree')->label('Diplôme')->formatStateUsing(fn (string $state) => Program::DEGREES[$state] ?? $state)->badge(),
+                Tables\Columns\TextColumn::make('degree')->label('Diplôme')->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('program_degree', $state, $state))->badge(),
                 Tables\Columns\TextColumn::make('duration_years')->label('Durée')->suffix(' an(s)'),
                 Tables\Columns\TextColumn::make('courses_count')->label('Cours')->counts('courses')->badge(),
                 Tables\Columns\IconColumn::make('status')->label('Visible')->boolean(),

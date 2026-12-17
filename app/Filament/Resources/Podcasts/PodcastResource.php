@@ -53,9 +53,9 @@ class PodcastResource extends Resource
                         ->required()
                         ->maxLength(191)
                         ->unique(Podcast::class, 'slug', ignoreRecord: true),
-                    Forms\Components\Select::make('type')
+                    \App\Filament\Support\LookupField::select('type', 'podcast_type')
                         ->label('Type')
-                        ->options(Podcast::TYPES)
+                        
                         ->default('podcast')
                         ->required()
                         ->live(),
@@ -170,7 +170,7 @@ class PodcastResource extends Resource
                 Tables\Columns\TextColumn::make('type')
                     ->label('Type')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => Podcast::TYPES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('podcast_type', $state, $state)),
                 Tables\Columns\TextColumn::make('published_at')->label('Publié le')->date('d/m/Y')->sortable(),
                 Tables\Columns\IconColumn::make('is_featured')->label('À la une')->boolean(),
                 Tables\Columns\TextColumn::make('status')
@@ -181,7 +181,7 @@ class PodcastResource extends Resource
                 Tables\Columns\TextColumn::make('plays_count')->label('Écoutes')->sortable()->toggleable(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('type')->label('Type')->options(Podcast::TYPES),
+                \App\Filament\Support\LookupField::filter('type', 'podcast_type')->label('Type'),
                 Tables\Filters\SelectFilter::make('status')->label('Statut')->options(Podcast::statuses()),
             ])
             ->recordActions([

@@ -36,7 +36,7 @@ class VideoGalleryPage extends Component
 
     public function setCategory(string $category): void
     {
-        $this->category = array_key_exists($category, MediaVideo::CATEGORIES) ? $category : '';
+        $this->category = \App\Models\LookupOption::has('video_category', $category) ? $category : '';
         $this->resetPage();
     }
 
@@ -88,7 +88,7 @@ class VideoGalleryPage extends Component
             ->paginate(9);
 
         $categories = MediaVideo::published()->select('category')->distinct()->pluck('category')
-            ->mapWithKeys(fn ($key) => [$key => MediaVideo::CATEGORIES[$key] ?? $key]);
+            ->mapWithKeys(fn ($key) => [$key => \App\Models\LookupOption::label('video_category', $key)]);
         $total = MediaVideo::published()->count();
         $deepLink = $this->open !== '' ? MediaVideo::published()->where('slug', $this->open)->first() : null;
 

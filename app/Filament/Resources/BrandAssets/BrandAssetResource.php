@@ -40,9 +40,9 @@ class BrandAssetResource extends Resource
                         ->placeholder('Ex : Logo principal — fond clair')
                         ->required()
                         ->maxLength(255),
-                    Forms\Components\Select::make('category')
+                    \App\Filament\Support\LookupField::select('category', 'brand_asset_category')
                         ->label('Catégorie')
-                        ->options(BrandAsset::CATEGORIES)
+                        
                         ->default('logo')
                         ->required(),
                     Forms\Components\Textarea::make('description')
@@ -112,12 +112,12 @@ class BrandAssetResource extends Resource
                 Tables\Columns\TextColumn::make('category')
                     ->label('Catégorie')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => BrandAsset::CATEGORIES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('brand_asset_category', $state, $state)),
                 Tables\Columns\IconColumn::make('is_active')->label('Visible')->boolean(),
                 Tables\Columns\TextColumn::make('downloads_count')->label('Téléchargements')->sortable(),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')->label('Catégorie')->options(BrandAsset::CATEGORIES),
+                \App\Filament\Support\LookupField::filter('category', 'brand_asset_category')->label('Catégorie'),
             ])
             ->recordActions([
                 EditAction::make(),

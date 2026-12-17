@@ -13,11 +13,6 @@ use Illuminate\Support\Str;
  */
 class Member extends Model
 {
-    public const CATEGORIES = [
-        'direction' => 'Direction & gouvernance',
-        'administration' => 'Personnel administratif',
-        'academique' => 'Corps académique',
-    ];
 
     protected $fillable = [
         'name', 'slug', 'category', 'role', 'department', 'country',
@@ -56,7 +51,7 @@ class Member extends Model
 
     public function categoryLabel(): ?string
     {
-        return static::CATEGORIES[$this->category] ?? null;
+        return \App\Models\LookupOption::label('member_category', $this->category);
     }
 
     public function photoUrl(): ?string

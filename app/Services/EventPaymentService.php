@@ -4,24 +4,60 @@ namespace App\Services;
 
 use App\Mail\EventRegistrationMail;
 use App\Models\EventParticipant;
+use App\Models\Payment;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * Confirmation des inscriptions aux événements (gratuites ou payées via FlexPay).
- * Le statut de paiement n'est jamais accepté tel quel depuis une requête entrante :
- * il est toujours revérifié auprès de FlexPay avec l'orderNumber.
+ * Inscriptions aux événements (gratuites ou payées via FlexPay).
+ * Chaque tentative de paiement est enregistrée dans le journal des transactions (PaymentManager).
  */
 class EventPaymentService
 {
-    public function __construct(protected FlexPayService $flexPay)
+    public function __construct(protected PaymentManager $payments)
     {
     }
 
+    public function isAvailable(): bool
+    {
+        return $this->payments->isAvailable();
+    }
+
+    /** @return array{type: 'push'|'redirect'|'error', payment?: Payment, url?: string, message?: string} */
+    public function start(EventParticipant $participant, string $method, ?string $phone = null): array
+    {
+        $event = $participant->event;
+        $back = route('event-details', $event->slug) . '?ref=' . $participant->reference;
+
+        $result = $this->payments->initiate(
+            $participant,
+            $method,
+            (float) $event->ticket_price,
+            $event->money ?: 'USD',
+            'Inscription - ' . $event->title,
+            $participant->reference,
+            $phone,
+            [
+                'approve' => $back . '&retour=approve',
+                'cancel' => $back . '&retour=cancel',
+                'decline' => $back . '&retour=decline',
+            ],
+        );
+
+        $payment = $result['payment'] ?? null;
+        $participant->update([
+            'payment_method' => $method,
+            'payment_status' => $result['type'] === 'error' ? 'failed' : 'pending',
+            'order_number' => $payment?->order_number ?? $participant->order_number,
+        ]);
+
+        return $result;
+    }
+
     /**
-     * Interroge FlexPay et met à jour l'inscription.
+     * Revérifie les tentatives en cours chez FlexPay et met à jour l'inscription.
      *
-     * @return string 'paid' | 'failed' | 'pending'
+     * @return string 'paid' | 'failed' | 'pending' | 'expired' | 'review'
      */
     public function sync(EventParticipant $participant): string
     {
@@ -29,36 +65,38 @@ class EventPaymentService
             return 'paid';
         }
 
-        if (! $participant->order_number) {
-            return $participant->payment_status === 'failed' ? 'failed' : 'pending';
-        }
+        $status = $this->payments->syncFor($participant);
+        $participant->refresh();
 
-        $status = $this->flexPay->transactionStatus($participant->order_number);
-
-        if ($status === 'paid') {
-            $this->markPaid($participant);
-        } elseif ($status === 'failed') {
-            $participant->update(['payment_status' => 'failed']);
-        }
-
-        return $status;
+        return match ($status) {
+            'paid' => 'paid',
+            'failed', 'cancelled' => 'failed',
+            'expired', 'review' => $status,
+            default => 'pending',
+        };
     }
 
-    public function markPaid(EventParticipant $participant, ?string $method = null): void
+    public function latestPayment(EventParticipant $participant): ?Payment
     {
-        $alreadyPaid = $participant->payment_status === 'paid';
+        return $this->payments->latestFor($participant);
+    }
 
-        $participant->update([
-            'payment_status' => 'paid',
-            'payment_method' => $method ?? $participant->payment_method,
-            'amount_paid' => $participant->amount_paid ?? $participant->event->ticket_price,
-            'paid_at' => $participant->paid_at ?? now(),
-            'status' => $participant->status === 'cancelled' ? 'registered' : $participant->status,
-        ]);
-
-        if (! $alreadyPaid) {
-            $this->sendConfirmation($participant);
+    /** Paiement reçu hors ligne (guichet), saisi dans le backoffice. */
+    public function markPaid(EventParticipant $participant, ?string $method = null, ?string $notes = null): void
+    {
+        if ($participant->payment_status === 'paid') {
+            return;
         }
+
+        $this->payments->recordManual(
+            $participant,
+            $method ?? 'cash',
+            (float) $participant->event->ticket_price,
+            $participant->event->money ?: 'USD',
+            $participant->reference,
+            auth()->user(),
+            $notes,
+        );
     }
 
     public function sendConfirmation(EventParticipant $participant): void

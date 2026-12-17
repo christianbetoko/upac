@@ -65,7 +65,10 @@ Route::get('/{subCategory}/{slug}', SinglePostPage::class)->name('single-post');
 
 
 // Webhook FlexPay (Désactiver la protection CSRF dans bootstrap/app.php pour cette route)
-Route::post('/flexpay/callback', [FlexPayController::class, 'handleCallback'])->name('flexpay.callback');
+Route::post('/flexpay/callback', [FlexPayController::class, 'handleCallback'])->middleware('throttle:120,1')->name('flexpay.callback');
+
+// Reçu PDF d'un paiement confirmé (lien signé : impossible à deviner ou modifier)
+Route::get('/paiements/recu/{payment}', [FlexPayController::class, 'receipt'])->middleware(['signed', 'throttle:30,1'])->name('payments.receipt');
 
 Route::redirect('/evaluation-jour1', 'https://docs.google.com/forms/d/e/1FAIpQLSf2Vblhd6p9rC2_BVKkaOs7BiGWjr_i2YqsDE5Bsx2po1T4Eg/viewform?usp=sharing&ouid=102458774941756093843', 301)->name('evaluation-jour1');
 Route::redirect('/evaluation-jour2', 'https://docs.google.com/forms/d/e/1FAIpQLSfKYPL_VbQgtcuqlpZzT6ORHpToiBpIw5TAJcPkEwpv5HLbCQ/viewform?usp=sharing&ouid=102458774941756093843', 301)->name('evaluation-jour2');

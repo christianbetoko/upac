@@ -13,14 +13,6 @@ class MediaVideo extends Model
 {
     use Publishable;
 
-    public const CATEGORIES = [
-        'campus' => 'Vie du campus',
-        'ceremonies' => 'Cérémonies',
-        'conferences' => 'Conférences & débats',
-        'cours' => 'Cours & tutoriels',
-        'temoignages' => 'Témoignages',
-        'institutionnel' => 'Films institutionnels',
-    ];
 
     protected $fillable = [
         'user_id', 'title', 'slug', 'description', 'url', 'provider', 'video_id', 'thumbnail', 'category',
@@ -51,7 +43,7 @@ class MediaVideo extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? ucfirst((string) $this->category);
+        return \App\Models\LookupOption::label('video_category', $this->category);
     }
 
     public function embedUrl(bool $autoplay = true): ?string

@@ -73,9 +73,9 @@ class CommuniqueResource extends Resource
                         ->placeholder('Ex : N°012/UPAC/SGA/2026')
                         ->maxLength(255),
 
-                    Forms\Components\Select::make('category')
+                    \App\Filament\Support\LookupField::select('category', 'communique_category')
                         ->label('Catégorie')
-                        ->options(Communique::CATEGORIES)
+                        
                         ->default('administratif')
                         ->required(),
 
@@ -157,7 +157,7 @@ class CommuniqueResource extends Resource
                 Tables\Columns\TextColumn::make('category')
                     ->label('Catégorie')
                     ->badge()
-                    ->formatStateUsing(fn (string $state) => Communique::CATEGORIES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => \App\Models\LookupOption::label('communique_category', $state, $state)),
 
                 Tables\Columns\TextColumn::make('published_at')
                     ->label('Publié le')
@@ -196,9 +196,9 @@ class CommuniqueResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                Tables\Filters\SelectFilter::make('category')
+                \App\Filament\Support\LookupField::filter('category', 'communique_category')
                     ->label('Catégorie')
-                    ->options(Communique::CATEGORIES),
+                    ,
                 Tables\Filters\SelectFilter::make('status')
                     ->label('Statut')
                     ->options(Communique::STATUSES),

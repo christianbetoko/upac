@@ -9,7 +9,7 @@ use Livewire\Attributes\Title;
 #[Title('Contact - U.PA.C')]
 class ContactPage extends Component
 {
-    use \App\Livewire\Concerns\WithUpacAlerts;
+    use \App\Livewire\Concerns\WithUpacAlerts, \App\Livewire\Concerns\ThrottlesSubmissions;
 
      #[Validate('required|string|max:255')]
     public $first_name;
@@ -46,9 +46,21 @@ class ContactPage extends Component
         $this->sent = false;
     }
 
+    /** Champ piège invisible : un humain ne le remplit jamais, un robot si. */
+    public string $website = '';
+
     public function envoyer(){
-        
+        if ($this->website !== '') {
+            $this->reset(['first_name', 'last_name', 'email', 'message', 'terms', 'website']);
+
+            return;
+        }
+
         $this->validate();
+
+        if ($this->tooManySubmissions('contact', 5, 600)) {
+            return;
+        }
         // Enregistrer le message dans la base de données
      $message =   \App\Models\ContactMessage::create([
             'first_name' => $this->first_name,

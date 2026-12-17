@@ -13,14 +13,6 @@ class MediaAlbum extends Model
 {
     use Publishable;
 
-    public const CATEGORIES = [
-        'campus' => 'Vie du campus',
-        'ceremonies' => 'Cérémonies & collations',
-        'evenements' => 'Événements & conférences',
-        'academique' => 'Vie académique',
-        'sport_culture' => 'Sport & culture',
-        'partenariats' => 'Visites & partenariats',
-    ];
 
     protected $fillable = [
         'user_id', 'title', 'slug', 'description', 'cover', 'category', 'event_date', 'location',
@@ -46,7 +38,7 @@ class MediaAlbum extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? ucfirst((string) $this->category);
+        return \App\Models\LookupOption::label('album_category', $this->category);
     }
 
     /** Couverture choisie, sinon la première photo de l'album. */

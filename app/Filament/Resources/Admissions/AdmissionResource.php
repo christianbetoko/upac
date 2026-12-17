@@ -59,12 +59,8 @@ class AdmissionResource extends Resource
                         ->label('Post-nom')
                         ->disabled(),
 
-                    Forms\Components\Select::make('gender')
+                    \App\Filament\Support\LookupField::select('gender', 'gender')
                         ->label('Genre')
-                        ->options([
-                            'M' => 'Masculin',
-                            'F' => 'Féminin',
-                        ])
                         ->disabled(),
 
                     Forms\Components\DatePicker::make('birth_date')
@@ -103,8 +99,11 @@ class AdmissionResource extends Resource
 
                             Forms\Components\FileUpload::make('school_file')
                                 ->label('Pièce jointe (Diplôme/Bulletin)')
-                                ->disk('public')
+                                ->disk('local')
+                                ->visibility('private')
                                 ->directory('admissions/documents_scolaires')
+                                ->downloadable()
+                                ->openable()
                                 ->disabled(),
                         ]),
 
@@ -132,8 +131,43 @@ class AdmissionResource extends Resource
 
                             Forms\Components\FileUpload::make('university_file')
                                 ->label('Dossier Universitaire (Relevé de notes)')
-                                ->disk('public')
+                                ->disk('local')
+                                ->visibility('private')
                                 ->directory('admissions/documents_universitaires')
+                                ->downloadable()
+                                ->openable()
+                                ->disabled(),
+                        ]),
+                ])->columns(1),
+
+            // Pièces personnelles : stockées sur un disque privé, visibles uniquement depuis le backoffice.
+            Section::make('Pièces justificatives')
+                ->schema([
+                    Grid::make(3)
+                        ->schema([
+                            Forms\Components\FileUpload::make('national_id')
+                                ->label('Pièce d\'identité / Passeport')
+                                ->disk('local')
+                                ->visibility('private')
+                                ->directory('admissions/documents_personnels')
+                                ->downloadable()
+                                ->openable()
+                                ->disabled(),
+                            Forms\Components\FileUpload::make('birth_certificate')
+                                ->label('Acte de naissance')
+                                ->disk('local')
+                                ->visibility('private')
+                                ->directory('admissions/documents_personnels')
+                                ->downloadable()
+                                ->openable()
+                                ->disabled(),
+                            Forms\Components\FileUpload::make('good_conduct_certificate')
+                                ->label('Certificat de bonne conduite')
+                                ->disk('local')
+                                ->visibility('private')
+                                ->directory('admissions/documents_personnels')
+                                ->downloadable()
+                                ->openable()
                                 ->disabled(),
                         ]),
                 ])->columns(1),
@@ -294,10 +328,20 @@ Tables\Columns\TextColumn::make('phone')
                     ->visible(fn (Admission $record) => ! $record->isPaid())
                     ->requiresConfirmation()
                     ->modalHeading('Enregistrer le paiement des frais ?')
-                    ->modalDescription(fn () => 'Le dossier sera marqué comme payé (' . Admission::feeLabel() . ') et le candidat recevra un reçu par email.')
-                    ->action(function (Admission $record): void {
-                        app(\App\Services\AdmissionPaymentService::class)->markPaid($record, 'cash');
-                        \Filament\Notifications\Notification::make()->title('Paiement enregistré')->success()->send();
+                    ->modalDescription(fn () => 'Le dossier sera marqué comme payé (' . Admission::feeLabel() . '), la transaction ajoutée au journal Finance et le candidat recevra son reçu PDF par email.')
+                    ->schema([
+                        Forms\Components\Select::make('method')
+                            ->label('Moyen de paiement')
+                            ->options(['cash' => 'Espèces (guichet)', 'bank' => 'Virement / dépôt bancaire'])
+                            ->default('cash')
+                            ->required(),
+                        Forms\Components\TextInput::make('notes')
+                            ->label('N° de bordereau / remarque')
+                            ->maxLength(255),
+                    ])
+                    ->action(function (Admission $record, array $data): void {
+                        app(\App\Services\AdmissionPaymentService::class)->markPaid($record, $data['method'] ?? 'cash', $data['notes'] ?? null);
+                        \Filament\Notifications\Notification::make()->title('Paiement enregistré, reçu envoyé au candidat')->success()->send();
                     }),
               
 

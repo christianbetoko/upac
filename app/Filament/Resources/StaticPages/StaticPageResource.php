@@ -201,9 +201,9 @@ class StaticPageResource extends Resource
                 ->default('category')
                 ->native(false)
                 ->live(),
-            Forms\Components\Select::make('category')
+            \App\Filament\Support\LookupField::select('category', 'member_category')
                 ->label('Catégorie')
-                ->options(Member::CATEGORIES)
+                
                 ->default($defaultCategory)
                 ->native(false)
                 ->required(fn (Get $get) => $get('mode') !== 'selection')

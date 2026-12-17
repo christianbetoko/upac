@@ -39,7 +39,7 @@ class CommuniquePage extends Component
 
     public function setCategory(string $category): void
     {
-        $this->category = array_key_exists($category, Communique::CATEGORIES) ? $category : '';
+        $this->category = \App\Models\LookupOption::has('communique_category', $category) ? $category : '';
         $this->resetPage();
     }
 
@@ -63,7 +63,7 @@ class CommuniquePage extends Component
             ->select('category')
             ->distinct()
             ->pluck('category')
-            ->mapWithKeys(fn ($key) => [$key => Communique::CATEGORIES[$key] ?? $key]);
+            ->mapWithKeys(fn ($key) => [$key => \App\Models\LookupOption::label('communique_category', $key)]);
 
         $total = Communique::published()->count();
         $pinned = Communique::published()->where('is_pinned', true)->count();

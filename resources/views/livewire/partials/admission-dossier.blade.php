@@ -35,6 +35,11 @@
                         <span>Un reçu vous a été envoyé par email. Votre dossier va être étudié par le Service des Admissions.</span>
                     </div>
                 </div>
+                @if($this->receiptUrl)
+                    <div class="upac-dossier-actions">
+                        <a href="{{ $this->receiptUrl }}" target="_blank" rel="noopener" class="upac-dossier-btn"><i class="ri-file-download-line"></i> Télécharger le reçu (PDF)</a>
+                    </div>
+                @endif
             @elseif($waitingPayment)
                 <div class="upac-dossier-status">
                     @if(! $this->waitingExpired)
@@ -43,11 +48,14 @@
                             <strong>{{ $dossier->payment_method === 'card' ? 'Confirmation du paiement en cours…' : 'Validez le paiement sur votre téléphone' }}</strong>
                             <span>
                                 @if($dossier->payment_method === 'mobile_money')
-                                    Une demande de {{ $fee }} a été envoyée au {{ $dossier->payment_phone }}. Saisissez votre code PIN pour confirmer.
+                                    Une demande de {{ $fee }} a été envoyée au {{ \App\Models\Payment::maskPhone($dossier->payment_phone) }}. Saisissez votre code PIN pour confirmer.
                                 @else
                                     Nous attendons la confirmation de FlexPay. Cette page se met à jour toute seule.
                                 @endif
                             </span>
+                            <small class="upac-dossier-countdown" x-data="{ s: {{ $this->remainingSeconds }} }" x-init="setInterval(() => { if (s > 0) s-- }, 1000)" wire:key="cd-{{ $this->pollCount }}">
+                                Vérification automatique : encore <span x-text="Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'"></span>
+                            </small>
                         </div>
                     @else
                         <i class="ri-time-line"></i>
@@ -63,12 +71,24 @@
                     @endif
                     <button type="button" wire:click="stopWaiting" class="upac-dossier-btn is-ghost">Changer de moyen de paiement</button>
                 </div>
-            @else
+            @elseif($this->lastPayment?->status === 'review')
                 <div class="upac-dossier-status">
-                    <i class="{{ $dossier->payment_status === 'failed' ? 'ri-close-circle-line' : 'ri-wallet-3-line' }}"></i>
+                    <i class="ri-search-eye-line"></i>
                     <div>
-                        <strong>{{ $dossier->payment_status === 'failed' ? 'Le paiement n\'a pas abouti' : 'Frais d\'inscription à régler : ' . $fee }}</strong>
-                        <span>Votre dossier sera étudié dès réception des frais. Payez maintenant en ligne, ou plus tard au guichet de l'université avec votre code de dossier.</span>
+                        <strong>Paiement reçu, vérification en cours</strong>
+                        <span>Le service Finance contrôle votre paiement ({{ $this->lastPayment->amountLabel() }}). Vous recevrez votre reçu par email dès validation.</span>
+                    </div>
+                </div>
+            @else
+                @php($failed = in_array($this->lastPayment?->status, ['failed', 'expired'], true) || $dossier->payment_status === 'failed')
+                <div class="upac-dossier-status">
+                    <i class="{{ $failed ? 'ri-close-circle-line' : 'ri-wallet-3-line' }}"></i>
+                    <div>
+                        <strong>{{ $failed ? 'Le paiement n\'a pas abouti' : 'Frais d\'inscription à régler : ' . $fee }}</strong>
+                        @if($failed && $this->lastPayment?->failure_reason)
+                            <span class="upac-dossier-reason"><i class="ri-information-line"></i> {{ $this->lastPayment->failure_reason }}</span>
+                        @endif
+                        <span>{{ $failed ? 'Aucun montant n\'a été débité. ' : '' }}Votre dossier sera étudié dès réception des frais ({{ $fee }}). Payez maintenant en ligne, ou plus tard au guichet de l'université avec votre code de dossier.</span>
                     </div>
                 </div>
                 @if($paymentAvailable)

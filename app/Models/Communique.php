@@ -38,14 +38,6 @@ class Communique extends Model
         'downloads_count' => 'integer',
     ];
 
-    public const CATEGORIES = [
-        'academique' => 'Académique',
-        'administratif' => 'Administratif',
-        'admissions' => 'Admissions & Inscriptions',
-        'examens' => 'Examens & Délibérations',
-        'vie_etudiante' => 'Vie étudiante',
-        'autre' => 'Autre',
-    ];
 
     public const STATUSES = [
         'draft' => 'Brouillon',
@@ -71,7 +63,7 @@ class Communique extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? ucfirst((string) $this->category);
+        return \App\Models\LookupOption::label('communique_category', $this->category);
     }
 
     protected function documentFilePrefix(): string

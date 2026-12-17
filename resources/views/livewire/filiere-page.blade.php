@@ -157,7 +157,7 @@
                     <span class="upac-fil-eyebrow upac-reveal">La filière</span>
                     <h2 class="upac-fil-h2 upac-reveal">Pourquoi choisir cette filière ?</h2>
                     @if($department->content)
-                        <div class="upac-fil-richtext upac-reveal">{!! $department->content !!}</div>
+                        <div class="upac-fil-richtext upac-reveal">{!! \App\Support\SafeHtml::clean($department->content) !!}</div>
                     @endif
                     @if($presentationPhotos->isNotEmpty())
                     <div class="upac-fil-collage upac-reveal {{ $presentationPhotos->count() > 1 ? 'is-duo' : '' }}">
@@ -566,7 +566,7 @@
                 <div class="col-lg-6">
                     <div class="upac-fil-requirement upac-reveal">
                         <h3><span>{{ $program->degreeLabel() }}</span> Qui peut postuler ?</h3>
-                        <div class="upac-fil-richtext">{!! $program->admission_requirements !!}</div>
+                        <div class="upac-fil-richtext">{!! \App\Support\SafeHtml::clean($program->admission_requirements) !!}</div>
                         <a class="upac-fil-link" href="{{ $applyUrl($program) }}">Candidater en {{ $program->label() }} <i class="ri-arrow-right-line"></i></a>
                     </div>
                 </div>

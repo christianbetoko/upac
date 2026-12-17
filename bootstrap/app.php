@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
         // Exclure la route de callback FlexPay du contrôle CSRF
         $middleware->validateCsrfTokens(except: [
             'flexpay/callback',

@@ -45,7 +45,7 @@ class PublicationsPage extends Component
 
     public function setType(string $type): void
     {
-        $this->type = array_key_exists($type, Publication::TYPES) ? $type : '';
+        $this->type = \App\Models\LookupOption::has('publication_type', $type) ? $type : '';
         $this->resetPage();
     }
 
@@ -86,7 +86,7 @@ class PublicationsPage extends Component
 
         $base = Publication::published();
         $types = (clone $base)->select('type')->distinct()->pluck('type')
-            ->mapWithKeys(fn ($t) => [$t => Publication::TYPES[$t] ?? $t]);
+            ->mapWithKeys(fn ($t) => [$t => \App\Models\LookupOption::label('publication_type', $t)]);
         $departments = Department::whereIn('id', (clone $base)->whereNotNull('department_id')->select('department_id'))
             ->orderBy('name')->get(['id', 'name', 'slug']);
         $years = (clone $base)->pluck('published_at')->map(fn ($d) => $d->format('Y'))->unique()->sortDesc()->values();

@@ -2,31 +2,29 @@
 
 namespace App\Services;
 
-use App\Mail\AdmissionPaymentMail;
 use App\Models\Admission;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
+use App\Models\Payment;
 
 /**
- * Paiement des frais d'inscription d'un dossier d'admission via FlexPay.
- * Comme pour les événements, le statut n'est jamais pris tel quel depuis une requête
- * entrante : il est toujours revérifié auprès de FlexPay avec l'orderNumber.
+ * Paiement des frais d'inscription d'un dossier d'admission.
+ * Chaque tentative est enregistrée dans le journal des transactions (PaymentManager) ;
+ * le statut n'est jamais pris depuis une requête entrante mais revérifié chez FlexPay.
  */
 class AdmissionPaymentService
 {
-    public function __construct(protected FlexPayService $flexPay)
+    public function __construct(protected PaymentManager $payments)
     {
     }
 
     public function isAvailable(): bool
     {
-        return $this->flexPay->isConfigured();
+        return $this->payments->isAvailable();
     }
 
     /**
      * Lance le paiement.
      *
-     * @return array{type: 'push'|'redirect'|'error', url?: string, message?: string}
+     * @return array{type: 'push'|'redirect'|'error', payment?: Payment, url?: string, message?: string}
      */
     public function start(Admission $admission, string $method, ?string $phone = null): array
     {
@@ -34,69 +32,38 @@ class AdmissionPaymentService
             return ['type' => 'error', 'message' => 'Les frais de ce dossier sont déjà réglés.'];
         }
 
-        if (! $this->isAvailable()) {
-            return ['type' => 'error', 'message' => 'Le paiement en ligne est momentanément indisponible. Votre dossier est bien enregistré : vous pourrez payer plus tard.'];
-        }
+        $back = route('admission', ['dossier' => $admission->code]);
 
-        $amount = Admission::fee();
-        $currency = Admission::feeCurrency();
-        // Référence unique par tentative : FlexPay refuse de réutiliser une référence
-        $reference = $admission->code . '-' . now()->format('His');
+        $result = $this->payments->initiate(
+            $admission,
+            $method,
+            Admission::fee(),
+            Admission::feeCurrency(),
+            'Frais d\'inscription UPAC - ' . $admission->code,
+            $admission->code,
+            $phone,
+            [
+                'approve' => $back . '&retour=approve',
+                'cancel' => $back . '&retour=cancel',
+                'decline' => $back . '&retour=decline',
+            ],
+        );
 
+        $payment = $result['payment'] ?? null;
         $admission->update([
-            'payment_status' => 'pending',
             'payment_method' => $method,
-            'payment_phone' => $method === 'mobile_money' ? FlexPayService::normalizePhone((string) $phone) : null,
-            'order_number' => null,
+            'payment_phone' => $payment?->phone ?? ($method === 'mobile_money' ? FlexPayService::normalizePhone((string) $phone) : null),
+            'payment_status' => $result['type'] === 'error' ? ($payment ? 'failed' : $admission->payment_status) : 'pending',
+            'order_number' => $payment?->order_number ?? $admission->order_number,
         ]);
 
-        try {
-            if ($method === 'mobile_money') {
-                $response = $this->flexPay->payMobileMoney((string) $phone, $amount, $reference, $currency);
-
-                if ((string) data_get($response, 'code') === '0' && data_get($response, 'orderNumber')) {
-                    $admission->update(['order_number' => $response['orderNumber']]);
-
-                    return ['type' => 'push'];
-                }
-            } else {
-                $back = route('admission', ['dossier' => $admission->code]);
-                $response = $this->flexPay->payCard(
-                    $amount,
-                    $reference,
-                    $currency,
-                    'Frais d\'inscription UPAC - ' . $admission->code,
-                    null,
-                    [
-                        'approve' => $back . '&retour=approve',
-                        'cancel' => $back . '&retour=cancel',
-                        'decline' => $back . '&retour=decline',
-                    ],
-                );
-
-                if ((string) data_get($response, 'code') === '0' && data_get($response, 'url')) {
-                    $admission->update(['order_number' => data_get($response, 'orderNumber')]);
-
-                    return ['type' => 'redirect', 'url' => $response['url']];
-                }
-            }
-        } catch (\Throwable $e) {
-            Log::error('Erreur FlexPay frais d\'inscription : ' . $e->getMessage(), ['code' => $admission->code]);
-            $response = [];
-        }
-
-        $admission->update(['payment_status' => 'failed']);
-
-        return [
-            'type' => 'error',
-            'message' => data_get($response, 'message') ?: 'La demande de paiement n\'a pas pu être envoyée. Vérifiez le numéro et réessayez.',
-        ];
+        return $result;
     }
 
     /**
-     * Interroge FlexPay et met à jour le dossier.
+     * Revérifie les tentatives en cours chez FlexPay et met à jour le dossier.
      *
-     * @return string 'paid' | 'failed' | 'pending' | 'unpaid'
+     * @return string 'paid' | 'failed' | 'pending' | 'expired' | 'review' | 'unpaid'
      */
     public function sync(Admission $admission): string
     {
@@ -104,39 +71,38 @@ class AdmissionPaymentService
             return 'paid';
         }
 
-        if (! $admission->order_number) {
-            return in_array($admission->payment_status, ['failed', 'pending'], true) ? $admission->payment_status : 'unpaid';
-        }
+        $status = $this->payments->syncFor($admission);
+        $admission->refresh();
 
-        $status = $this->flexPay->transactionStatus($admission->order_number);
-
-        if ($status === 'paid') {
-            $this->markPaid($admission);
-        } elseif ($status === 'failed') {
-            $admission->update(['payment_status' => 'failed']);
-        }
-
-        return $status;
+        return match ($status) {
+            'paid' => 'paid',
+            'initiated', 'pending' => 'pending',
+            'failed', 'cancelled' => 'failed',
+            'expired', 'review' => $status,
+            default => 'unpaid',
+        };
     }
 
-    public function markPaid(Admission $admission, ?string $method = null): void
+    public function latestPayment(Admission $admission): ?Payment
     {
-        $alreadyPaid = $admission->isPaid();
+        return $this->payments->latestFor($admission);
+    }
 
-        $admission->update([
-            'payment_status' => 'paid',
-            'payment_method' => $method ?? $admission->payment_method,
-            'amount_paid' => $admission->amount_paid ?? Admission::fee(),
-            'payment_currency' => $admission->payment_currency ?? Admission::feeCurrency(),
-            'paid_at' => $admission->paid_at ?? now(),
-        ]);
-
-        if (! $alreadyPaid) {
-            try {
-                Mail::to($admission->email)->send(new AdmissionPaymentMail($admission));
-            } catch (\Throwable $e) {
-                Log::error('Échec d\'envoi du reçu de paiement d\'admission : ' . $e->getMessage());
-            }
+    /** Paiement reçu hors ligne (guichet, banque), saisi dans le backoffice. */
+    public function markPaid(Admission $admission, ?string $method = null, ?string $notes = null): void
+    {
+        if ($admission->isPaid()) {
+            return;
         }
+
+        $this->payments->recordManual(
+            $admission,
+            $method ?? 'cash',
+            Admission::fee(),
+            Admission::feeCurrency(),
+            $admission->code,
+            auth()->user(),
+            $notes,
+        );
     }
 }

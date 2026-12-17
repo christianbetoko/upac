@@ -65,7 +65,7 @@ class SinglePostPage extends Component
             $attrs = preg_replace('/\sid=("[^"]*"|\'[^\']*\')/i', '', $m[2]);
 
             return '<h' . $m[1] . $attrs . ' id="' . $id . '">' . $m[3] . '</h' . $m[1] . '>';
-        }, (string) $post->content);
+        }, \App\Support\SafeHtml::clean($post->content));
 
         $plain = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $post->content), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         $readingTime = max(1, (int) ceil(str_word_count($plain, 0, 'àâäéèêëîïôöùûüçœÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒ') / 200));

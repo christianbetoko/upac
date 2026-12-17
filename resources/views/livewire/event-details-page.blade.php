@@ -146,7 +146,7 @@
                         <div class="upac-evd-card">
                             <h4 class="upac-evd-section-title"><span>01</span> À propos de l'événement</h4>
                             <div class="upac-prose upac-event-description">
-                                {!! $event->description !!}
+                                {!! \App\Support\SafeHtml::clean($event->description) !!}
                             </div>
                         </div>
 
@@ -160,7 +160,7 @@
                                     <img src="{{ $speaker->image ? asset('storage/'.$speaker->image) : asset('assets/images/logo.png') }}" alt="{{ $speaker->name }}">
                                 </div>
                                 <div class="upac-speaker-info">
-                                    <span class="upac-speaker-role"><i class="ri-mic-line"></i> {{ \App\Models\EventSpeakerRelation::ROLES['keynote'] }}</span>
+                                    <span class="upac-speaker-role"><i class="ri-mic-line"></i> {{ \App\Models\LookupOption::label('speaker_role', 'keynote') }}</span>
                                     <h5 class="upac-speaker-name">{{ $speaker->name }}</h5>
                                     @if($speaker->title)<span class="upac-speaker-title">{{ $speaker->title }}</span>@endif
                                     @if($speaker->bio)<p class="upac-speaker-bio">{{ $speaker->bio }}</p>@endif
@@ -177,7 +177,7 @@
                                         <div class="upac-speaker-photo">
                                             <img src="{{ $speaker->image ? asset('storage/'.$speaker->image) : asset('assets/images/logo.png') }}" alt="{{ $speaker->name }}">
                                         </div>
-                                        <span class="upac-speaker-role">{{ \App\Models\EventSpeakerRelation::ROLES[$speaker->pivot->role] ?? 'Invité' }}</span>
+                                        <span class="upac-speaker-role">{{ \App\Models\LookupOption::label('speaker_role', $speaker->pivot->role, 'Invité') }}</span>
                                         <h5 class="upac-speaker-name">{{ $speaker->name }}</h5>
                                         @if($speaker->title)<span class="upac-speaker-title">{{ $speaker->title }}</span>@endif
                                         @include('livewire.partials.speaker-socials', ['speaker' => $speaker])
@@ -233,6 +233,9 @@
                                     <h5>Votre inscription est confirmée !</h5>
                                     <p>Votre référence : <strong>{{ $confirmedReference }}</strong></p>
                                     <p class="mb-0">Un email de confirmation vous a été envoyé. Présentez cette référence à l'accueil le jour de l'événement.</p>
+                                    @if($this->receiptUrl)
+                                        <p class="mb-0 mt-2"><a href="{{ $this->receiptUrl }}" target="_blank" rel="noopener"><i class="ri-file-download-line"></i> Télécharger mon reçu (PDF)</a></p>
+                                    @endif
                                 </div>
 
                             @elseif($pendingReference)
@@ -241,7 +244,8 @@
                                     <div class="upac-spinner"></div>
                                     <h5>En attente de votre paiement…</h5>
                                     <p>Une demande de paiement de <strong>{{ $event->priceLabel() }}</strong> a été envoyée sur votre téléphone. Validez-la en saisissant votre code PIN Mobile Money.</p>
-                                    <p class="mb-0 small">Référence : {{ $pendingReference }} — cette page se met à jour automatiquement.</p>
+                                    <p class="mb-0 small">Référence : {{ $pendingReference }} — cette page se met à jour automatiquement (encore ~{{ max(1, (int) ceil($this->remainingSeconds / 60)) }} min).</p>
+                                    <button type="button" wire:click="cancelWaiting" class="rs-btn is-transparent mt-2">Changer de moyen de paiement</button>
                                 </div>
                                 @else
                                 <div class="upac-event-notice is-pending">
