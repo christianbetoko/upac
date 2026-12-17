@@ -23,3 +23,8 @@ Artisan::command('inspire', function () {
 \Illuminate\Support\Facades\Schedule::command('visits:aggregate')
     ->dailyAt('01:15')
     ->withoutOverlapping();
+
+// Conversations de l'assistant du site : suppression après 90 jours
+\Illuminate\Support\Facades\Schedule::command('model:prune', ['--model' => [\App\Models\ChatConversation::class]])
+    ->dailyAt('02:30')
+    ->withoutOverlapping();

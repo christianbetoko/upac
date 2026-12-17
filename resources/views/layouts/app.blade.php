@@ -60,6 +60,7 @@
     <livewire:components.header />
         {{ $slot }}
     <livewire:components.footer />
+    <livewire:components.chatbot />
      <!-- back to top -->
     <div id="backtotop-wrap" class="rs-backtotop has-theme-blue">
         <svg class="arrowicon" viewBox="0 0 24 24" width="18" height="18">
