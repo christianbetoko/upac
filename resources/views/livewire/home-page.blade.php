@@ -159,7 +159,7 @@
                         <span><strong>Communiqués</strong><small>Informations officielles</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
-                    <a href="https://ent.upac-rdc.com" target="_blank" rel="noopener" class="upac-hm-quick-item">
+                    <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener" class="upac-hm-quick-item">
                         <i class="ri-door-open-line" aria-hidden="true"></i>
                         <span><strong>Espace étudiant</strong><small>Cours, notes et suivi</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>

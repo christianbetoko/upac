@@ -64,8 +64,14 @@ class Page extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => static::flushLinks());
-        static::deleted(fn () => static::flushLinks());
+        static::saved(function () {
+            static::flushLinks();
+            MenuItem::flush();
+        });
+        static::deleted(function () {
+            static::flushLinks();
+            MenuItem::flush();
+        });
     }
 
     public function groupLabel(): ?string

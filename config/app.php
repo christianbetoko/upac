@@ -16,6 +16,12 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
+    | Adresse de l'espace numérique de travail (ENT), utilisée par tous les liens
+    | « Se connecter » / « Espace étudiant ». Passer à /ent quand l'ENT intégré sera en ligne.
+    */
+    'ent_url' => env('ENT_URL', 'https://ent.upac.ac.cd'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------

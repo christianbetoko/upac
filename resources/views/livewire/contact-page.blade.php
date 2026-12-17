@@ -127,7 +127,7 @@
                                 <span><strong>Les communiqués</strong><small>Calendrier et informations officielles</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                             </a>
-                            <a href="https://ent.upac.ac.cd" target="_blank" rel="noopener" class="upac-ct-shortcut">
+                            <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener" class="upac-ct-shortcut">
                                 <i class="ri-door-open-line" aria-hidden="true"></i>
                                 <span><strong>L'espace étudiant</strong><small>Cours, notes et suivi</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>

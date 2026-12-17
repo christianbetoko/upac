@@ -83,7 +83,6 @@ class LookupOptionResource extends Resource
             ->defaultPaginationPageOption(100)
             ->columns([
                 Tables\Columns\TextColumn::make('label')->label('Libellé')->searchable()->weight('bold')
-                    ->icon(fn (LookupOption $r) => $r->icon ?: null)
                     ->description(fn (LookupOption $r) => $r->is_system ? 'Valeur utilisée par le site : non supprimable' : null),
                 Tables\Columns\TextColumn::make('value')->label('Code')->fontFamily(\Filament\Support\Enums\FontFamily::Mono)->size('sm')->color('gray')->toggleable(),
                 Tables\Columns\ColorColumn::make('color')->label('Couleur')->toggleable(isToggledHiddenByDefault: true),

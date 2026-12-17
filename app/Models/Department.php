@@ -31,6 +31,13 @@ class Department extends Model
         'admission_steps' => 'array',
     ];
 
+    protected static function booted(): void
+    {
+        // Le menu liste les filières : on le rafraîchit quand une filière change
+        static::saved(fn () => MenuItem::flush());
+        static::deleted(fn () => MenuItem::flush());
+    }
+
     public function faculty(): BelongsTo
     {
         return $this->belongsTo(Faculty::class, 'faculty_id');
