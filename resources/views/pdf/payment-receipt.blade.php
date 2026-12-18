@@ -1,59 +1,102 @@
+{{-- Reçu de paiement (A5), joint aux emails et téléchargeable depuis le site et le backoffice. --}}
+@php use App\Support\Brand; @endphp
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
     <title>Reçu {{ $payment->reference }}</title>
     <style>
-        @page { margin: 28px 32px; }
-        body { font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; font-size: 11px; color: #1d2733; }
-        .head { border-bottom: 3px solid #003A65; padding-bottom: 10px; margin-bottom: 18px; }
-        .head td { vertical-align: middle; }
-        .univ { font-size: 13px; font-weight: bold; color: #003A65; }
-        .muted { color: #6b7785; font-size: 9.5px; }
-        h1 { font-size: 17px; color: #003A65; margin: 0 0 4px; letter-spacing: .5px; }
-        .badge { display: inline-block; background: #e5f6ec; color: #11703a; border: 1px solid #9fd8b5; border-radius: 12px; padding: 3px 10px; font-weight: bold; font-size: 10px; }
-        table.data { width: 100%; border-collapse: collapse; margin-top: 12px; }
-        table.data td { padding: 7px 9px; border-bottom: 1px solid #e7e9ec; }
-        table.data td.k { width: 38%; color: #6b7785; background: #f7f8fa; }
-        .total { margin-top: 16px; padding: 12px 14px; background: #003A65; color: #fff; font-size: 14px; font-weight: bold; }
-        .total span { float: right; }
-        .foot { margin-top: 26px; font-size: 9px; color: #6b7785; border-top: 1px dashed #c9cfd6; padding-top: 8px; line-height: 1.5; }
+        @page { margin: 0; }
+        body { margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 10.5px; color: #1D2733; }
+        .top { background: #001F38; color: #fff; padding: 22px 34px; }
+        .top table { width: 100%; border-collapse: collapse; }
+        .top td { vertical-align: middle; }
+        .logo { width: 54px; height: 54px; background: #fff; border-radius: 12px; text-align: center; }
+        .logo img { width: 42px; margin-top: 5px; }
+        .brand-name { font-family: 'Times New Roman', serif; font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+        .brand-name span { color: #FDC72F; }
+        .brand-sub { font-size: 9px; color: #B9CADB; margin-top: 2px; }
+        .doc { text-align: right; }
+        .doc-title { font-size: 9px; font-weight: bold; letter-spacing: 2px; color: #FDC72F; }
+        .doc-ref { font-family: 'Courier New', monospace; font-size: 12px; font-weight: bold; margin-top: 4px; }
+        .stripe { height: 5px; background: #FDC72F; }
+
+        .wrap { padding: 26px 34px 0; }
+        h1 { margin: 0; font-family: 'Times New Roman', serif; font-size: 22px; color: #001F38; }
+        .lead { color: #6B7785; margin-top: 4px; font-size: 10px; }
+        .stamp { float: right; margin-top: -4px; border: 2px solid #12B76A; color: #0E7A43; border-radius: 8px; padding: 5px 12px; font-size: 13px; font-weight: bold; letter-spacing: 3px; transform: rotate(-8deg); }
+
+        table.data { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table.data td { padding: 9px 12px; border-bottom: 1px solid #E7EBF1; }
+        table.data tr:first-child td { border-top: 1px solid #E7EBF1; }
+        table.data td.k { width: 40%; color: #6B7785; background: #F6F8FB; font-size: 9.5px; }
+        table.data td.v { font-weight: bold; }
+
+        .total { margin-top: 18px; width: 100%; border-collapse: collapse; }
+        .total td { padding: 14px 16px; background: #001F38; color: #fff; }
+        .total .lbl { font-size: 10px; letter-spacing: 1.5px; font-weight: bold; color: #B9CADB; }
+        .total .amt { text-align: right; font-family: 'Times New Roman', serif; font-size: 22px; font-weight: bold; color: #FDC72F; }
+
+        .note { margin-top: 20px; padding: 11px 14px; background: #FFFCF2; border-left: 3px solid #FDC72F; font-size: 9px; color: #5C4A12; line-height: 1.55; }
+
+        .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 34px; background: #F2F5F9; border-top: 3px solid #003A65; font-size: 8px; color: #6B7785; line-height: 1.6; }
+        .foot strong { color: #003A65; }
+        .slogan { font-family: 'Times New Roman', serif; font-style: italic; color: #003A65; font-size: 9.5px; }
     </style>
 </head>
 <body>
-    <table class="head" width="100%">
-        <tr>
-            <td width="70">@if($logo)<img src="{{ $logo }}" height="54">@endif</td>
-            <td>
-                <div class="univ">Université Panafricaine du Congo — U.PA.C</div>
-                <div class="muted">Kinshasa, République Démocratique du Congo · upac.ac.cd</div>
-            </td>
-        </tr>
-    </table>
+    <div class="top">
+        <table>
+            <tr>
+                <td width="54"><div class="logo">@if($logo)<img src="{{ $logo }}" alt="">@endif</div></td>
+                <td style="padding-left: 12px;">
+                    <div class="brand-name">U<span>.</span>PA<span>.</span>C</div>
+                    <div class="brand-sub">{{ Brand::name() }}</div>
+                </td>
+                <td class="doc">
+                    <div class="doc-title">REÇU DE PAIEMENT</div>
+                    <div class="doc-ref">N° {{ $payment->reference }}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="stripe"></div>
 
-    <h1>REÇU DE PAIEMENT</h1>
-    <span class="badge">PAYÉ</span>
-    <span class="muted">&nbsp; N° {{ $payment->reference }}</span>
+    <div class="wrap">
+        <div class="stamp">PAYÉ</div>
+        <h1>Reçu de paiement</h1>
+        <div class="lead">Émis le {{ now()->format('d/m/Y à H:i') }}</div>
 
-    <table class="data">
-        <tr><td class="k">Objet</td><td>{{ $payable?->paymentLabel() ?? $payment->description }}</td></tr>
-        <tr><td class="k">Payé par</td><td>{{ $payable?->payerName() ?? '—' }}</td></tr>
-        <tr><td class="k">Date du paiement</td><td>{{ $payment->paid_at?->format('d/m/Y à H:i') }}</td></tr>
-        <tr><td class="k">Moyen de paiement</td><td>{{ $payment->methodLabel() }}@if($payment->phone) ({{ $payment->maskedPhone() }})@endif</td></tr>
-        @if($payment->order_number)
-            <tr><td class="k">N° de transaction FlexPay</td><td>{{ $payment->order_number }}</td></tr>
-        @endif
-        @if($payment->provider === 'manual' && $payment->recorder)
-            <tr><td class="k">Encaissé par</td><td>{{ $payment->recorder->name }}</td></tr>
-        @endif
-    </table>
+        <table class="data">
+            <tr><td class="k">Objet</td><td class="v">{{ $payable?->paymentLabel() ?? $payment->description }}</td></tr>
+            <tr><td class="k">Payé par</td><td class="v">{{ $payable?->payerName() ?? '—' }}</td></tr>
+            <tr><td class="k">Date du paiement</td><td class="v">{{ $payment->paid_at?->format('d/m/Y à H:i') }}</td></tr>
+            <tr><td class="k">Moyen de paiement</td><td class="v">{{ $payment->methodLabel() }}@if($payment->phone) ({{ $payment->maskedPhone() }})@endif</td></tr>
+            @if($payment->order_number)
+                <tr><td class="k">N° de transaction FlexPay</td><td class="v">{{ $payment->order_number }}</td></tr>
+            @endif
+            @if($payment->provider === 'manual' && $payment->recorder)
+                <tr><td class="k">Encaissé par</td><td class="v">{{ $payment->recorder->name }}</td></tr>
+            @endif
+        </table>
 
-    <div class="total">Montant réglé <span>{{ $payment->amountLabel() }}</span></div>
+        <table class="total">
+            <tr>
+                <td class="lbl">MONTANT RÉGLÉ</td>
+                <td class="amt">{{ $payment->amountLabel() }}</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            Ce reçu est généré électroniquement et fait foi de paiement. Il peut être vérifié auprès du service Finance de l'U.PA.C
+            en communiquant le numéro <strong>{{ $payment->reference }}</strong>.
+        </div>
+    </div>
 
     <div class="foot">
-        Ce reçu est généré électroniquement et fait foi de paiement. Il peut être vérifié auprès du service Finance de l'U.PA.C
-        en communiquant le numéro de reçu {{ $payment->reference }}.<br>
-        Émis le {{ now()->format('d/m/Y à H:i') }}.
+        <div class="slogan">{{ Brand::slogan() }}</div>
+        @if(Brand::address()){{ Brand::address() }}<br>@endif
+        @if(Brand::phone()){{ Brand::phone() }} · @endif @if(Brand::email()){{ Brand::email() }} · @endif<strong>{{ Brand::websiteLabel() }}</strong>
     </div>
 </body>
 </html>

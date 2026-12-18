@@ -39,13 +39,8 @@ class AdmissionConfirmationMail extends Mailable
 
     public function attachments(): array
     {
-        // 1. Génération du QR Code en PNG Base64 (DomPDF gère beaucoup mieux le PNG que le SVG)
-        $qrcodeData = QrCode::format('png')
-            ->size(120)
-            ->errorCorrection('H')
-            ->generate($this->admission->code);
-
-        $qrcode = base64_encode($qrcodeData);
+        // 1. QR code en PNG (dessiné avec GD, sans dépendre d'Imagick)
+        $qrcode = \App\Support\QrPng::base64($this->admission->code, 240);
 
         // 2. Chargement de la vue du PDF et configuration du format carte
         $pdf = Pdf::loadView('pdf.admission-card', [

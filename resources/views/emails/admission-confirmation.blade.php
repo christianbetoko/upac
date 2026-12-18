@@ -1,25 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Confirmation Admission</title>
-</head>
-<body style="font-family: Arial, sans-serif; color: #333;">
-    <h2>Bonjour {{ $admission->first_name }} {{ $admission->last_name }},</h2>
-    <p>Votre demande d'admission à l'Université Panafricaine du Congo (U.PA.C) a bien été reçue et est en cours de traitement.</p>
-    <p><strong>Votre code d'identification unique est : <span style="color: #0d6efd;">{{ $admission->code }}</span></strong></p>
-    <p>Vous trouverez en pièce jointe de ce mail votre carte d'admission contenant un QR Code officiel. Veuillez conserver précieusement ce document.</p>
+@extends('emails.layouts.upac')
+
+@section('title', 'Votre dossier est bien enregistré')
+@section('kicker', 'Demande d\'admission')
+@section('preheader', 'Votre code de dossier : ' . $admission->code . ' — votre carte d\'admission est jointe.')
+@section('signature', 'Le Service des Admissions')
+@section('reason', 'Vous recevez cet email suite à votre demande d\'admission sur le site de l\'U.PA.C.')
+
+@section('content')
+    <p style="margin:0 0 14px;">Bonjour <strong>{{ $admission->first_name }} {{ $admission->last_name }}</strong>,</p>
+    <p style="margin:0 0 14px;">Merci de votre intérêt pour l'Université Panafricaine du Congo. Votre demande d'admission a bien été reçue et sera étudiée avec attention.</p>
+
+    <x-upac-mail.code label="Votre code de dossier">{{ $admission->code }}</x-upac-mail.code>
+
+    <x-upac-mail.details :rows="[
+        'Filière souhaitée' => $admission->department?->name,
+        'Niveau' => $admission->level?->name,
+        'Date de la demande' => $admission->created_at?->format('d/m/Y'),
+    ]" />
+
     @if($admission->isPaid())
-        <p style="padding:12px 16px; background:#e9f8ef; border-radius:8px;">✔ Vos frais d'inscription ({{ \App\Models\Admission::feeLabel() }}) sont réglés.</p>
+        <x-upac-mail.callout type="success"><strong>Frais d'inscription réglés</strong> ({{ \App\Models\Admission::feeLabel() }}). Votre dossier est complet et passe à l'étude.</x-upac-mail.callout>
     @elseif($admission->payment_status === 'pending')
-        <p style="padding:12px 16px; background:#fff7e0; border-radius:8px;">Votre paiement des frais d'inscription ({{ \App\Models\Admission::feeLabel() }}) est en cours de validation. Vous recevrez un reçu dès sa confirmation.</p>
+        <x-upac-mail.callout type="info"><strong>Paiement en cours de validation</strong> ({{ \App\Models\Admission::feeLabel() }}). Vous recevrez votre reçu dès sa confirmation.</x-upac-mail.callout>
     @else
-        <p style="padding:12px 16px; background:#fff7e0; border-radius:8px;">
-            Il vous reste à régler les frais d'inscription de <strong>{{ \App\Models\Admission::feeLabel() }}</strong> pour que votre dossier soit étudié.<br>
-            <a href="{{ $admission->paymentUrl() }}" style="display:inline-block; margin-top:10px; padding:10px 20px; border-radius:30px; background:#003A65; color:#fff; text-decoration:none; font-weight:bold;">Payer en ligne</a>
-            <br><small>Vous pouvez aussi payer au guichet de l'université en indiquant votre code de dossier.</small>
-        </p>
+        <x-upac-mail.callout type="warning">
+            <strong>Dernière étape : les frais d'inscription</strong><br>
+            Réglez <strong>{{ \App\Models\Admission::feeLabel() }}</strong> pour que votre dossier soit étudié : en ligne par Mobile Money ou carte bancaire, ou au guichet de l'université en indiquant votre code de dossier.
+        </x-upac-mail.callout>
+        <x-upac-mail.button :url="$admission->paymentUrl()" color="yellow">Payer mes frais en ligne</x-upac-mail.button>
     @endif
-    <br>
-    <p>Cordialement,<br>Le Service des Admissions<br>U.PA.C</p>
-</body>
-</html>
+
+    <p style="margin:22px 0 6px; font-weight:bold; color:#001F38;">📎 Votre carte d'admission est jointe</p>
+    <p style="margin:0;">Elle contient votre QR code officiel. Conservez-la précieusement : elle vous sera demandée lors de vos démarches à l'université.</p>
+@endsection
