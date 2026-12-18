@@ -20,6 +20,7 @@ class CompteBancaire extends Model
         'holder',
         'currency',
         'swift',
+        'iban',
         'purpose',
         'status',
         'sort',

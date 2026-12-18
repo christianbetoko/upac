@@ -62,6 +62,7 @@
                         <dl>
                             <div><dt>{{ __('Titulaire') }}</dt><dd>{{ $account->holderLabel() }}</dd></div>
                             @if($account->swift)<div><dt>{{ __('SWIFT / BIC') }}</dt><dd>{{ $account->swift }}</dd></div>@endif
+                            @if($account->iban)<div><dt>IBAN</dt><dd>{{ $account->iban }}</dd></div>@endif
                         </dl>
                     </div>
                 @endforeach
@@ -132,7 +133,7 @@
     .upac-pay-account dl { display: grid; gap: 4px; margin: 12px 0 0; }
     .upac-pay-account dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
     .upac-pay-account dt { font-weight: 400; color: #8a94a6; }
-    .upac-pay-account dd { margin: 0; font-weight: 700; color: #1d2433; text-align: right; }
+    .upac-pay-account dd { margin: 0; font-weight: 700; color: #1d2433; text-align: right; overflow-wrap: anywhere; }
 
     .upac-pay-ref, .upac-pay-warn { display: flex; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 18px; }
     .upac-pay-ref { background: #eef5fc; color: #0b3558; }

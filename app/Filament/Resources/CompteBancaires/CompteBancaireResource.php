@@ -61,6 +61,11 @@ class CompteBancaireResource extends Resource
                         ->helperText('Utile aux étudiants qui paient depuis l\'étranger.')
                         ->maxLength(20),
 
+                    Forms\Components\TextInput::make('iban')
+                        ->label('IBAN')
+                        ->placeholder('Ex: CD48 0510 0000 ...')
+                        ->maxLength(40),
+
                     Forms\Components\TextInput::make('purpose')
                         ->label('Usage du compte')
                         ->placeholder('Ex: Frais d\'inscription et frais académiques')
