@@ -44,8 +44,23 @@
     <!-- Header area end -->
 
     @include('livewire.components._mobile-menu')
+    <livewire:components.site-search />
     @include('livewire.components._header-styles')
     <style>
+        /* Bouton recherche : pilule « Rechercher Ctrl K » sur grand écran, loupe ronde ailleurs */
+        .upac-header .upac-search-btn {
+            display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 8px 0 16px;
+            border: 1px solid #dfe5ee; border-radius: 50px; background: #f5f7fb; color: var(--upac-navy, #001F38);
+            font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+        }
+        .upac-header .upac-search-btn i { font-size: 19px; color: var(--upac-blue, #003A65); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+        .upac-header .upac-search-btn:hover, .upac-header .upac-search-btn:focus-visible { border-color: var(--upac-yellow, #FDC72F); background: #fff; box-shadow: 0 8px 20px -12px rgba(0, 31, 56, .45); outline: none; }
+        .upac-header .upac-search-btn:hover i { transform: rotate(-12deg) scale(1.12); }
+        .upac-search-btn-kbd { padding: 3px 8px; border: 1px solid #dfe5ee; border-bottom-width: 2px; border-radius: 8px; background: #fff; font-size: 11px; font-weight: 700; color: #7a8699; }
+        @media (max-width: 1499px) { .upac-header .upac-search-btn { width: 46px; padding: 0; justify-content: center; } .upac-search-btn-text, .upac-search-btn-kbd { display: none; } }
+        @media (max-width: 1199px) { .upac-header .upac-search-btn { width: 48px; height: 48px; background: #fff; border-color: #e3e8ef; } .upac-header .upac-search-btn i { font-size: 21px; } }
+        @media (max-width: 400px) { .upac-header .upac-nav-actions { gap: 8px; } }
+
         /* Bouton menu (tablette et mobile) : pilule « Menu » + icône animée */
         .upac-header .upac-burger {
             position: relative; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 18px;

@@ -52,6 +52,10 @@
         <div class="upac-dw-scroll" data-lenis-prevent>
             <p class="upac-dw-hello" style="--i: 0"><span x-text="greet()">{{ __('Bonjour') }}</span> 👋 <em>{{ __('Où souhaitez-vous aller ?') }}</em></p>
 
+            <button type="button" class="upac-dw-search" style="--i: 1" @click="hide(); $nextTick(() => window.dispatchEvent(new CustomEvent('upac-search-open')))">
+                <i class="ri-search-line" aria-hidden="true"></i> <span>{{ __('Rechercher sur le site…') }}</span>
+            </button>
+
             <div class="upac-dw-quick" style="--i: 1">
                 <a href="{{ route('admission') }}" class="is-main">
                     <i class="ri-graduation-cap-line" aria-hidden="true"></i>
@@ -192,12 +196,15 @@
     .upac-dw-scroll { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 28px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
 
     /* Apparition en cascade */
-    .upac-dw-hello, .upac-dw-quick, .upac-dw-item, .upac-dw-foot { opacity: 0; transform: translateX(40px); transition: opacity .45s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
-    .upac-dw.is-open .upac-dw-hello, .upac-dw.is-open .upac-dw-quick, .upac-dw.is-open .upac-dw-item, .upac-dw.is-open .upac-dw-foot { opacity: 1; transform: none; transition-delay: calc(.18s + var(--i, 0) * .045s); }
+    .upac-dw-hello, .upac-dw-search, .upac-dw-quick, .upac-dw-item, .upac-dw-foot { opacity: 0; transform: translateX(40px); transition: opacity .45s ease, transform .55s cubic-bezier(.22, 1, .36, 1); }
+    .upac-dw.is-open .upac-dw-hello, .upac-dw.is-open .upac-dw-search, .upac-dw.is-open .upac-dw-quick, .upac-dw.is-open .upac-dw-item, .upac-dw.is-open .upac-dw-foot { opacity: 1; transform: none; transition-delay: calc(.18s + var(--i, 0) * .045s); }
 
     .upac-dw-hello { margin: 0 0 16px; font-family: var(--rs-ff-title, 'Bitter', serif); font-size: 24px; font-weight: 700; line-height: 1.25; color: #fff; }
     .upac-dw-hello em { display: block; font-family: inherit; font-style: normal; font-size: 15px; font-weight: 400; color: rgba(255, 255, 255, .65); margin-top: 2px; font-family: var(--rs-ff-body, inherit); }
 
+    .upac-dw-search { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 16px; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .75); font-size: 15px; text-align: left; cursor: pointer; transition: background .25s ease, border-color .25s ease; }
+    .upac-dw-search i { font-size: 19px; color: var(--upac-yellow, #fdc72f); }
+    .upac-dw-search:hover { background: rgba(255, 255, 255, .14); border-color: rgba(253, 199, 47, .6); color: #fff; }
     .upac-dw-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px; }
     .upac-dw-quick a { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 14px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; background: rgba(255, 255, 255, .05); color: #fff; text-decoration: none; overflow: hidden; transition: transform .3s ease, background .3s ease, border-color .3s ease; }
     .upac-dw-quick a i { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 12px; background: rgba(255, 255, 255, .1); font-size: 19px; color: var(--upac-yellow, #fdc72f); }

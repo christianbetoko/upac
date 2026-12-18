@@ -6,6 +6,7 @@ use App\Models\ChatConversation;
 use App\Support\Chatbot\Assistant;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
@@ -33,6 +34,17 @@ class Chatbot extends Component
     public function toggle(): void
     {
         $this->open = ! $this->open;
+    }
+
+    /** Depuis la recherche du site : ouvre Will et lui pose la question. */
+    #[On('will-ask')]
+    public function askFromSearch(string $question): void
+    {
+        $question = trim(mb_substr(strip_tags($question), 0, 300));
+        $this->open = true;
+        if ($question !== '') {
+            $this->ask($question);
+        }
     }
 
     public function ask(string $text): void

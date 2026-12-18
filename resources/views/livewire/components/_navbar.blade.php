@@ -17,6 +17,11 @@
         </nav>
 
         <div class="upac-nav-actions">
+            <button type="button" class="upac-search-btn" onclick="window.dispatchEvent(new CustomEvent('upac-search-open'))" aria-label="{{ __('Rechercher sur le site') }}" title="{{ __('Rechercher') }} (Ctrl + K)">
+                <i class="ri-search-line" aria-hidden="true"></i>
+                <span class="upac-search-btn-text">{{ __('Rechercher') }}</span>
+                <span class="upac-search-btn-kbd" aria-hidden="true">Ctrl K</span>
+            </button>
             <a class="upac-nav-cta" href="{{ route('admission') }}">
                 <span>{{ __('Admission') }}</span>
                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
