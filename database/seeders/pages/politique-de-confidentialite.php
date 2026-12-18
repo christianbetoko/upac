@@ -29,6 +29,8 @@ return [
                 ['icon' => 'ri-bank-card-line', 'title' => 'Paiements en ligne', 'text' => 'Numéro de commande, montant, devise, moyen et numéro de téléphone de paiement, statut : pour enregistrer et vérifier le règlement. Le paiement est traité par FlexPay ; l\'UPAC ne conserve pas vos coordonnées bancaires.'],
                 ['icon' => 'ri-newspaper-line', 'title' => "Lettre d'information", 'text' => "Adresse électronique, nom facultatif, dates d'inscription et de confirmation : pour vous envoyer nos actualités, avec votre accord confirmé par courriel."],
                 ['icon' => 'ri-shield-check-line', 'title' => 'Données techniques', 'text' => 'Adresse IP et journaux techniques du serveur : pour assurer la sécurité du site, prévenir les abus et diagnostiquer les erreurs.'],
+                ['icon' => 'ri-chat-smile-3-line', 'title' => 'Assistant Will', 'text' => 'Vos questions et les réponses de l\'assistant, la page de départ et une empreinte anonymisée de votre connexion (jamais l\'adresse IP en clair) : pour répondre à vos questions et améliorer la FAQ. Ne saisissez pas de données personnelles dans la discussion.'],
+                ['icon' => 'ri-bar-chart-2-line', 'title' => 'Mesure d\'audience', 'text' => 'Pages consultées, date et heure, site d\'origine, type d\'appareil et navigateur, avec une empreinte anonymisée renouvelée chaque jour : pour compter les visites sans cookie et sans vous identifier. Les administrateurs connectés et les robots ne sont pas comptés.'],
             ],
         ]],
         ['type' => 'text', 'data' => [
@@ -44,7 +46,8 @@ return [
             'eyebrow' => 'Destinataires',
             'title' => 'Qui peut accéder à vos données',
             'content' => "<p>Vos données sont destinées aux services habilités de l'Université (secrétariat académique, service des admissions, service financier, communication), chacun pour ce qui le concerne.</p>"
-                . "<p>Elles peuvent être transmises à nos prestataires techniques, dans la stricte limite de leur mission : hébergement du site, envoi des courriels, traitement des paiements (FlexPay et les opérateurs Mobile Money ou bancaires concernés). Elles peuvent enfin être communiquées aux autorités publiques lorsque la loi l'exige.</p>",
+                . "<p>Elles peuvent être transmises à nos prestataires techniques, dans la stricte limite de leur mission : hébergement du site, envoi des courriels, traitement des paiements (FlexPay et les opérateurs Mobile Money ou bancaires concernés). Elles peuvent enfin être communiquées aux autorités publiques lorsque la loi l'exige.</p>"
+                . '<p>Lorsque l\'assistant Will fonctionne avec l\'intelligence artificielle, le texte de vos questions est transmis à notre prestataire <strong>Anthropic</strong> (service Claude) pour générer la réponse. Le bouton « Parler à un conseiller » ouvre WhatsApp, dont l\'utilisation est régie par sa propre politique de confidentialité.</p>',
             'background' => 'light',
         ]],
         ['type' => 'text', 'data' => [
@@ -55,6 +58,7 @@ return [
                 . "<li><strong>Dossiers des étudiants inscrits</strong> : pendant toute la scolarité, puis selon les durées d'archivage des dossiers académiques.</li>"
                 . "<li><strong>Données de paiement</strong> : selon les durées prévues par la réglementation comptable.</li>"
                 . "<li><strong>Lettre d'information</strong> : jusqu'à votre désinscription ; les inscriptions jamais confirmées sont supprimées.</li>"
+                . '<li><strong>Conversations avec l\'assistant Will</strong> : 90 jours, puis suppression automatique.</li><li><strong>Mesure d\'audience</strong> : 90 jours pour le détail des pages vues ; au-delà, seuls des totaux anonymes par jour sont conservés.</li>'
                 . "<li><strong>Journaux techniques</strong> : quelques semaines.</li></ul>",
             'background' => 'white',
         ]],
