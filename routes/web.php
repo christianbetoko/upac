@@ -58,6 +58,9 @@ Route::prefix('medias')->name('media.')->group(function () {
     Route::get('/podcasts/{slug}', \App\Livewire\Media\PodcastPage::class)->name('podcast');
 });
 
+// Collecte des programmes de cours auprès des filières (lien privé envoyé par l'administration)
+Route::get('/collecte-programme/{token}', \App\Livewire\ProgramRequestPage::class)->middleware('throttle:60,1')->name('program-request');
+
 // Plan du site (page lisible) et sitemap.xml (moteurs de recherche)
 Route::get('/plan-du-site', \App\Livewire\SitemapPage::class)->name('sitemap');
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'xml'])->name('sitemap.xml');
