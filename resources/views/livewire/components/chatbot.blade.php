@@ -1,15 +1,23 @@
 {{-- Assistant du site (Will) : bulle en bas à droite, conversation conservée de page en page. --}}
 <div class="upac-chat {{ $open ? 'is-open' : '' }}" @if(! $enabled) hidden @endif
-     x-data
-     x-init="$watch('$wire.messages', () => $nextTick(() => { const b = $refs.body; if (b) b.scrollTop = b.scrollHeight }))">
+     x-data="{ talking: false, timer: null }"
+     x-init="$watch('$wire.messages', (list) => {
+         $nextTick(() => { const b = $refs.body; if (b) b.scrollTop = b.scrollHeight });
+         const last = list && list.length ? list[list.length - 1] : null;
+         if (last && last.role !== 'user') {
+             talking = true; clearTimeout(timer);
+             timer = setTimeout(() => talking = false, Math.min(6000, Math.max(1600, (last.text || '').length * 30)));
+         }
+     })">
 
     @if($open)
         <section class="upac-chat-panel" role="dialog" aria-label="Discussion avec {{ $name }}, assistant de l'UPAC">
             <header class="upac-chat-head">
-                <span class="upac-chat-avatar" aria-hidden="true">@include('partials.will-robot', ['size' => 30])</span>
+                <span class="upac-chat-avatar" aria-hidden="true" :class="{ 'is-talking': talking }" wire:loading.class="is-talking" wire:target="send, ask">@include('partials.will-robot', ['size' => 30])</span>
                 <div class="upac-chat-title">
                     <strong>{{ $name }}</strong>
-                    <span><i class="upac-chat-dot"></i> {{ __('Assistant virtuel de l\'UPAC') }}</span>
+                    <span wire:loading.remove wire:target="send, ask"><i class="upac-chat-dot"></i> <span x-text="talking ? @js(__('répond…')) : @js(__('Assistant virtuel de l\'UPAC'))">{{ __('Assistant virtuel de l\'UPAC') }}</span></span>
+                    <span wire:loading wire:target="send, ask"><i class="upac-chat-dot"></i> {{ __('écrit…') }}</span>
                 </div>
                 @if($messages)
                     <button type="button" class="upac-chat-icon" wire:click="restart" title="{{ __('Nouvelle conversation') }}" aria-label="{{ __('Nouvelle conversation') }}"><i class="ri-refresh-line"></i></button>
@@ -32,8 +40,11 @@
                     </div>
                 @endforeach
 
-                <div class="upac-chat-msg is-bot is-typing" wire:loading.flex wire:target="send, ask" aria-label="{{ $name }} écrit">
-                    <span></span><span></span><span></span>
+                <div class="upac-chat-typing is-talking" wire:loading.flex wire:target="send, ask">
+                    <span class="upac-chat-typing-bot" aria-hidden="true">@include('partials.will-robot', ['size' => 26])</span>
+                    <div class="upac-chat-msg is-bot is-typing" aria-label="{{ $name }} {{ __('écrit…') }}">
+                        <span></span><span></span><span></span>
+                    </div>
                 </div>
 
                 @if(! $messages)
@@ -101,6 +112,11 @@
             .upac-chat-msg a { color: #0b4a86; font-weight: 600; text-decoration: underline; }
             .upac-chat-msg.is-bot { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; box-shadow: 0 2px 6px rgba(0, 31, 56, .06); }
             .upac-chat-msg.is-user { align-self: flex-end; background: var(--chat-navy); color: #fff; border-bottom-right-radius: 4px; }
+            /* Le thème colore les paragraphes en gris : on force le blanc dans les bulles du visiteur */
+            .upac-chat-msg.is-user, .upac-chat-msg.is-user p, .upac-chat-msg.is-user a { color: #fff !important; }
+            .upac-chat-typing { align-self: flex-start; align-items: flex-end; gap: 8px; }
+            .upac-chat-typing-bot { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--chat-navy); box-shadow: 0 4px 10px -4px rgba(0, 31, 56, .5); }
+            .upac-chat-typing .upac-chat-msg.is-typing { display: flex; }
             .upac-chat-msg.is-typing { gap: 5px; align-items: center; padding: 14px 16px; }
             .upac-chat-msg.is-typing span { width: 7px; height: 7px; border-radius: 50%; background: #9aa6b8; animation: upacChatDot 1.2s infinite ease-in-out; }
             .upac-chat-msg.is-typing span:nth-child(2) { animation-delay: .15s; } .upac-chat-msg.is-typing span:nth-child(3) { animation-delay: .3s; }
