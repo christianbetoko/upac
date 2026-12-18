@@ -100,9 +100,23 @@
                         </button>
                     </form>
                 @endif
+                @if(\App\Models\CompteBancaire::public()->exists())
+                    <details class="upac-dossier-bank">
+                        <summary><i class="ri-bank-line"></i> {{ __('Payer plutôt par virement ou dépôt bancaire') }}</summary>
+                        @include('partials.how-to-pay', ['compact' => true, 'reference' => $dossier->code])
+                    </details>
+                @endif
             @endif
         </div>
     @endif
+
+    <style>
+        .upac-dossier-bank { margin-top: 18px; text-align: left; }
+        .upac-dossier-bank > summary { cursor: pointer; padding: 12px 16px; border-radius: 14px; background: #f5f7fb; font-weight: 700; color: var(--upac-navy, #001F38); list-style: none; }
+        .upac-dossier-bank > summary::-webkit-details-marker { display: none; }
+        .upac-dossier-bank[open] > summary { margin-bottom: 16px; }
+        .upac-dossier-bank .upac-pay-ways { grid-template-columns: 1fr; }
+    </style>
 
     <div class="upac-dossier-foot">
         <button type="button" wire:click="nouveauDossier" class="upac-dossier-link"><i class="ri-add-line"></i> {{ __('Déposer un autre dossier') }}</button>

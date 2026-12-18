@@ -38,12 +38,24 @@
     @endif
 
     <!-- ============ BLOCS ============ -->
+    @php($autoPayment = $page->slug === 'frais-et-bourses' && ! collect($page->blocks())->contains('type', 'payment'))
     @forelse($page->blocks() as $index => $block)
+        @if($autoPayment && $block['type'] === 'cta')
+            @php($autoPayment = false)
+            <section class="upac-pg-block upac-pg-b-payment is-light">
+                <div class="container upac-reveal">@include('partials.how-to-pay')</div>
+            </section>
+        @endif
         @php($data = $block['data'])
         @php($bg = $data['background'] ?? 'white')
         <section id="section-{{ $index + 1 }}" class="upac-pg-block upac-pg-b-{{ $block['type'] }} is-{{ $bg }}">
             @includeIf('livewire.pages.blocks.' . $block['type'], ['data' => $data, 'img' => $img, 'index' => $index])
         </section>
+        @if($loop->last && $autoPayment)
+            <section class="upac-pg-block upac-pg-b-payment is-light">
+                <div class="container upac-reveal">@include('partials.how-to-pay')</div>
+            </section>
+        @endif
     @empty
         <section class="upac-pg-block">
             <div class="container text-center py-5">

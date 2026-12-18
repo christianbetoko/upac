@@ -143,6 +143,14 @@
             </div>
         </section>
 
+        {{-- ============ COMMENT PAYER ============ --}}
+        <section class="upac-ct-pay">
+            <div class="container">
+                @include('partials.how-to-pay', ['eyebrow' => __('Paiements'), 'intro' => __('Frais d\'inscription, frais académiques : voici les seuls moyens de paiement officiels de l\'université.')])
+            </div>
+        </section>
+        <style>.upac-ct-pay { padding: 70px 0 10px; } @media (max-width: 767px) { .upac-ct-pay { padding-top: 40px; } }</style>
+
         {{-- ============ CARTE ============ --}}
         <section class="upac-ct-map-wrap" wire:ignore>
             <div class="container">

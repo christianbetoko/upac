@@ -97,6 +97,7 @@
                     <li><a href="{{ route('communiques') }}">{{ __('Communiqués') }}</a></li>
                     <li><a href="{{ route('events') }}">{{ __('Événements') }}</a></li>
                     <li><a href="{{ route('blog') }}">{{ __('Actualités') }}</a></li>
+                    <li><a href="{{ route('page', 'frais-et-bourses') }}#comment-payer">{{ __('Comment payer ?') }}</a></li>
                     <li><a href="{{ route('faq') }}">{{ __('Foire aux questions') }}</a></li>
                     <li><a href="{{ route('orientation') }}">{{ __('Quelle filière pour moi ?') }}</a></li>
                     <li><a href="{{ route('careers') }}">{{ __('Carrières : stages et emplois') }}</a></li>

@@ -450,6 +450,19 @@ class StaticPageResource extends Resource
                         ->columnSpanFull(),
                 ]),
 
+            Block::make('payment')
+                ->label('Comment payer (comptes bancaires)')
+                ->icon('heroicon-o-banknotes')
+                ->schema([
+                    Forms\Components\Placeholder::make('payment_help')
+                        ->label('')
+                        ->content('Affiche le paiement en ligne, les comptes bancaires actifs (Finance → Comptes Bancaires), le guichet et l\'avertissement anti-fraude.')
+                        ->columnSpanFull(),
+                    Forms\Components\TextInput::make('title')->label('Titre (facultatif)')->placeholder('Comment payer ?')->maxLength(120),
+                    Forms\Components\TextInput::make('intro')->label('Introduction (facultative)')->maxLength(255),
+                    static::background(),
+                ])->columns(2),
+
             Block::make('cta')
                 ->label('Appel à l\'action')
                 ->icon('heroicon-o-cursor-arrow-rays')

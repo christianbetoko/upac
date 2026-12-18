@@ -521,6 +521,9 @@
                                     <span><i class="ri-store-2-line" aria-hidden="true"></i> {{ __('Guichet') }}</span>
                                 </div>
                                 <small><i class="ri-shield-check-line" aria-hidden="true"></i> {{ __('Paiement sécurisé par FlexPay') }}</small>
+                                @if(\App\Models\CompteBancaire::public()->exists())
+                                    <a href="{{ route('page', 'frais-et-bourses') }}#comment-payer" class="upac-adm-fee-bank"><i class="ri-bank-line" aria-hidden="true"></i> {{ __('Virement bancaire : voir nos comptes officiels') }}</a>
+                                @endif
                             </div>
 
                             <!-- Pièces à préparer -->
@@ -1003,6 +1006,8 @@
             .upac-adm-fee p { margin: 0 0 16px; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.6; }
             .upac-adm-fee-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
             .upac-adm-fee-ways span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 20px; background: rgba(255,255,255,.1); font-size: 12.5px; font-weight: 600; }
+            .upac-adm-fee-bank { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--upac-yellow, #FDC72F); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+            .upac-adm-fee-bank:hover { color: #fff; }
             .upac-adm-fee > small { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.6); font-size: 12.5px; }
 
             .upac-adm-docs h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 18px; color: var(--admission-ink); }
