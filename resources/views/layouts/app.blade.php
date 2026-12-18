@@ -11,7 +11,7 @@
         <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="template-version" content="1.0.1">
-     <title>{{ $title ?? config('app.name') }}</title>
+     <title>{{ isset($title) ? __($title) : config('app.name') }}</title>
     <meta name="description" content="Bienvenue sur le site officiel de l'Université Panafricaine du Congo (U.PA.C). Découvrez nos programmes académiques, nos actualités et nos événements.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Christian Betoko">
@@ -34,6 +34,11 @@
     <link rel="stylesheet" href="{{asset('assets/css/vendor/remixicon.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
     @include('partials.upac-design')
+    @include('partials.schema-org')
+    @foreach(\App\Support\Locale::SUPPORTED as $code => $label)
+        <link rel="alternate" hreflang="{{ $code }}" href="{{ \App\Support\Locale::switchUrl($code) }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ \App\Support\Locale::switchUrl('fr') }}">
 	@if(View::hasSection('meta_tags'))
         @yield('meta_tags')
     @else

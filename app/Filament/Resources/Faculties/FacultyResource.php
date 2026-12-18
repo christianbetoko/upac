@@ -75,6 +75,7 @@ class FacultyResource extends Resource
                         ->default(true)
                         ->required(),
                 ])->columns(1),
+            \App\Filament\Support\EnglishFields::section(['name' => ['Nom (anglais)', 'text'], 'description' => ['Description (anglais)', 'textarea']])
         ]);
     }
 

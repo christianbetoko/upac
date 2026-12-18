@@ -14,6 +14,8 @@ use Illuminate\Support\Collection;
  */
 class Program extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     use HasDocument;
 
 

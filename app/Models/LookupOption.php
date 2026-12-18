@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 /** Une option d'une liste de référence (catégorie, type, rôle, devise…), gérée dans le backoffice. */
 class LookupOption extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     protected const CACHE_KEY = 'lookup_options:v1';
 
     /** Mémoire de la requête en cours (évite de relire le cache à chaque appel). */
@@ -54,14 +56,14 @@ class LookupOption extends Model
     }
 
     /** Toutes les options, groupées par liste et triées (lecture en cache). */
-    protected static function grouped(): array
+    public static function grouped(): array
     {
         return static::$memo ??= Cache::rememberForever(self::CACHE_KEY, function () {
             try {
                 return static::query()->orderBy('sort')->orderBy('label')
-                    ->get(['list', 'value', 'label', 'color', 'icon', 'is_active'])
+                    ->get(['list', 'value', 'label', 'color', 'icon', 'is_active', 'translations'])
                     ->groupBy('list')
-                    ->map(fn ($items) => $items->map(fn ($o) => $o->only(['value', 'label', 'color', 'icon', 'is_active']))->values()->all())
+                    ->map(fn ($items) => $items->map(fn ($o) => $o->only(['value', 'label', 'color', 'icon', 'is_active']) + ['label_en' => data_get($o->translations, 'en.label')])->values()->all())
                     ->all();
             } catch (\Throwable) {
                 return []; // table pas encore migrée
@@ -79,7 +81,7 @@ class LookupOption extends Model
 
         return collect(static::grouped()[$list] ?? [])
             ->filter(fn ($o) => $o['is_active'] || in_array($o['value'], $keep, true))
-            ->mapWithKeys(fn ($o) => [$o['value'] => $o['label']])
+            ->mapWithKeys(fn ($o) => [$o['value'] => static::localized($o)])
             ->all();
     }
 
@@ -91,7 +93,13 @@ class LookupOption extends Model
         }
         $option = collect(static::grouped()[$list] ?? [])->firstWhere('value', $value);
 
-        return $option['label'] ?? $fallback ?? Str::ucfirst(str_replace('_', ' ', $value));
+        return $option ? static::localized($option) : ($fallback ?? Str::ucfirst(str_replace('_', ' ', $value)));
+    }
+
+    /** Libellé dans la langue affichée (anglais si renseigné sur la version /en, sinon français). */
+    protected static function localized(array $option): string
+    {
+        return \App\Support\Locale::isEn() && filled($option['label_en'] ?? null) ? $option['label_en'] : $option['label'];
     }
 
     public static function has(string $list, ?string $value): bool

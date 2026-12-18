@@ -1,4 +1,4 @@
-{{-- Assistant du site (William) : bulle en bas à droite, conversation conservée de page en page. --}}
+{{-- Assistant du site (Will) : bulle en bas à droite, conversation conservée de page en page. --}}
 <div class="upac-chat {{ $open ? 'is-open' : '' }}" @if(! $enabled) hidden @endif
      x-data
      x-init="$watch('$wire.messages', () => $nextTick(() => { const b = $refs.body; if (b) b.scrollTop = b.scrollHeight }))">
@@ -9,17 +9,17 @@
                 <span class="upac-chat-avatar" aria-hidden="true"><i class="ri-graduation-cap-fill"></i></span>
                 <div class="upac-chat-title">
                     <strong>{{ $name }}</strong>
-                    <span><i class="upac-chat-dot"></i> Assistant virtuel de l'UPAC</span>
+                    <span><i class="upac-chat-dot"></i> {{ __('Assistant virtuel de l\'UPAC') }}</span>
                 </div>
                 @if($messages)
-                    <button type="button" class="upac-chat-icon" wire:click="restart" title="Nouvelle conversation" aria-label="Nouvelle conversation"><i class="ri-refresh-line"></i></button>
+                    <button type="button" class="upac-chat-icon" wire:click="restart" title="{{ __('Nouvelle conversation') }}" aria-label="{{ __('Nouvelle conversation') }}"><i class="ri-refresh-line"></i></button>
                 @endif
-                <button type="button" class="upac-chat-icon" wire:click="toggle" aria-label="Fermer la discussion"><i class="ri-close-line"></i></button>
+                <button type="button" class="upac-chat-icon" wire:click="toggle" aria-label="{{ __('Fermer la discussion') }}"><i class="ri-close-line"></i></button>
             </header>
 
             <div class="upac-chat-body" x-ref="body" x-init="$el.scrollTop = $el.scrollHeight" aria-live="polite">
                 <div class="upac-chat-msg is-bot">
-                    <p>Mbote ! Je suis <strong>{{ $name }}</strong>, l'assistant virtuel de l'Université Panafricaine du Congo. Posez-moi vos questions sur les formations, l'admission ou la vie à l'UPAC.</p>
+                    <p>{{ __('Mbote ! Je suis') }} <strong>{{ $name }}</strong>{{ __(', l\'assistant virtuel de l\'Université Panafricaine du Congo. Posez-moi vos questions sur les formations, l\'admission ou la vie à l\'UPAC.') }}</p>
                 </div>
 
                 @foreach($messages as $message)
@@ -45,12 +45,18 @@
                 @endif
             </div>
 
+            @if($whatsapp)
+                <a class="upac-chat-human" href="{{ $whatsapp }}" target="_blank" rel="noopener">
+                    <i class="ri-whatsapp-line" aria-hidden="true"></i> {{ __('Parler à un conseiller sur WhatsApp') }}
+                </a>
+            @endif
+
             <form class="upac-chat-form" wire:submit="send">
                 <input type="text" wire:model="website" class="upac-chat-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <label for="upac-chat-input" class="visually-hidden">Votre question</label>
-                <input id="upac-chat-input" type="text" wire:model="question" maxlength="500" placeholder="Écrivez votre question…" autocomplete="off" required
+                <label for="upac-chat-input" class="visually-hidden">{{ __('Votre question') }}</label>
+                <input id="upac-chat-input" type="text" wire:model="question" maxlength="500" placeholder="{{ __('Écrivez votre question…') }}" autocomplete="off" required
                        wire:loading.attr="disabled" wire:target="send, ask" x-init="$el.focus()">
-                <button type="submit" aria-label="Envoyer" wire:loading.attr="disabled" wire:target="send, ask"><i class="ri-send-plane-2-fill"></i></button>
+                <button type="submit" aria-label="{{ __('Envoyer') }}" wire:loading.attr="disabled" wire:target="send, ask"><i class="ri-send-plane-2-fill"></i></button>
             </form>
             <p class="upac-chat-note">{{ $name }} peut se tromper : vérifiez les informations importantes auprès de l'université.</p>
         </section>
@@ -58,7 +64,7 @@
 
     <button type="button" class="upac-chat-launcher" wire:click="toggle" aria-label="{{ $open ? 'Fermer la discussion' : 'Discuter avec ' . $name . ', l\'assistant de l\'UPAC' }}" aria-expanded="{{ $open ? 'true' : 'false' }}">
         <i class="{{ $open ? 'ri-close-line' : 'ri-chat-smile-3-fill' }}" aria-hidden="true"></i>
-        @unless($open)<span class="upac-chat-launcher-label">Une question ?</span>@endunless
+        @unless($open)<span class="upac-chat-launcher-label">{{ __('Une question ?') }}</span>@endunless
     </button>
 
     @once
@@ -99,6 +105,9 @@
             .upac-chat-form button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--chat-yellow); color: var(--chat-navy); font-size: 19px; cursor: pointer; }
             .upac-chat-form button:disabled, .upac-chat-form input:disabled { opacity: .6; }
             .upac-chat-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+            .upac-chat-human { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 9px 12px; border-top: 1px solid #e6ebf2; background: #f3fbf6; color: #128c4a; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+            .upac-chat-human:hover { background: #e4f6ea; color: #0d6e3a; }
+            .upac-chat-human i { font-size: 18px; }
             .upac-chat-note { margin: 0; padding: 0 14px 10px; background: #fff; font-size: 11.5px; color: #7a8699; text-align: center; }
             @media (max-width: 575px) {
                 .upac-chat { right: 20px; bottom: 76px; }

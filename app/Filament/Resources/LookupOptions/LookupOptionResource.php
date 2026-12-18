@@ -70,6 +70,7 @@ class LookupOptionResource extends Resource
                 ->helperText('Une option masquée reste affichée sur les contenus qui l\'utilisent déjà.')
                 ->default(true)
                 ->disabled(fn (?LookupOption $record) => (bool) $record?->is_system),
+            \App\Filament\Support\EnglishFields::section(['label' => ['Libellé (anglais)', 'text']])->columnSpanFull(),
         ])->columns(2);
     }
 

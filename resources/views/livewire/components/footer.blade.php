@@ -17,11 +17,11 @@
             <div class="upac-ft-cta">
                 <div>
                     <span class="upac-ft-cta-badge"><span></span> Inscriptions {{ $academicYear }}-{{ $academicYear + 1 }} ouvertes</span>
-                    <h2>Prêt à rejoindre <em>l'UPAC</em> ?</h2>
+                    <h2>{{ __('Prêt à rejoindre') }} <em>{{ __('l\'UPAC') }}</em> ?</h2>
                 </div>
                 <div class="upac-ft-cta-btns">
-                    <a href="{{ route('admission') }}" class="upac-ft-btn is-yellow">Je m'inscris <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                    <a href="{{ route('contact') }}" class="upac-ft-btn is-glass">Nous contacter</a>
+                    <a href="{{ route('admission') }}" class="upac-ft-btn is-yellow">{{ __('Je m\'inscris') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                    <a href="{{ route('contact') }}" class="upac-ft-btn is-glass">{{ __('Nous contacter') }}</a>
                 </div>
             </div>
         </div>
@@ -37,16 +37,16 @@
     <div class="container">
         <div class="upac-ft-main">
             <div class="upac-ft-brand">
-                <a href="{{ route('home') }}" class="upac-ft-logo" aria-label="Accueil">
+                <a href="{{ route('home') }}" class="upac-ft-logo" aria-label="{{ __('Accueil') }}">
                     @if($enterprise?->logo_without_bg)
                         <img src="{{ asset('storage/' . $enterprise->logo_without_bg) }}" alt="{{ $enterprise->name }}" width="76" height="76">
                     @endif
                     <span>
-                        <strong>U.PA.C</strong>
-                        <small>Université Panafricaine du Congo</small>
+                        <strong>{{ __('U.PA.C') }}</strong>
+                        <small>{{ __('Université Panafricaine du Congo') }}</small>
                     </span>
                 </a>
-                <p>Pionnière du système LMD en RDC, l'UPAC forme depuis 2010 une élite compétente, engagée et ouverte sur l'Afrique et le monde.</p>
+                <p>{{ __('Pionnière du système LMD en RDC, l\'UPAC forme depuis 2010 une élite compétente, engagée et ouverte sur l\'Afrique et le monde.') }}</p>
                 @if($enterprise?->slogan)
                     <span class="upac-ft-slogan">{{ str_replace('-', ' · ', $enterprise->slogan) }}</span>
                 @endif
@@ -72,52 +72,56 @@
                 @endif
             </div>
 
-            <nav class="upac-ft-col" aria-label="Formations">
-                <h3>Formations</h3>
+            <nav class="upac-ft-col" aria-label="{{ __('Formations') }}">
+                <h3>{{ __('Formations') }}</h3>
                 <ul>
                     @foreach($departments as $department)
-                        <li><a href="{{ route('filiere', $department->slug) }}">{{ $department->name }}</a></li>
+                        <li><a href="{{ route('filiere', $department->slug) }}">{{ $department->tr('name') }}</a></li>
                     @endforeach
                 </ul>
             </nav>
 
-            <nav class="upac-ft-col" aria-label="L'université">
-                <h3>L'université</h3>
+            <nav class="upac-ft-col" aria-label="{{ __('L\'université') }}">
+                <h3>{{ __('L\'université') }}</h3>
                 <ul>
                     @foreach($pages as $page)
-                        <li><a href="{{ route('page', $page->slug) }}">{{ $pageLabels[$page->slug] ?? $page->title }}</a></li>
+                        <li><a href="{{ route('page', $page->slug) }}">{{ isset($pageLabels[$page->slug]) ? __($pageLabels[$page->slug]) : $page->tr('title') }}</a></li>
                     @endforeach
                 </ul>
             </nav>
 
-            <nav class="upac-ft-col" aria-label="Liens utiles">
-                <h3>Liens utiles</h3>
+            <nav class="upac-ft-col" aria-label="{{ __('Liens utiles') }}">
+                <h3>{{ __('Liens utiles') }}</h3>
                 <ul>
-                    <li><a href="{{ route('admission') }}">Admission</a></li>
-                    <li><a href="{{ route('communiques') }}">Communiqués</a></li>
-                    <li><a href="{{ route('events') }}">Événements</a></li>
-                    <li><a href="{{ route('blog') }}">Actualités</a></li>
-                    <li><a href="{{ route('faq') }}">Foire aux questions</a></li>
-                    <li><a href="{{ route('contact') }}">Contact</a></li>
-                    <li><a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener">Espace étudiant <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
+                    <li><a href="{{ route('admission') }}">{{ __('Admission') }}</a></li>
+                    <li><a href="{{ route('communiques') }}">{{ __('Communiqués') }}</a></li>
+                    <li><a href="{{ route('events') }}">{{ __('Événements') }}</a></li>
+                    <li><a href="{{ route('blog') }}">{{ __('Actualités') }}</a></li>
+                    <li><a href="{{ route('faq') }}">{{ __('Foire aux questions') }}</a></li>
+                    <li><a href="{{ route('orientation') }}">{{ __('Quelle filière pour moi ?') }}</a></li>
+                    <li><a href="{{ route('careers') }}">{{ __('Carrières : stages et emplois') }}</a></li>
+                    <li><a href="{{ route('verification') }}">{{ __('Vérifier un diplôme') }}</a></li>
+                    <li><a href="{{ route('access') }}">{{ __('Plan d\'accès') }}</a></li>
+                    <li><a href="{{ route('contact') }}">{{ __('Contact') }}</a></li>
+                    <li><a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener">{{ __('Espace étudiant') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
-    <div class="upac-ft-wordmark" aria-hidden="true">U.PA.C</div>
+    <div class="upac-ft-wordmark" aria-hidden="true">{{ __('U.PA.C') }}</div>
 
     <div class="upac-ft-bottom">
         <div class="container">
             <div class="upac-ft-bottom-inner">
                 <p>© {{ now()->year }} Université Panafricaine du Congo. Tous droits réservés.</p>
-                <nav class="upac-ft-legal" aria-label="Informations légales">
-                    <a href="{{ route('page', 'conditions-d-utilisation') }}">Conditions d'utilisation</a>
-                    <a href="{{ route('page', 'politique-de-confidentialite') }}">Confidentialité</a>
-                    <a href="{{ route('sitemap') }}">Plan du site</a>
+                <nav class="upac-ft-legal" aria-label="{{ __('Informations légales') }}">
+                    <a href="{{ route('page', 'conditions-d-utilisation') }}">{{ __('Conditions d\'utilisation') }}</a>
+                    <a href="{{ route('page', 'politique-de-confidentialite') }}">{{ __('Confidentialité') }}</a>
+                    <a href="{{ route('sitemap') }}">{{ __('Plan du site') }}</a>
                 </nav>
                 @if($enterprise?->show_credit ?? true)
-                <p>Développé par <a target="_blank" rel="noopener" href="https://christianbetoko.dev">Christian Betoko</a></p>
+                <p>{{ __('Développé par') }} <a target="_blank" rel="noopener" href="https://christianbetoko.dev">{{ __('Christian Betoko') }}</a></p>
                 @endif
             </div>
         </div>

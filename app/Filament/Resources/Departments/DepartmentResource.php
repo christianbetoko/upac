@@ -168,6 +168,19 @@ class DepartmentResource extends Resource
                                 ->itemLabel(fn (array $state) => $state['name'] ?? null),
                         ]),
 
+                    Tab::make('English')
+                        ->icon('heroicon-o-language')
+                        ->schema([
+                            \Filament\Schemas\Components\Text::make('Version anglaise de la filière, affichée sur /en. Un champ vide affiche le texte français.'),
+                            ...\App\Filament\Support\EnglishFields::fields([
+                                'name' => ['Nom de la filière (anglais)', 'text'],
+                                'tagline' => ['Accroche (anglais)', 'text'],
+                                'description' => ['Description courte (anglais)', 'textarea'],
+                                'content' => ['Présentation détaillée (anglais)', 'rich'],
+                                'meta_description' => ['Description pour Google (anglais)', 'textarea'],
+                            ]),
+                        ]),
+
                     Tab::make('Photos')
                         ->icon('heroicon-o-photo')
                         ->badge(fn (?Department $record) => count($record?->gallery ?? []) ?: null)

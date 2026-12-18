@@ -78,6 +78,34 @@ class StaticPageResource extends Resource
                                 ->columnSpanFull(),
                         ]),
 
+                    Tab::make('English')
+                        ->icon('heroicon-o-language')
+                        ->schema([
+                            \Filament\Schemas\Components\Text::make('Version anglaise de la page, affichée sur /en. Laissez vide pour afficher le français. Astuce : « Copier les blocs français » puis traduisez chaque bloc.'),
+                            ...\App\Filament\Support\EnglishFields::fields([
+                                'title' => ['Titre (anglais)', 'text'],
+                                'eyebrow' => ['Surtitre (anglais)', 'text'],
+                                'subtitle' => ['Sous-titre (anglais)', 'textarea'],
+                                'meta_description' => ['Description pour Google (anglais)', 'textarea'],
+                            ]),
+                            Builder::make('translations.en.sections')
+                                ->label('Blocs de la page (anglais)')
+                                ->blocks(static::blocks())
+                                ->blockPickerColumns(3)
+                                ->blockIcons()
+                                ->collapsible()->collapsed()
+                                ->cloneable()
+                                ->reorderableWithButtons()
+                                ->addActionLabel('Ajouter un bloc')
+                                ->hintAction(
+                                    Action::make('copyFrench')->label('Copier les blocs français')->icon('heroicon-o-document-duplicate')
+                                        ->requiresConfirmation()
+                                        ->modalDescription('Les blocs anglais actuels seront remplacés par une copie des blocs français, à traduire ensuite.')
+                                        ->action(fn (\Filament\Schemas\Components\Utilities\Get $get, \Filament\Schemas\Components\Utilities\Set $set) => $set('translations.en.sections', $get('sections')))
+                                )
+                                ->columnSpanFull(),
+                        ]),
+
                     Tab::make('En-tête & publication')
                         ->icon('heroicon-o-photo')
                         ->schema([

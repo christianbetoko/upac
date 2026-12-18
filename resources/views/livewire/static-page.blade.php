@@ -1,8 +1,8 @@
 <div>
 @section('meta_tags')
-    <meta name="description" content="{{ $page->meta_description ?: $page->subtitle }}">
-    <meta property="og:title" content="{{ $page->title }} - U.PA.C">
-    <meta property="og:description" content="{{ $page->meta_description ?: $page->subtitle }}">
+    <meta name="description" content="{{ $page->tr('meta_description') ?: $page->tr('subtitle') }}">
+    <meta property="og:title" content="{{ $page->tr('title') }} - U.PA.C">
+    <meta property="og:description" content="{{ $page->tr('meta_description') ?: $page->tr('subtitle') }}">
     <meta property="og:image" content="{{ $page->heroUrl() }}">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -16,19 +16,19 @@
 <main class="upac-pg">
     <!-- ============ EN-TÊTE ============ -->
     <x-upac-hero
-        :kicker="$page->eyebrow"
-        :title="e($page->title)"
-        :subtitle="$page->subtitle"
+        :kicker="$page->tr('eyebrow')"
+        :title="e($page->tr('title'))"
+        :subtitle="$page->tr('subtitle')"
         :image="$page->heroUrl()"
-        :crumbs="array_values(array_filter([$page->groupLabel(), $page->title]))"
+        :crumbs="array_values(array_filter([$page->groupLabel(), $page->tr('title')]))"
         wave="#fff" />
 
     @if(count($outline) >= 3)
     <!-- ============ SOMMAIRE ============ -->
-    <nav class="upac-pg-outline" aria-label="Sommaire de la page">
+    <nav class="upac-pg-outline" aria-label="{{ __('Sommaire de la page') }}">
         <div class="container">
             <div class="upac-pg-outline-inner">
-                <span class="upac-pg-outline-label"><i class="ri-list-unordered"></i> Sommaire</span>
+                <span class="upac-pg-outline-label"><i class="ri-list-unordered"></i> {{ __('Sommaire') }}</span>
                 @foreach($outline as $item)
                     <a href="#{{ $item['id'] }}" data-spy="{{ $item['id'] }}">{{ \Illuminate\Support\Str::limit($item['title'], 40) }}</a>
                 @endforeach
@@ -48,7 +48,7 @@
         <section class="upac-pg-block">
             <div class="container text-center py-5">
                 <i class="ri-draft-line" style="font-size: 48px; color: var(--rs-theme-blue)"></i>
-                <p class="mt-3">Le contenu de cette page sera bientôt disponible.</p>
+                <p class="mt-3">{{ __('Le contenu de cette page sera bientôt disponible.') }}</p>
             </div>
         </section>
     @endforelse
@@ -58,12 +58,12 @@
     <section class="upac-pg-block upac-pg-siblings is-light">
         <div class="container">
             <span class="upac-pg-eyebrow">{{ $page->groupLabel() }}</span>
-            <h2 class="upac-pg-h2">À découvrir aussi</h2>
+            <h2 class="upac-pg-h2">{{ __('À découvrir aussi') }}</h2>
             <div class="upac-pg-siblings-grid">
                 @foreach($siblings as $sibling)
                 <a href="{{ route('page', $sibling->slug) }}" class="upac-pg-sibling upac-reveal" style="--d: {{ $loop->index * 70 }}ms">
                     <span class="upac-pg-sibling-img" style="background-image: url('{{ $sibling->heroUrl() }}')"></span>
-                    <span class="upac-pg-sibling-title">{{ $sibling->title }}</span>
+                    <span class="upac-pg-sibling-title">{{ $sibling->tr('title') }}</span>
                     <i class="ri-arrow-right-up-line"></i>
                 </a>
                 @endforeach

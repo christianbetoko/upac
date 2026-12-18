@@ -181,7 +181,7 @@ class FaqSeeder extends Seeder
                 ['q' => 'Comment recevoir les actualités de l\'UPAC ?',
                     'a' => '<p>Abonnez-vous à la lettre d\'information en bas de chaque page du site : actualités, événements, dates d\'inscription et communiqués importants, directement dans votre boîte mail. Vous pouvez vous désinscrire en un clic.</p>'],
                 ['q' => 'Je n\'ai pas trouvé la réponse à ma question, que faire ?',
-                    'a' => '<p>Posez votre question à William, l\'assistant du site (bulle « Une question ? » en bas à droite), ou écrivez-nous via la ' . $contact . ' : chaque message est lu et transmis au service concerné.</p>'],
+                    'a' => '<p>Posez votre question à Will, l\'assistant du site (bulle « Une question ? » en bas à droite), ou écrivez-nous via la ' . $contact . ' : chaque message est lu et transmis au service concerné.</p>'],
             ]],
         ];
     }

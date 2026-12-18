@@ -25,10 +25,10 @@ class StaticPage extends Component
 
         // Pages de la même rubrique, pour la navigation en bas de page
         $siblings = $page->menu_group
-            ? Page::active()->where('menu_group', $page->menu_group)->whereKeyNot($page->id)->orderBy('sort')->get(['title', 'slug', 'hero_image'])
+            ? Page::active()->where('menu_group', $page->menu_group)->whereKeyNot($page->id)->orderBy('sort')->get(['title', 'slug', 'hero_image', 'translations'])
             : collect();
 
         return view('livewire.static-page', compact('page', 'siblings'))
-            ->title($page->title . ' - U.PA.C');
+            ->title($page->tr('title') . ' - U.PA.C');
     }
 }

@@ -468,3 +468,7 @@
         .upac-header *, .upac-header *::before, .upac-header *::after { transition-duration: .01ms !important; }
     }
 </style>
+<style>
+    .upac-offcanvas-lang { margin: 0 0 22px; }
+    .upac-topbar-right .upac-lang { margin: 0 4px; }
+</style>

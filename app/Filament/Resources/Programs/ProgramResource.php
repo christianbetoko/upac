@@ -188,6 +188,20 @@ class ProgramResource extends Resource
                                 ->maxLength(255),
                         ]),
 
+                    Tab::make('English')
+                        ->icon('heroicon-o-language')
+                        ->schema([
+                            \Filament\Schemas\Components\Text::make('Version anglaise du parcours, affichée sur /en. Un champ vide affiche le texte français.'),
+                            ...\App\Filament\Support\EnglishFields::fields([
+                                'name' => ['Nom du parcours (anglais)', 'text'],
+                                'mention' => ['Mention (anglais)', 'text'],
+                                'diploma' => ['Diplôme délivré (anglais)', 'text'],
+                                'summary' => ['Résumé (anglais)', 'textarea'],
+                                'description' => ['Description (anglais)', 'rich'],
+                                'admission_requirements' => ['Conditions d\'admission (anglais)', 'rich'],
+                            ]),
+                        ]),
+
                     Tab::make('Médias & brochure')
                         ->icon('heroicon-o-photo')
                         ->schema([

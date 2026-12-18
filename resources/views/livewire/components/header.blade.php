@@ -2,13 +2,13 @@
 @if($enterprise && $enterprise->is_maintenance)
    <div class="alert alert-danger alert-dismissible fade show rounded-0 border-0 m-0 py-2 text-white bg-danger" role="alert" style="z-index: 1060; relative: position;">
     <div class="container d-flex align-items-center justify-content-center text-center font-weight-bold">
-        <svg class="bi flex-shrink-0 me-2" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Danger:">
+        <svg class="bi flex-shrink-0 me-2" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="{{ __('Danger:') }}">
             <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
         </svg>
         <div class="small sm:text-base fw-semibold">
-            <strong>Maintenance en cours :</strong> Ce site est actuellement en cours de développement. Certains liens et fonctionnalités peuvent ne pas fonctionner pour le moment.
+            <strong>{{ __('Maintenance en cours :') }}</strong> {{ __('Ce site est actuellement en cours de développement. Certains liens et fonctionnalités peuvent ne pas fonctionner pour le moment.') }}
         </div>
-        <button type="button" class="btn-close btn-close-white p-2.5" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white p-2.5" data-bs-dismiss="alert" aria-label="{{ __('Close') }}"></button>
     </div>
 </div>
 @endif
@@ -18,7 +18,7 @@
         <div class="upac-topbar">
             <div class="upac-topbar-inner">
                 <div class="upac-topbar-left">
-                    <span class="upac-topbar-welcome"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Bienvenue à l'Université Panafricaine du Congo</span>
+                    <span class="upac-topbar-welcome"><i class="ri-graduation-cap-line" aria-hidden="true"></i> {{ __('Bienvenue à l\'Université Panafricaine du Congo') }}</span>
                     @if($enterprise?->phones())
                         <a class="upac-topbar-info" href="{{ $enterprise->telLink() }}"><i class="ri-phone-line" aria-hidden="true"></i> {{ $enterprise->phones()[0] }}</a>
                     @endif
@@ -27,9 +27,10 @@
                     @endif
                 </div>
                 <div class="upac-topbar-right">
-                    <a href="{{ route('admission') }}"><i class="ri-file-list-3-line" aria-hidden="true"></i> Admission</a>
-                    <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> Foire aux questions</a>
-                    <a href="{{ url(config('app.ent_url')) }}" class="upac-topbar-ent" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
+                    <a href="{{ route('admission') }}"><i class="ri-file-list-3-line" aria-hidden="true"></i> {{ __('Admission') }}</a>
+                    <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> {{ __('Foire aux questions') }}</a>
+                    @include('partials.lang-switch')
+                    <a href="{{ url(config('app.ent_url')) }}" class="upac-topbar-ent" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> {{ __('Se connecter') }}</a>
                 </div>
             </div>
         </div>
@@ -81,17 +82,18 @@
                         </div>
                     </div>
                     <div class="upac-offcanvas-quick">
-                        <a href="{{ route('admission') }}" class="is-primary"><i class="ri-file-list-3-line" aria-hidden="true"></i> Admission</a>
-                        <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> FAQ</a>
-                        <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> Se connecter</a>
+                        <a href="{{ route('admission') }}" class="is-primary"><i class="ri-file-list-3-line" aria-hidden="true"></i> {{ __('Admission') }}</a>
+                        <a href="{{ route('faq') }}"><i class="ri-question-line" aria-hidden="true"></i> {{ __('FAQ') }}</a>
+                        <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener"><i class="ri-login-circle-line" aria-hidden="true"></i> {{ __('Se connecter') }}</a>
                     </div>
+                    <div class="upac-offcanvas-lang">@include('partials.lang-switch', ['class' => 'is-light'])</div>
                     <div class="mobile-menu">
                         <div class="rs-offcanvas-menu mb-30">
                             <nav></nav>
                         </div>
                     </div>
                     <div class="offcanvas-contact has-theme-red mb-30">
-                        <h4 class="offcanvas-title-meta">Informations de Contact</h4>
+                        <h4 class="offcanvas-title-meta">{{ __('Informations de Contact') }}</h4>
                         <ul>
                             <li class="d-flex gap-15">
                                 <div class="offcanvas-contact-icon">
@@ -133,7 +135,7 @@
                         </ul>
                     </div>
                     <div class="offcanvas-social has-theme-red">
-                        <h4 class="offcanvas-title-meta">Suivez-nous</h4>
+                        <h4 class="offcanvas-title-meta">{{ __('Suivez-nous') }}</h4>
                         <ul>
                             @if($socials->isNotEmpty())
                                 @foreach($socials as $social)

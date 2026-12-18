@@ -35,7 +35,7 @@
 
         {{-- ============ SLIDER D'ACCUEIL ============ --}}
         @php($slideCount = $heroSlides->count())
-        <section class="upac-hs" wire:ignore aria-roledescription="carrousel" aria-label="À la une"
+        <section class="upac-hs" wire:ignore aria-roledescription="carrousel" aria-label="{{ __('À la une') }}"
                  x-data="{
                     i: 0, n: {{ $slideCount }}, delay: 7000, elapsed: 0, last: null,
                     paused: false, hover: false, reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -96,11 +96,11 @@
                                 <p class="upac-hs-text">{{ $slide['text'] }}</p>
                             @endif
                             <div class="upac-hs-btns">
-                                <a class="upac-hm-btn is-yellow" href="{{ route('admission') }}">Candidater maintenant <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                <a class="upac-hm-btn is-yellow" href="{{ route('admission') }}">{{ __('Candidater maintenant') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
                                 @if($slide['link'])
                                     <a class="upac-hm-btn is-glass" href="{{ $slide['link'] }}" @if($isExternal($slide['link'])) target="_blank" rel="noopener" @endif>{{ $slide['cta'] }}</a>
                                 @else
-                                    <a class="upac-hm-btn is-glass" href="#formations">Nos formations</a>
+                                    <a class="upac-hm-btn is-glass" href="#formations">{{ __('Nos formations') }}</a>
                                 @endif
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                 <div class="upac-hs-navwrap">
                     <div class="container">
                     <div class="upac-hs-nav">
-                        <div class="upac-hs-tabs" role="tablist" aria-label="Choisir une diapositive">
+                        <div class="upac-hs-tabs" role="tablist" aria-label="{{ __('Choisir une diapositive') }}">
                             @foreach($heroSlides as $k => $slide)
                                 <button type="button" role="tab" class="upac-hs-tab" :class="{ 'is-active': i === {{ $k }}, 'is-done': i > {{ $k }} }"
                                         :aria-selected="i === {{ $k }}" @click="go({{ $k }})">
@@ -126,18 +126,18 @@
                         </div>
                         <div class="upac-hs-controls">
                             <span class="upac-hs-count"><b x-text="String(i + 1).padStart(2, '0')">01</b> / {{ str_pad($slideCount, 2, '0', STR_PAD_LEFT) }}</span>
-                            <button type="button" @click="prev()" aria-label="Diapositive précédente"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
-                            <button type="button" @click="paused = !paused" :aria-label="paused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'" :class="{ 'is-paused': paused }">
+                            <button type="button" @click="prev()" aria-label="{{ __('Diapositive précédente') }}"><i class="ri-arrow-left-line" aria-hidden="true"></i></button>
+                            <button type="button" @click="paused = !paused" :aria-label="paused ? @js(__('Reprendre le défilement')) : @js(__('Mettre en pause le défilement'))" :class="{ 'is-paused': paused }">
                                 <i :class="paused ? 'ri-play-fill' : 'ri-pause-fill'" aria-hidden="true"></i>
                             </button>
-                            <button type="button" @click="next()" aria-label="Diapositive suivante"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
+                            <button type="button" @click="next()" aria-label="{{ __('Diapositive suivante') }}"><i class="ri-arrow-right-line" aria-hidden="true"></i></button>
                         </div>
                     </div>
                     </div>
                 </div>
             @endif
 
-            <a href="#formations" class="upac-hs-scroll" aria-label="Défiler vers les formations"><span></span></a>
+            <a href="#formations" class="upac-hs-scroll" aria-label="{{ __('Défiler vers les formations') }}"><span></span></a>
         </section>
 
         {{-- ============ ACCÈS RAPIDES ============ --}}
@@ -146,22 +146,22 @@
                 <div class="upac-hm-quick-grid upac-reveal">
                     <a href="{{ route('admission') }}" class="upac-hm-quick-item is-primary">
                         <i class="ri-user-add-line" aria-hidden="true"></i>
-                        <span><strong>Admission</strong><small>Inscriptions {{ $year }} ouvertes</small></span>
+                        <span><strong>{{ __('Admission') }}</strong><small>Inscriptions {{ $year }} ouvertes</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
                     <a href="#formations" class="upac-hm-quick-item">
                         <i class="ri-graduation-cap-line" aria-hidden="true"></i>
-                        <span><strong>Nos formations</strong><small>{{ $departments->count() }} filières en LMD</small></span>
+                        <span><strong>{{ __('Nos formations') }}</strong><small>{{ $departments->count() }} filières en LMD</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
                     <a href="{{ route('communiques') }}" class="upac-hm-quick-item">
                         <i class="ri-megaphone-line" aria-hidden="true"></i>
-                        <span><strong>Communiqués</strong><small>Informations officielles</small></span>
+                        <span><strong>{{ __('Communiqués') }}</strong><small>{{ __('Informations officielles') }}</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
                     <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener" class="upac-hm-quick-item">
                         <i class="ri-door-open-line" aria-hidden="true"></i>
-                        <span><strong>Espace étudiant</strong><small>Cours, notes et suivi</small></span>
+                        <span><strong>{{ __('Espace étudiant') }}</strong><small>{{ __('Cours, notes et suivi') }}</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -185,31 +185,31 @@
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
                         <div class="upac-hm-collage upac-reveal">
-                            <figure class="upac-hm-collage-main"><img src="{{ asset('storage/pages/seed/facade-upac.jpg') }}" alt="Le campus de l'UPAC à Mont-Ngafula" loading="lazy"></figure>
-                            <figure class="upac-hm-collage-small"><img src="{{ asset('storage/pages/seed/amphitheatre.jpg') }}" alt="Un amphithéâtre de l'UPAC" loading="lazy"></figure>
+                            <figure class="upac-hm-collage-main"><img src="{{ asset('storage/pages/seed/facade-upac.jpg') }}" alt="{{ __('Le campus de l\'UPAC à Mont-Ngafula') }}" loading="lazy"></figure>
+                            <figure class="upac-hm-collage-small"><img src="{{ asset('storage/pages/seed/amphitheatre.jpg') }}" alt="{{ __('Un amphithéâtre de l\'UPAC') }}" loading="lazy"></figure>
                             <div class="upac-hm-collage-badge">
                                 <strong>2010</strong>
-                                <span>Agréée par l'État congolais</span>
+                                <span>{{ __('Agréée par l\'État congolais') }}</span>
                             </div>
-                            <div class="upac-hm-collage-chip"><i class="ri-shield-check-line" aria-hidden="true"></i> Diplômes conformes LMD</div>
+                            <div class="upac-hm-collage-chip"><i class="ri-shield-check-line" aria-hidden="true"></i> {{ __('Diplômes conformes LMD') }}</div>
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="upac-hm-head upac-reveal" style="--d: 100ms">
-                            <span class="upac-hm-eyebrow">L'UPAC en bref</span>
-                            <h2 class="upac-hm-title">Une université <em>panafricaine</em> au cœur de Kinshasa</h2>
+                            <span class="upac-hm-eyebrow">{{ __('L\'UPAC en bref') }}</span>
+                            <h2 class="upac-hm-title">{{ __('Une université') }} <em>{{ __('panafricaine') }}</em> {{ __('au cœur de Kinshasa') }}</h2>
                         </div>
                         <div class="upac-reveal" style="--d: 180ms">
-                            <p class="upac-hm-lead">Implantée à Mont-Ngafula, l'Université Panafricaine du Congo a fait dès sa fondation le choix audacieux de l'excellence, de l'innovation et de l'épanouissement.</p>
-                            <p>Laboratoire pionnier du système Licence-Master-Doctorat en République démocratique du Congo, l'UPAC accueille des étudiants venus de toute l'Afrique et forme des cadres compétents, engagés et ouverts sur le monde.</p>
+                            <p class="upac-hm-lead">{{ __('Implantée à Mont-Ngafula, l\'Université Panafricaine du Congo a fait dès sa fondation le choix audacieux de l\'excellence, de l\'innovation et de l\'épanouissement.') }}</p>
+                            <p>{{ __('Laboratoire pionnier du système Licence-Master-Doctorat en République démocratique du Congo, l\'UPAC accueille des étudiants venus de toute l\'Afrique et forme des cadres compétents, engagés et ouverts sur le monde.') }}</p>
                             <ul class="upac-hm-checks">
-                                <li><i class="ri-check-line" aria-hidden="true"></i> Un environnement international et des enseignements adossés à la recherche</li>
-                                <li><i class="ri-check-line" aria-hidden="true"></i> Des classes à effectif réduit et un accompagnement personnalisé</li>
-                                <li><i class="ri-check-line" aria-hidden="true"></i> Une formation ancrée dans les réalités technologiques et numériques</li>
+                                <li><i class="ri-check-line" aria-hidden="true"></i> {{ __('Un environnement international et des enseignements adossés à la recherche') }}</li>
+                                <li><i class="ri-check-line" aria-hidden="true"></i> {{ __('Des classes à effectif réduit et un accompagnement personnalisé') }}</li>
+                                <li><i class="ri-check-line" aria-hidden="true"></i> {{ __('Une formation ancrée dans les réalités technologiques et numériques') }}</li>
                             </ul>
                             <div class="upac-hm-actions">
-                                <a href="{{ route('page', 'a-propos') }}" class="upac-hm-btn is-blue">Découvrir l'université <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                                <a href="{{ route('page', 'historique') }}" class="upac-hm-link">Notre histoire <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                <a href="{{ route('page', 'a-propos') }}" class="upac-hm-btn is-blue">{{ __('Découvrir l\'université') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                <a href="{{ route('page', 'historique') }}" class="upac-hm-link">{{ __('Notre histoire') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -238,18 +238,18 @@
             <div class="container">
                 <div class="upac-hm-head is-split upac-reveal">
                     <div>
-                        <span class="upac-hm-eyebrow">Nos formations</span>
-                        <h2 class="upac-hm-title">Trouvez la filière <em>qui vous ressemble</em></h2>
+                        <span class="upac-hm-eyebrow">{{ __('Nos formations') }}</span>
+                        <h2 class="upac-hm-title">{{ __('Trouvez la filière') }} <em>{{ __('qui vous ressemble') }}</em></h2>
                     </div>
                     <p>{{ $departments->count() }} filières en système LMD, réparties en {{ $faculties->count() }} facultés, pour construire un parcours de la Licence au Master.</p>
                 </div>
 
                 @if($faculties->count() > 1)
-                    <div class="upac-hm-filters upac-reveal" role="tablist" aria-label="Filtrer par faculté">
-                        <button type="button" role="tab" :aria-selected="faculty === 'all'" :class="{ 'is-active': faculty === 'all' }" @click="faculty = 'all'">Toutes <span>{{ $departments->count() }}</span></button>
+                    <div class="upac-hm-filters upac-reveal" role="tablist" aria-label="{{ __('Filtrer par faculté') }}">
+                        <button type="button" role="tab" :aria-selected="faculty === 'all'" :class="{ 'is-active': faculty === 'all' }" @click="faculty = 'all'">{{ __('Toutes') }} <span>{{ $departments->count() }}</span></button>
                         @foreach($faculties as $faculty)
                             <button type="button" role="tab" :aria-selected="faculty === '{{ $faculty->id }}'" :class="{ 'is-active': faculty === '{{ $faculty->id }}' }" @click="faculty = '{{ $faculty->id }}'">
-                                {{ $shortFaculty($faculty->name) }}
+                                {{ $shortFaculty($faculty->tr('name')) }}
                                 <span>{{ $departments->where('faculty_id', $faculty->id)->count() }}</span>
                             </button>
                         @endforeach
@@ -266,8 +266,8 @@
                            x-transition.opacity.duration.300ms>
                             <span class="upac-hm-program-icon"><i class="{{ $department->icon ?: 'ri-graduation-cap-line' }}" aria-hidden="true"></i></span>
                             @if($department->faculty)<span class="upac-hm-program-faculty">{{ $shortFaculty($department->faculty->name) }}</span>@endif
-                            <h3>{{ $department->name }}</h3>
-                            @if($department->tagline)<p>{{ $department->tagline }}</p>@endif
+                            <h3>{{ $department->tr('name') }}</h3>
+                            @if($department->tr('tagline'))<p>{{ $department->tr('tagline') }}</p>@endif
                             <span class="upac-hm-program-foot">
                                 @if($degrees->has($department->id))
                                     <span class="upac-hm-program-tags">
@@ -275,7 +275,7 @@
                                         <span>{{ $department->programs_count }} parcours</span>
                                     </span>
                                 @else
-                                    <span class="upac-hm-program-tags"><span>Système LMD</span></span>
+                                    <span class="upac-hm-program-tags"><span>{{ __('Système LMD') }}</span></span>
                                 @endif
                                 <i class="ri-arrow-right-up-line upac-hm-program-arrow" aria-hidden="true"></i>
                             </span>
@@ -292,12 +292,12 @@
                 <div class="row g-5">
                     <div class="col-lg-5">
                         <div class="upac-hm-why-aside upac-reveal">
-                            <span class="upac-hm-eyebrow">Pourquoi l'UPAC ?</span>
-                            <h2 class="upac-hm-title">Six raisons de nous <em>rejoindre</em></h2>
-                            <p>Une université à taille humaine, exigeante et bienveillante, qui prépare ses étudiants aux défis du continent.</p>
+                            <span class="upac-hm-eyebrow">{{ __('Pourquoi l\'UPAC ?') }}</span>
+                            <h2 class="upac-hm-title">{{ __('Six raisons de nous') }} <em>{{ __('rejoindre') }}</em></h2>
+                            <p>{{ __('Une université à taille humaine, exigeante et bienveillante, qui prépare ses étudiants aux défis du continent.') }}</p>
                             <figure>
-                                <img src="{{ asset('storage/pages/seed/salle-informatique.jpg') }}" alt="Étudiants en salle informatique" loading="lazy">
-                                <figcaption><i class="ri-map-pin-2-fill" aria-hidden="true"></i> Campus de Mont-Ngafula, Kinshasa</figcaption>
+                                <img src="{{ asset('storage/pages/seed/salle-informatique.jpg') }}" alt="{{ __('Étudiants en salle informatique') }}" loading="lazy">
+                                <figcaption><i class="ri-map-pin-2-fill" aria-hidden="true"></i> {{ __('Campus de Mont-Ngafula, Kinshasa') }}</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -322,8 +322,8 @@
         <section class="upac-hm-section is-dark upac-hm-leaders">
             <div class="container">
                 <div class="upac-hm-head is-center upac-reveal">
-                    <span class="upac-hm-eyebrow">Ils portent la vision</span>
-                    <h2 class="upac-hm-title">Le mot de la <em>gouvernance</em></h2>
+                    <span class="upac-hm-eyebrow">{{ __('Ils portent la vision') }}</span>
+                    <h2 class="upac-hm-title">{{ __('Le mot de la') }} <em>{{ __('gouvernance') }}</em></h2>
                 </div>
                 <div class="row g-4">
                     @foreach($leaders as $leader)
@@ -341,7 +341,7 @@
                                     <blockquote>{{ $leader['quote'] }}</blockquote>
                                     <strong>{{ $leader['member']->name }}</strong>
                                     <span>{{ $leader['member']->role }}</span>
-                                    <a href="{{ route('page', $leader['page']) }}" class="upac-hm-link is-light">Lire son message <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                    <a href="{{ route('page', $leader['page']) }}" class="upac-hm-link is-light">{{ __('Lire son message') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                         </div>
@@ -357,11 +357,11 @@
             <div class="container">
                 <div class="upac-hm-head is-split upac-reveal">
                     <div>
-                        <span class="upac-hm-eyebrow">À la une</span>
-                        <h2 class="upac-hm-title">@if($posts->isNotEmpty())Actualités & <em>communiqués</em>@else Les derniers <em>communiqués</em>@endif</h2>
+                        <span class="upac-hm-eyebrow">{{ __('À la une') }}</span>
+                        <h2 class="upac-hm-title">@if($posts->isNotEmpty())Actualités & <em>{{ __('communiqués') }}</em>@else Les derniers <em>{{ __('communiqués') }}</em>@endif</h2>
                     </div>
                     <div class="upac-hm-actions">
-                        @if($posts->isNotEmpty())<a href="{{ route('blog') }}" class="upac-hm-link">Toutes les actualités <i class="ri-arrow-right-line" aria-hidden="true"></i></a>@endif
+                        @if($posts->isNotEmpty())<a href="{{ route('blog') }}" class="upac-hm-link">{{ __('Toutes les actualités') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>@endif
                     </div>
                 </div>
                 <div class="row g-4">
@@ -389,14 +389,14 @@
                             <aside class="upac-hm-board upac-reveal {{ $posts->isEmpty() ? 'is-wide' : '' }}" style="--d: 150ms">
                                 <div class="upac-hm-board-head">
                                     <i class="ri-megaphone-line" aria-hidden="true"></i>
-                                    <span>Communiqués officiels</span>
+                                    <span>{{ __('Communiqués officiels') }}</span>
                                 </div>
                                 <ul>
                                     @foreach($communiques as $communique)
                                         <li>
                                             <a href="{{ route('communique-details', $communique->slug) }}">
                                                 <span class="upac-hm-board-meta">
-                                                    @if($communique->is_pinned)<i class="ri-pushpin-2-fill" aria-label="Épinglé"></i>@endif
+                                                    @if($communique->is_pinned)<i class="ri-pushpin-2-fill" aria-label="{{ __('Épinglé') }}"></i>@endif
                                                     {{ $communique->categoryLabel() }} · {{ $communique->published_at?->translatedFormat('d M Y') }}
                                                 </span>
                                                 <strong>{{ $communique->title }}</strong>
@@ -404,7 +404,7 @@
                                         </li>
                                     @endforeach
                                 </ul>
-                                <a href="{{ route('communiques') }}" class="upac-hm-board-more">Tous les communiqués <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                <a href="{{ route('communiques') }}" class="upac-hm-board-more">{{ __('Tous les communiqués') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                             </aside>
                         </div>
                     @endif
@@ -419,10 +419,10 @@
             <div class="container">
                 <div class="upac-hm-head is-split upac-reveal">
                     <div>
-                        <span class="upac-hm-eyebrow">Agenda</span>
-                        <h2 class="upac-hm-title">Nos prochains <em>événements</em></h2>
+                        <span class="upac-hm-eyebrow">{{ __('Agenda') }}</span>
+                        <h2 class="upac-hm-title">{{ __('Nos prochains') }} <em>{{ __('événements') }}</em></h2>
                     </div>
-                    <a href="{{ route('events') }}" class="upac-hm-link">Tout l'agenda <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a href="{{ route('events') }}" class="upac-hm-link">{{ __('Tout l\'agenda') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
                 <div class="row g-4">
                     @foreach($events as $event)
@@ -436,7 +436,7 @@
                                 <span class="upac-hm-event-body">
                                     <span class="upac-hm-event-meta"><i class="ri-map-pin-line" aria-hidden="true"></i> {{ $event->placeLabel() }}@if($event->timeRange()) · {{ $event->timeRange() }}@endif</span>
                                     <strong>{{ $event->title }}</strong>
-                                    <span class="upac-hm-link">Voir le détail <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                                    <span class="upac-hm-link">{{ __('Voir le détail') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
                                 </span>
                             </a>
                         </div>
@@ -451,10 +451,10 @@
             <div class="container">
                 <div class="upac-hm-head is-split upac-reveal">
                     <div>
-                        <span class="upac-hm-eyebrow">Vie au campus</span>
-                        <h2 class="upac-hm-title">Un cadre pensé pour <em>réussir</em></h2>
+                        <span class="upac-hm-eyebrow">{{ __('Vie au campus') }}</span>
+                        <h2 class="upac-hm-title">{{ __('Un cadre pensé pour') }} <em>{{ __('réussir') }}</em></h2>
                     </div>
-                    <a href="{{ route('page', 'infrastructures') }}" class="upac-hm-link">Nos infrastructures <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a href="{{ route('page', 'infrastructures') }}" class="upac-hm-link">{{ __('Nos infrastructures') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
                 <div class="upac-hm-mosaic">
                     @foreach($campus->take(5) as $photo)
@@ -468,13 +468,13 @@
 
             <template x-teleport="body">
                 <div class="upac-hm-lightbox" x-show="open !== null" x-transition.opacity @keydown.escape.window="open = null" @click.self="open = null" role="dialog" aria-modal="true" style="display: none">
-                    <button type="button" class="upac-hm-lightbox-close" @click="open = null" aria-label="Fermer"><i class="ri-close-line"></i></button>
-                    <button type="button" class="upac-hm-lightbox-nav is-prev" @click="open = (open + photos.length - 1) % photos.length" aria-label="Photo précédente"><i class="ri-arrow-left-s-line"></i></button>
+                    <button type="button" class="upac-hm-lightbox-close" @click="open = null" aria-label="{{ __('Fermer') }}"><i class="ri-close-line"></i></button>
+                    <button type="button" class="upac-hm-lightbox-nav is-prev" @click="open = (open + photos.length - 1) % photos.length" aria-label="{{ __('Photo précédente') }}"><i class="ri-arrow-left-s-line"></i></button>
                     <figure x-show="open !== null">
                         <img :src="open !== null ? photos[open].src : ''" :alt="open !== null ? photos[open].title : ''">
                         <figcaption x-text="open !== null ? photos[open].title : ''"></figcaption>
                     </figure>
-                    <button type="button" class="upac-hm-lightbox-nav is-next" @click="open = (open + 1) % photos.length" aria-label="Photo suivante"><i class="ri-arrow-right-s-line"></i></button>
+                    <button type="button" class="upac-hm-lightbox-nav is-next" @click="open = (open + 1) % photos.length" aria-label="{{ __('Photo suivante') }}"><i class="ri-arrow-right-s-line"></i></button>
                 </div>
             </template>
         </section>
@@ -487,12 +487,12 @@
             <div class="container">
                 <div class="upac-hm-head is-split upac-reveal">
                     <div>
-                        <span class="upac-hm-eyebrow">Nos alumni</span>
-                        <h2 class="upac-hm-title">Ils sont passés par <em>l'UPAC</em></h2>
+                        <span class="upac-hm-eyebrow">{{ __('Nos alumni') }}</span>
+                        <h2 class="upac-hm-title">{{ __('Ils sont passés par') }} <em>{{ __('l\'UPAC') }}</em></h2>
                     </div>
                     <div class="upac-hm-arrows">
-                        <button type="button" @click="scroll(-1)" aria-label="Témoignage précédent"><i class="ri-arrow-left-line"></i></button>
-                        <button type="button" @click="scroll(1)" aria-label="Témoignage suivant"><i class="ri-arrow-right-line"></i></button>
+                        <button type="button" @click="scroll(-1)" aria-label="{{ __('Témoignage précédent') }}"><i class="ri-arrow-left-line"></i></button>
+                        <button type="button" @click="scroll(1)" aria-label="{{ __('Témoignage suivant') }}"><i class="ri-arrow-right-line"></i></button>
                     </div>
                 </div>
             </div>
@@ -522,7 +522,7 @@
                 @endforeach
             </div>
             <div class="container">
-                <a href="{{ route('page', 'alumni') }}" class="upac-hm-link">Lire tous les témoignages <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                <a href="{{ route('page', 'alumni') }}" class="upac-hm-link">{{ __('Lire tous les témoignages') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
             </div>
         </section>
         @endif
@@ -533,17 +533,17 @@
                 <div class="upac-hm-cta upac-reveal">
                     <div class="upac-hm-cta-text">
                         <span class="upac-hm-cta-badge"><span></span> Inscriptions {{ $year }} ouvertes</span>
-                        <h2>Votre avenir commence <em>à l'UPAC</em></h2>
-                        <p>Rejoignez une communauté panafricaine exigeante et bienveillante. L'inscription se fait en ligne, puis par le dépôt de votre dossier au campus.</p>
+                        <h2>{{ __('Votre avenir commence') }} <em>{{ __('à l\'UPAC') }}</em></h2>
+                        <p>{{ __('Rejoignez une communauté panafricaine exigeante et bienveillante. L\'inscription se fait en ligne, puis par le dépôt de votre dossier au campus.') }}</p>
                         <div class="upac-hm-actions">
-                            <a href="{{ route('admission') }}" class="upac-hm-btn is-yellow">Je m'inscris <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                            <a href="{{ route('contact') }}" class="upac-hm-btn is-glass">Poser une question</a>
+                            <a href="{{ route('admission') }}" class="upac-hm-btn is-yellow">{{ __('Je m\'inscris') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                            <a href="{{ route('contact') }}" class="upac-hm-btn is-glass">{{ __('Poser une question') }}</a>
                         </div>
                     </div>
                     <ol class="upac-hm-cta-steps">
-                        <li><span>1</span><div><strong>Inscription en ligne</strong><small>Remplissez le formulaire sur notre site.</small></div></li>
-                        <li><span>2</span><div><strong>Constitution du dossier</strong><small>Diplôme d'État, bulletins, photos, attestations.</small></div></li>
-                        <li><span>3</span><div><strong>Dépôt au campus</strong><small>En présence du candidat, au service des inscriptions.</small></div></li>
+                        <li><span>1</span><div><strong>{{ __('Inscription en ligne') }}</strong><small>{{ __('Remplissez le formulaire sur notre site.') }}</small></div></li>
+                        <li><span>2</span><div><strong>{{ __('Constitution du dossier') }}</strong><small>{{ __('Diplôme d\'État, bulletins, photos, attestations.') }}</small></div></li>
+                        <li><span>3</span><div><strong>{{ __('Dépôt au campus') }}</strong><small>{{ __('En présence du candidat, au service des inscriptions.') }}</small></div></li>
                     </ol>
                 </div>
             </div>

@@ -16,7 +16,7 @@ class Assistant
 
     public static function name(): string
     {
-        return (string) config('services.chatbot.name', 'William');
+        return (string) config('services.chatbot.name', 'Will');
     }
 
     public static function aiAvailable(): bool

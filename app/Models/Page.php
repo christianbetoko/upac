@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Schema;
 
 class Page extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     /** Rubriques proposées dans l'administration (reprennent le menu du site). */
     public const GROUPS = [
         'universite' => "L'université",
@@ -15,6 +17,8 @@ class Page extends Model
         'organisation' => 'Organisation',
         'campus' => 'Campus & vie étudiante',
         'formations' => 'Formations',
+        'admissions' => 'Admissions',
+        'recherche' => 'Recherche',
         'mediatheque' => 'Médiathèque',
         'autre' => 'Autre',
     ];
@@ -76,7 +80,7 @@ class Page extends Model
 
     public function groupLabel(): ?string
     {
-        return static::GROUPS[$this->menu_group] ?? null;
+        return isset(static::GROUPS[$this->menu_group]) ? __(static::GROUPS[$this->menu_group]) : null;
     }
 
     public function heroUrl(): string
@@ -89,7 +93,9 @@ class Page extends Model
     /** Blocs de contenu sous la forme [type, data], en ignorant les blocs vides. */
     public function blocks(): array
     {
-        return collect($this->sections ?? [])
+        $sections = \App\Support\Locale::isEn() && filled(data_get($this->translations, 'en.sections')) ? data_get($this->translations, 'en.sections') : $this->sections;
+
+        return collect($sections ?? [])
             ->filter(fn ($block) => is_array($block) && ! empty($block['type']))
             ->map(fn ($block) => ['type' => $block['type'], 'data' => $block['data'] ?? []])
             ->values()

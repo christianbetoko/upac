@@ -34,8 +34,8 @@ class FaqPage extends Component
             '@type' => 'FAQPage',
             'mainEntity' => $categories->flatMap->faqs->map(fn ($faq) => [
                 '@type' => 'Question',
-                'name' => $faq->question,
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $plain($faq->answer)],
+                'name' => $faq->tr('question'),
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $plain($faq->tr('answer'))],
             ])->values(),
         ];
 

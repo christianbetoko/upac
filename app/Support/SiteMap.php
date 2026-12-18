@@ -30,6 +30,10 @@ class SiteMap
             ['Communiqués officiels', route('communiques'), '0.7'],
             ['Agenda & événements', route('events'), '0.8'],
             ['Foire aux questions', route('faq'), '0.6'],
+            ['Quiz d\'orientation', route('orientation'), '0.7'],
+            ['Carrières : stages et emplois', route('careers'), '0.6'],
+            ['Plan d\'accès et visite du campus', route('access'), '0.5'],
+            ['Vérifier un diplôme', route('verification'), '0.4'],
             ['Contact', route('contact'), '0.6'],
             ['Galerie photos', route('media.photos'), '0.6'],
             ['Galerie vidéos', route('media.videos'), '0.6'],
@@ -108,6 +112,10 @@ class SiteMap
             'links' => [
                 ['label' => 'Admission en ligne', 'url' => route('admission')],
                 ['label' => 'Foire aux questions', 'url' => route('faq')],
+                ['label' => 'Quelle filière pour moi ?', 'url' => route('orientation')],
+                ['label' => 'Carrières : stages et emplois', 'url' => route('careers')],
+                ['label' => 'Plan d\'accès et visite', 'url' => route('access')],
+                ['label' => 'Vérifier un diplôme', 'url' => route('verification')],
                 ['label' => 'Contact', 'url' => route('contact')],
             ],
         ]);
@@ -142,6 +150,7 @@ class SiteMap
         $add(Communique::published()->get(['slug', 'updated_at']), fn ($c) => route('communique-details', $c->slug), '0.5');
         $add(MediaAlbum::published()->whereHas('photos')->get(['slug', 'updated_at']), fn ($a) => route('media.album', $a->slug), '0.5');
         $add(Publication::published()->get(['slug', 'updated_at']), fn ($p) => route('media.publication', $p->slug), '0.6');
+        $add(\App\Models\JobOffer::published()->open()->get(['slug', 'updated_at']), fn ($j) => route('careers.show', $j->slug), '0.5');
         $add(Podcast::published()->get(['slug', 'updated_at']), fn ($p) => route('media.podcast', $p->slug), '0.5');
 
         return $urls->unique(0)->values();

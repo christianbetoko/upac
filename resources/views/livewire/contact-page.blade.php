@@ -11,7 +11,7 @@
         <x-upac-hero
             class="upac-hero--center upac-hero--overlap"
             kicker="Contact"
-            title="Parlons de <em>votre projet</em>"
+            title="{{ __('Parlons de <em>votre projet</em>') }}"
             subtitle="Une question sur nos formations, l'admission ou la vie à l'UPAC ? Notre équipe vous répond."
             :image="asset('storage/pages/seed/facade-upac.jpg')"
             :crumbs="['Contact']" />
@@ -22,29 +22,29 @@
                 <div class="upac-ct-cards">
                     <div class="upac-ct-card upac-reveal">
                         <span class="upac-ct-card-icon"><i class="ri-mail-send-line" aria-hidden="true"></i></span>
-                        <h2>Écrivez-nous</h2>
+                        <h2>{{ __('Écrivez-nous') }}</h2>
                         @if($enterprise?->email)
                             <a href="mailto:{{ $enterprise->email }}">{{ $enterprise->email }}</a>
                         @endif
-                        <a href="#contact-form" class="upac-ct-card-more">Utiliser le formulaire <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+                        <a href="#contact-form" class="upac-ct-card-more">{{ __('Utiliser le formulaire') }} <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
                     </div>
                     <div class="upac-ct-card upac-reveal" style="--d: 90ms">
                         <span class="upac-ct-card-icon"><i class="ri-phone-line" aria-hidden="true"></i></span>
-                        <h2>Appelez-nous</h2>
+                        <h2>{{ __('Appelez-nous') }}</h2>
                         @forelse($phones as $phone)
                             <a href="{{ $enterprise->telLink($phone) }}">{{ $phone }}</a>
                         @empty
-                            <p>Laissez-nous votre message : nous vous rappelons ou vous répondons par e-mail.</p>
+                            <p>{{ __('Laissez-nous votre message : nous vous rappelons ou vous répondons par e-mail.') }}</p>
                         @endforelse
                         @if($phones)
-                            <a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener" class="upac-ct-card-more">Écrire sur WhatsApp <i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+                            <a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener" class="upac-ct-card-more">{{ __('Écrire sur WhatsApp') }} <i class="ri-whatsapp-line" aria-hidden="true"></i></a>
                         @endif
                     </div>
                     <div class="upac-ct-card upac-reveal" style="--d: 180ms">
                         <span class="upac-ct-card-icon"><i class="ri-map-pin-2-line" aria-hidden="true"></i></span>
-                        <h2>Rendez-nous visite</h2>
+                        <h2>{{ __('Rendez-nous visite') }}</h2>
                         <p>{{ $enterprise?->address ?: 'Mont-Ngafula, Kinshasa — RDC' }}</p>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" class="upac-ct-card-more">Itinéraire <i class="ri-direction-line" aria-hidden="true"></i></a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" class="upac-ct-card-more">{{ __('Itinéraire') }} <i class="ri-direction-line" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -59,36 +59,36 @@
                             @if($sent)
                                 <div class="upac-ct-success">
                                     <span><i class="ri-check-double-line" aria-hidden="true"></i></span>
-                                    <h2>Message envoyé !</h2>
-                                    <p>Merci de nous avoir écrit. Une confirmation vous a été envoyée par e-mail et notre équipe vous répondra dans les meilleurs délais.</p>
-                                    <button type="button" wire:click="nouveauMessage" class="upac-ct-btn is-outline">Écrire un autre message</button>
+                                    <h2>{{ __('Message envoyé !') }}</h2>
+                                    <p>{{ __('Merci de nous avoir écrit. Une confirmation vous a été envoyée par e-mail et notre équipe vous répondra dans les meilleurs délais.') }}</p>
+                                    <button type="button" wire:click="nouveauMessage" class="upac-ct-btn is-outline">{{ __('Écrire un autre message') }}</button>
                                 </div>
                             @else
-                                <span class="upac-ct-eyebrow">Formulaire de contact</span>
-                                <h2 class="upac-ct-title">Envoyez-nous un message</h2>
+                                <span class="upac-ct-eyebrow">{{ __('Formulaire de contact') }}</span>
+                                <h2 class="upac-ct-title">{{ __('Envoyez-nous un message') }}</h2>
                                 <p class="upac-ct-sub">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 
                                 <form wire:submit.prevent="envoyer" novalidate>
-                                    <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label for="website">Ne pas remplir</label><input id="website" type="text" wire:model="website" tabindex="-1" autocomplete="off"></div>
+                                    <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label for="website">{{ __('Ne pas remplir') }}</label><input id="website" type="text" wire:model="website" tabindex="-1" autocomplete="off"></div>
                                     <div class="upac-ct-grid">
                                         <div class="upac-ct-field @error('first_name') has-error @enderror">
-                                            <label for="first_name">Prénom *</label>
-                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="first_name" wire:model="first_name" type="text" autocomplete="given-name" placeholder="Votre prénom"></div>
+                                            <label for="first_name">{{ __('Prénom *') }}</label>
+                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="first_name" wire:model="first_name" type="text" autocomplete="given-name" placeholder="{{ __('Votre prénom') }}"></div>
                                             @error('first_name')<small>{{ $message }}</small>@enderror
                                         </div>
                                         <div class="upac-ct-field @error('last_name') has-error @enderror">
-                                            <label for="last_name">Nom *</label>
-                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="last_name" wire:model="last_name" type="text" autocomplete="family-name" placeholder="Votre nom"></div>
+                                            <label for="last_name">{{ __('Nom *') }}</label>
+                                            <div class="upac-ct-input"><i class="ri-user-line" aria-hidden="true"></i><input id="last_name" wire:model="last_name" type="text" autocomplete="family-name" placeholder="{{ __('Votre nom') }}"></div>
                                             @error('last_name')<small>{{ $message }}</small>@enderror
                                         </div>
                                         <div class="upac-ct-field is-full @error('email') has-error @enderror">
-                                            <label for="email">Adresse e-mail *</label>
+                                            <label for="email">{{ __('Adresse e-mail *') }}</label>
                                             <div class="upac-ct-input"><i class="ri-at-line" aria-hidden="true"></i><input id="email" wire:model="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
                                             @error('email')<small>{{ $message }}</small>@enderror
                                         </div>
                                         <div class="upac-ct-field is-full @error('message') has-error @enderror">
-                                            <label for="message">Message *</label>
-                                            <div class="upac-ct-input is-area"><textarea id="message" wire:model="message" rows="6" placeholder="Comment pouvons-nous vous aider ?"></textarea></div>
+                                            <label for="message">{{ __('Message *') }}</label>
+                                            <div class="upac-ct-input is-area"><textarea id="message" wire:model="message" rows="6" placeholder="{{ __('Comment pouvons-nous vous aider ?') }}"></textarea></div>
                                             @error('message')<small>{{ $message }}</small>@enderror
                                         </div>
                                     </div>
@@ -96,13 +96,13 @@
                                     <label class="upac-ct-check @error('terms') has-error @enderror" for="terms">
                                         <input wire:model="terms" id="terms" type="checkbox">
                                         <span class="upac-ct-check-box"><i class="ri-check-line" aria-hidden="true"></i></span>
-                                        <span>J'accepte les <a href="{{ route('page', 'conditions-d-utilisation') }}" target="_blank" class="upac-ct-legal">conditions d'utilisation</a> et que mes données soient utilisées pour me répondre (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" class="upac-ct-legal">confidentialité</a>).</span>
+                                        <span>{{ __('J\'accepte les') }} <a href="{{ route('page', 'conditions-d-utilisation') }}" target="_blank" class="upac-ct-legal">{{ __('conditions d\'utilisation') }}</a> et que mes données soient utilisées pour me répondre (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" class="upac-ct-legal">{{ __('confidentialité') }}</a>).</span>
                                     </label>
                                     @error('terms')<small class="upac-ct-error">{{ $message }}</small>@enderror
 
                                     <button type="submit" wire:loading.attr="disabled" wire:target="envoyer" class="upac-ct-btn">
-                                        <span wire:loading.remove wire:target="envoyer">Envoyer le message <i class="ri-send-plane-2-line" aria-hidden="true"></i></span>
-                                        <span wire:loading wire:target="envoyer"><i class="ri-loader-4-line upac-ct-spin" aria-hidden="true"></i> Envoi en cours…</span>
+                                        <span wire:loading.remove wire:target="envoyer">{{ __('Envoyer le message') }} <i class="ri-send-plane-2-line" aria-hidden="true"></i></span>
+                                        <span wire:loading wire:target="envoyer"><i class="ri-loader-4-line upac-ct-spin" aria-hidden="true"></i> {{ __('Envoi en cours…') }}</span>
                                     </button>
                                 </form>
                             @endif
@@ -111,31 +111,31 @@
 
                     <div class="col-lg-5">
                         <aside class="upac-ct-aside upac-reveal" style="--d: 120ms" wire:ignore>
-                            <h2>Vous cherchez peut-être…</h2>
+                            <h2>{{ __('Vous cherchez peut-être…') }}</h2>
                             <a href="{{ route('admission') }}" class="upac-ct-shortcut">
                                 <i class="ri-user-add-line" aria-hidden="true"></i>
-                                <span><strong>L'admission</strong><small>Conditions, dossier et inscription en ligne</small></span>
+                                <span><strong>{{ __('L\'admission') }}</strong><small>{{ __('Conditions, dossier et inscription en ligne') }}</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                             </a>
                             <a href="{{ route('faq') }}" class="upac-ct-shortcut">
                                 <i class="ri-question-answer-line" aria-hidden="true"></i>
-                                <span><strong>Les questions fréquentes</strong><small>Des réponses immédiates</small></span>
+                                <span><strong>{{ __('Les questions fréquentes') }}</strong><small>{{ __('Des réponses immédiates') }}</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                             </a>
                             <a href="{{ route('communiques') }}" class="upac-ct-shortcut">
                                 <i class="ri-megaphone-line" aria-hidden="true"></i>
-                                <span><strong>Les communiqués</strong><small>Calendrier et informations officielles</small></span>
+                                <span><strong>{{ __('Les communiqués') }}</strong><small>{{ __('Calendrier et informations officielles') }}</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                             </a>
                             <a href="{{ url(config('app.ent_url')) }}" target="_blank" rel="noopener" class="upac-ct-shortcut">
                                 <i class="ri-door-open-line" aria-hidden="true"></i>
-                                <span><strong>L'espace étudiant</strong><small>Cours, notes et suivi</small></span>
+                                <span><strong>{{ __('L\'espace étudiant') }}</strong><small>{{ __('Cours, notes et suivi') }}</small></span>
                                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                             </a>
 
                             <div class="upac-ct-promise">
                                 <i class="ri-time-line" aria-hidden="true"></i>
-                                <p>Chaque message est lu par notre équipe et transmis au service concerné.</p>
+                                <p>{{ __('Chaque message est lu par notre équipe et transmis au service concerné.') }}</p>
                             </div>
                         </aside>
                     </div>
@@ -147,14 +147,14 @@
         <section class="upac-ct-map-wrap" wire:ignore>
             <div class="container">
                 <div class="upac-ct-map upac-reveal">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" title="Plan d'accès à l'Université Panafricaine du Congo" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" title="{{ __('Plan d\'accès à l\'Université Panafricaine du Congo') }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     <div class="upac-ct-map-card">
                         <img src="{{ $enterprise?->logo_without_bg ? asset('storage/' . $enterprise->logo_without_bg) : asset('storage/pages/seed/logo-upac.png') }}" alt="" width="56" height="56">
                         <div>
-                            <strong>Campus de Mont-Ngafula</strong>
-                            <span>Réf. : Paroisse Saint Ignace / Cité verte</span>
+                            <strong>{{ __('Campus de Mont-Ngafula') }}</strong>
+                            <span>{{ __('Réf. : Paroisse Saint Ignace / Cité verte') }}</span>
                         </div>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" aria-label="Itinéraire vers l'UPAC"><i class="ri-direction-fill"></i></a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" aria-label="{{ __('Itinéraire vers l\'UPAC') }}"><i class="ri-direction-fill"></i></a>
                     </div>
                 </div>
             </div>

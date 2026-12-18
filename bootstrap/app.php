@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Langue du site public (/en/… = anglais), avant le routage
+        $middleware->prepend(\App\Http\Middleware\SetLocale::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
         // Mesure d'audience maison (pages publiques seulement, robots et backoffice exclus).

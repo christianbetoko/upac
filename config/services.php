@@ -5,7 +5,7 @@ return [
     // Assistant du site (chatbot). Sans clé API : mode simple (FAQ, filières, pages).
     'chatbot' => [
         'enabled' => env('CHATBOT_ENABLED', true),
-        'name' => env('CHATBOT_NAME', 'William'),
+        'name' => env('CHATBOT_NAME', 'Will'),
         'api_key' => env('ANTHROPIC_API_KEY'),
         'model' => env('CHATBOT_MODEL', 'claude-opus-5-5'),
         'max_per_hour' => (int) env('CHATBOT_MAX_PER_HOUR', 30),

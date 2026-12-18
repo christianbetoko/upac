@@ -26,6 +26,8 @@ class Lookups
         'department_photo_context' => ['label' => 'Emplacements des photos de filière', 'usage' => null, 'extensible' => false],
         'event_currency' => ['label' => 'Devises des événements', 'usage' => [\App\Models\Event::class, 'money'], 'extensible' => true],
         'gender' => ['label' => 'Genres (formulaire d\'admission)', 'usage' => [\App\Models\Admission::class, 'gender'], 'extensible' => true],
+        'job_type' => ['label' => 'Types d\'offres (Carrières)', 'usage' => [\App\Models\JobOffer::class, 'type'], 'extensible' => true],
+        'document_type' => ['label' => 'Types de documents vérifiables', 'usage' => [\App\Models\Diploma::class, 'document_type'], 'extensible' => true],
     ];
 
     public static function label(string $list): string

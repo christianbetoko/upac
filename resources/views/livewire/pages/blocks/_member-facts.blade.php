@@ -19,7 +19,7 @@
         <div class="upac-pg-facts-bio" @if($bioLong) x-data="{ open: false }" :class="{ 'is-open': open }" @endif>
             <div class="upac-pg-facts-bio-text">{!! nl2br(e($member->bio)) !!}</div>
             @if($bioLong)
-                <button type="button" class="upac-pg-facts-more" @click="open = !open" x-text="open ? 'Réduire' : 'Lire la suite'">Lire la suite</button>
+                <button type="button" class="upac-pg-facts-more" @click="open = !open" x-text="open ? 'Réduire' : 'Lire la suite'">{{ __('Lire la suite') }}</button>
             @endif
         </div>
     @endif

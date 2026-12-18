@@ -123,6 +123,13 @@ class MenuItemResource extends Resource
                         ->image()->disk('public')->directory('menu')->imageEditor()
                         ->visible(fn (Get $get) => ($get('promo.style') ?? 'photo') === 'photo'),
                 ]),
+
+            \App\Filament\Support\EnglishFields::section(['label' => ['Libellé (anglais)', 'text']]),
+            \App\Filament\Support\EnglishFields::section([
+                'promo.tag' => ['Étiquette de l\'encart (anglais)', 'text'],
+                'promo.title' => ['Titre de l\'encart (anglais)', 'text'],
+                'promo.cta' => ['Texte du lien de l\'encart (anglais)', 'text'],
+            ])->heading('Encart promotionnel : version anglaise')->visible(fn (?MenuItem $record) => $root($record)),
         ];
     }
 

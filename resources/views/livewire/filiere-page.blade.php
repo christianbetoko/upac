@@ -1,8 +1,8 @@
 <div>
 @section('meta_tags')
-    <meta name="description" content="{{ $department->meta_description ?: \Illuminate\Support\Str::limit($department->description, 160) }}">
-    <meta property="og:title" content="{{ $department->name }} - U.PA.C">
-    <meta property="og:description" content="{{ $department->meta_description ?: \Illuminate\Support\Str::limit($department->description, 160) }}">
+    <meta name="description" content="{{ $department->tr('meta_description') ?: \Illuminate\Support\Str::limit($department->tr('description'), 160) }}">
+    <meta property="og:title" content="{{ $department->tr('name') }} - U.PA.C">
+    <meta property="og:description" content="{{ $department->tr('meta_description') ?: \Illuminate\Support\Str::limit($department->tr('description'), 160) }}">
     <meta property="og:image" content="{{ $department->coverUrl() }}">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
     $isTech = \Illuminate\Support\Str::contains($department->slug, ['informatique', 'numerique', 'reseau']);
     $terminal = collect([
         '$ upac --filiere ' . $department->slug,
-        '> ' . $department->name,
+        '> ' . $department->tr('name'),
         $department->faculty ? '> ' . $department->faculty->name : null,
     ])->merge($programs->map(fn ($p) => '✔ ' . $p->label() . ($p->duration_years ? ' · ' . $p->duration_years . ' ans' : '') . ($p->credits ? ' · ' . $p->credits . ' crédits' : '')))
       ->push('$ ./candidater')
@@ -57,10 +57,10 @@
         <canvas class="upac-fil-neural" data-neural aria-hidden="true"></canvas>
         <div class="upac-fil-hero-grid" aria-hidden="true"></div>
         <div class="container position-relative">
-            <nav class="upac-hero-crumbs" aria-label="Fil d'Ariane">
-                <a href="{{ route('home') }}"><i class="ri-home-5-line" aria-hidden="true"></i> Accueil</a>
+            <nav class="upac-hero-crumbs" aria-label="{{ __('Fil d\'Ariane') }}">
+                <a href="{{ route('home') }}"><i class="ri-home-5-line" aria-hidden="true"></i> {{ __('Accueil') }}</a>
                 <i class="ri-arrow-right-s-line"></i>
-                <span>Formations</span>
+                <span>{{ __('Formations') }}</span>
                 @if($department->faculty)
                     <i class="ri-arrow-right-s-line"></i>
                     <span>{{ $department->faculty->name }}</span>
@@ -72,38 +72,38 @@
                     @if($department->faculty)
                     <span class="upac-hero-kicker">{{ $department->faculty->name }}</span>
                     @endif
-                    <h1 class="upac-fil-title upac-reveal">{{ $department->name }}</h1>
-                    @if($department->tagline)
-                        <p class="upac-fil-tagline upac-reveal">{{ $department->tagline }}</p>
+                    <h1 class="upac-fil-title upac-reveal">{{ $department->tr('name') }}</h1>
+                    @if($department->tr('tagline'))
+                        <p class="upac-fil-tagline upac-reveal">{{ $department->tr('tagline') }}</p>
                     @endif
-                    @if($department->description)
-                        <p class="upac-fil-intro upac-reveal">{{ $department->description }}</p>
+                    @if($department->tr('description'))
+                        <p class="upac-fil-intro upac-reveal">{{ $department->tr('description') }}</p>
                     @endif
                     <div class="upac-fil-hero-actions upac-reveal">
-                        <a class="rs-btn has-theme-yellow" href="{{ $applyUrl() }}">Je candidate <i class="ri-arrow-right-line ms-1"></i></a>
+                        <a class="rs-btn has-theme-yellow" href="{{ $applyUrl() }}">{{ __('Je candidate') }} <i class="ri-arrow-right-line ms-1"></i></a>
                         @if($programs->isNotEmpty())
-                        <a class="upac-fil-ghost" href="#programme"><i class="ri-book-open-line"></i> Explorer le programme</a>
+                        <a class="upac-fil-ghost" href="#programme"><i class="ri-book-open-line"></i> {{ __('Explorer le programme') }}</a>
                         @endif
                     </div>
                 </div>
                 <div class="col-lg-5">
                     @if(! $isTech)
-                    <div class="upac-fil-summary upac-reveal" aria-label="Résumé de la filière">
+                    <div class="upac-fil-summary upac-reveal" aria-label="{{ __('Résumé de la filière') }}">
                         <span class="upac-fil-summary-icon"><i class="{{ $department->icon ?: 'ri-graduation-cap-line' }}" aria-hidden="true"></i></span>
-                        <strong>{{ $department->name }}</strong>
+                        <strong>{{ $department->tr('name') }}</strong>
                         @if($department->faculty)<small>{{ $department->faculty->name }}</small>@endif
                         <ul>
                             @forelse($programs as $p)
                                 <li><i class="ri-check-line" aria-hidden="true"></i>{{ $p->label() }}{{ $p->duration_years ? ' · ' . $p->duration_years . ' ans' : '' }}{{ $p->credits ? ' · ' . $p->credits . ' crédits' : '' }}</li>
                             @empty
-                                <li><i class="ri-check-line" aria-hidden="true"></i>Formation en système LMD</li>
+                                <li><i class="ri-check-line" aria-hidden="true"></i>{{ __('Formation en système LMD') }}</li>
                             @endforelse
-                            <li><i class="ri-check-line" aria-hidden="true"></i>Cours de jour et du soir</li>
-                            <li><i class="ri-check-line" aria-hidden="true"></i>Diplôme agréé par l'État congolais</li>
+                            <li><i class="ri-check-line" aria-hidden="true"></i>{{ __('Cours de jour et du soir') }}</li>
+                            <li><i class="ri-check-line" aria-hidden="true"></i>{{ __('Diplôme agréé par l\'État congolais') }}</li>
                         </ul>
                     </div>
                     @else
-                    <div class="upac-fil-terminal upac-reveal" aria-label="Résumé de la filière">
+                    <div class="upac-fil-terminal upac-reveal" aria-label="{{ __('Résumé de la filière') }}">
                         <div class="upac-fil-terminal-bar">
                             <span></span><span></span><span></span>
                             <small>{{ 'upac@' . \Illuminate\Support\Str::limit($department->slug, 22, '') }}: ~</small>
@@ -138,13 +138,13 @@
     </section>
 
     <!-- ============ NAVIGATION DE PAGE ============ -->
-    <nav class="upac-fil-subnav" aria-label="Sections de la page">
+    <nav class="upac-fil-subnav" aria-label="{{ __('Sections de la page') }}">
         <div class="container">
             <div class="upac-fil-subnav-inner">
                 @foreach($nav as $id => $label)
                     <a href="#{{ $id }}" data-spy="{{ $id }}">{{ $label }}</a>
                 @endforeach
-                <a class="upac-fil-subnav-cta" href="{{ $applyUrl() }}">Candidater</a>
+                <a class="upac-fil-subnav-cta" href="{{ $applyUrl() }}">{{ __('Candidater') }}</a>
             </div>
         </div>
     </nav>
@@ -154,16 +154,16 @@
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-5">
-                    <span class="upac-fil-eyebrow upac-reveal">La filière</span>
-                    <h2 class="upac-fil-h2 upac-reveal">Pourquoi choisir cette filière ?</h2>
-                    @if($department->content)
-                        <div class="upac-fil-richtext upac-reveal">{!! \App\Support\SafeHtml::clean($department->content) !!}</div>
+                    <span class="upac-fil-eyebrow upac-reveal">{{ __('La filière') }}</span>
+                    <h2 class="upac-fil-h2 upac-reveal">{{ __('Pourquoi choisir cette filière ?') }}</h2>
+                    @if($department->tr('content'))
+                        <div class="upac-fil-richtext upac-reveal">{!! \App\Support\SafeHtml::clean($department->tr('content')) !!}</div>
                     @endif
                     @if($presentationPhotos->isNotEmpty())
                     <div class="upac-fil-collage upac-reveal {{ $presentationPhotos->count() > 1 ? 'is-duo' : '' }}">
                         @foreach($presentationPhotos as $photo)
                         <figure>
-                            <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                            <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->tr('name') }}" loading="lazy">
                             @if($photo['caption'])<figcaption>{{ $photo['caption'] }}</figcaption>@endif
                         </figure>
                         @endforeach
@@ -193,8 +193,8 @@
     <section id="parcours" class="upac-fil-section upac-fil-dark">
         <div class="container">
             <div class="text-center mb-50">
-                <span class="upac-fil-eyebrow is-light upac-reveal">Votre trajectoire</span>
-                <h2 class="upac-fil-h2 text-white upac-reveal">Du premier programme au diplôme d'expert</h2>
+                <span class="upac-fil-eyebrow is-light upac-reveal">{{ __('Votre trajectoire') }}</span>
+                <h2 class="upac-fil-h2 text-white upac-reveal">{{ __('Du premier programme au diplôme d\'expert') }}</h2>
             </div>
 
             <!-- frise des années -->
@@ -222,10 +222,10 @@
                     <article class="upac-fil-program upac-reveal" style="--d: {{ $loop->index * 120 }}ms">
                         <div class="upac-fil-program-head">
                             <span class="upac-fil-program-degree">{{ $program->degreeLabel() }}</span>
-                            @if($program->mention)<span class="upac-fil-program-mention">Mention {{ $program->mention }}</span>@endif
+                            @if($program->tr('mention'))<span class="upac-fil-program-mention">Mention {{ $program->tr('mention') }}</span>@endif
                         </div>
-                        <h3>{{ $program->name }}</h3>
-                        @if($program->summary)<p>{{ $program->summary }}</p>@endif
+                        <h3>{{ $program->tr('name') }}</h3>
+                        @if($program->tr('summary'))<p>{{ $program->tr('summary') }}</p>@endif
                         <div class="upac-fil-program-meta">
                             @if($program->duration_years)<span><i class="ri-time-line"></i> {{ $program->duration_years }} ans</span>@endif
                             @if($program->credits)<span><i class="ri-stack-line"></i> {{ $program->credits }} crédits</span>@endif
@@ -239,15 +239,15 @@
                             @endforeach
                         </div>
                         @endif
-                        @if($program->diploma)
-                            <p class="upac-fil-program-diploma"><i class="ri-graduation-cap-line"></i> {{ $program->diploma }}</p>
+                        @if($program->tr('diploma'))
+                            <p class="upac-fil-program-diploma"><i class="ri-graduation-cap-line"></i> {{ $program->tr('diploma') }}</p>
                         @endif
                         <div class="upac-fil-program-actions">
                             <a href="#programme" class="upac-fil-link" onclick="window.dispatchEvent(new CustomEvent('filiere-program', { detail: {{ $program->id }} }))">
-                                Voir le programme <i class="ri-arrow-right-line"></i>
+                                {{ __('Voir le programme') }} <i class="ri-arrow-right-line"></i>
                             </a>
                             @if($program->hasDocument())
-                            <a href="{{ route('program-document', $program->slug) }}" class="upac-fil-link is-muted"><i class="ri-download-2-line"></i> Brochure</a>
+                            <a href="{{ route('program-document', $program->slug) }}" class="upac-fil-link is-muted"><i class="ri-download-2-line"></i> {{ __('Brochure') }}</a>
                             @endif
                         </div>
                     </article>
@@ -260,14 +260,14 @@
 
     @if($practicePhotos->isNotEmpty())
     <!-- ============ EN PRATIQUE (photos) ============ -->
-    <section class="upac-fil-practice" aria-label="La formation en pratique">
+    <section class="upac-fil-practice" aria-label="{{ __('La formation en pratique') }}">
         <div class="upac-fil-practice-grid count-{{ $practicePhotos->count() }}">
             @foreach($practicePhotos as $photo)
             <figure class="upac-reveal" style="--d: {{ $loop->index * 110 }}ms">
-                <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->tr('name') }}" loading="lazy">
                 <figcaption>
-                    @if($loop->first)<span>En pratique</span>@endif
-                    {{ $photo['caption'] ?? $department->name }}
+                    @if($loop->first)<span>{{ __('En pratique') }}</span>@endif
+                    {{ $photo['caption'] ?? $department->tr('name') }}
                 </figcaption>
             </figure>
             @endforeach
@@ -283,13 +283,13 @@
         <div class="container">
             <div class="upac-fil-explorer-head">
                 <div>
-                    <span class="upac-fil-eyebrow upac-reveal">Programme des cours</span>
-                    <h2 class="upac-fil-h2 upac-reveal">Explorez chaque semestre, cours par cours</h2>
+                    <span class="upac-fil-eyebrow upac-reveal">{{ __('Programme des cours') }}</span>
+                    <h2 class="upac-fil-h2 upac-reveal">{{ __('Explorez chaque semestre, cours par cours') }}</h2>
                 </div>
                 <div class="upac-fil-search">
                     <i class="ri-search-line"></i>
-                    <input type="search" x-model.debounce.200ms="query" placeholder="Chercher un cours ou un code (ex : réseaux, ALG1113)" aria-label="Chercher un cours">
-                    <button type="button" x-show="query" x-on:click="query = ''" aria-label="Effacer"><i class="ri-close-line"></i></button>
+                    <input type="search" x-model.debounce.200ms="query" placeholder="{{ __('Chercher un cours ou un code (ex : réseaux, ALG1113)') }}" aria-label="{{ __('Chercher un cours') }}">
+                    <button type="button" x-show="query" x-on:click="query = ''" aria-label="{{ __('Effacer') }}"><i class="ri-close-line"></i></button>
                 </div>
             </div>
 
@@ -318,29 +318,29 @@
                             <circle cx="60" cy="60" r="52" class="track"></circle>
                             <circle cx="60" cy="60" r="52" class="value" :style="`stroke-dashoffset: ${326.7 - 326.7 * Math.min(1, (current?.credits || 0) / 30)}`"></circle>
                         </svg>
-                        <div><strong x-text="current?.credits"></strong><span>crédits</span></div>
+                        <div><strong x-text="current?.credits"></strong><span>{{ __('crédits') }}</span></div>
                     </div>
                     <p class="upac-fil-summary-title">
-                        <span x-text="program.prefix + current?.year"></span> · Semestre <span x-text="current?.number"></span>
+                        <span x-text="program.prefix + current?.year"></span> {{ __('· Semestre') }} <span x-text="current?.number"></span>
                     </p>
                     <ul class="upac-fil-summary-list">
-                        <li><span><i class="is-cm"></i> Cours magistraux</span><strong x-text="current?.cm + ' h'"></strong></li>
-                        <li><span><i class="is-td"></i> Travaux dirigés</span><strong x-text="current?.td + ' h'"></strong></li>
-                        <li><span><i class="is-tp"></i> Travaux pratiques</span><strong x-text="current?.tp + ' h'"></strong></li>
-                        <li class="is-total"><span>Volume total</span><strong x-text="current?.hours + ' h'"></strong></li>
+                        <li><span><i class="is-cm"></i> {{ __('Cours magistraux') }}</span><strong x-text="current?.cm + ' h'"></strong></li>
+                        <li><span><i class="is-td"></i> {{ __('Travaux dirigés') }}</span><strong x-text="current?.td + ' h'"></strong></li>
+                        <li><span><i class="is-tp"></i> {{ __('Travaux pratiques') }}</span><strong x-text="current?.tp + ' h'"></strong></li>
+                        <li class="is-total"><span>{{ __('Volume total') }}</span><strong x-text="current?.hours + ' h'"></strong></li>
                     </ul>
                     <div class="upac-fil-summary-bar" aria-hidden="true">
                         <span class="is-cm" :style="`width: ${pct(current?.cm, current?.hours)}%`"></span>
                         <span class="is-td" :style="`width: ${pct(current?.td, current?.hours)}%`"></span>
                         <span class="is-tp" :style="`width: ${pct(current?.tp, current?.hours)}%`"></span>
                     </div>
-                    <p class="upac-fil-summary-count"><strong x-text="current?.courses.length"></strong> unités d'enseignement</p>
+                    <p class="upac-fil-summary-count"><strong x-text="current?.courses.length"></strong> {{ __('unités d\'enseignement') }}</p>
                 </aside>
 
                 <!-- liste des cours -->
                 <div class="upac-fil-courses">
                     <template x-if="query">
-                        <p class="upac-fil-results"><strong x-text="results.length"></strong> résultat(s) pour « <span x-text="query"></span> » dans <span x-text="program.label"></span></p>
+                        <p class="upac-fil-results"><strong x-text="results.length"></strong> résultat(s) pour « <span x-text="query"></span> {{ __('» dans') }} <span x-text="program.label"></span></p>
                     </template>
 
                     <template x-for="group in groups" :key="group.key">
@@ -363,12 +363,12 @@
                                         </div>
                                         <span class="upac-fil-course-hours">
                                             <template x-if="query"><b class="upac-fil-course-sem" x-text="program.prefix + Math.ceil(course.semester / 2) + ' · S' + course.semester"></b></template>
-                                            CM <b x-text="course.cm"></b> h · TD <b x-text="course.td"></b> h · TP <b x-text="course.tp"></b> h
+                                            {{ __('CM') }} <b x-text="course.cm"></b> {{ __('h · TD') }} <b x-text="course.td"></b> {{ __('h · TP') }} <b x-text="course.tp"></b> h
                                         </span>
                                     </div>
                                     <span class="upac-fil-course-credits" :class="{ 'is-zero': !course.credits }">
                                         <strong x-text="course.credits"></strong>
-                                        <small>crédit<span x-show="course.credits > 1">s</span></small>
+                                        <small>{{ __('crédit') }}<span x-show="course.credits > 1">s</span></small>
                                     </span>
                                 </div>
                             </template>
@@ -378,14 +378,14 @@
                     <template x-if="query && results.length === 0">
                         <div class="upac-fil-noresult">
                             <i class="ri-search-eye-line"></i>
-                            <p>Aucun cours ne correspond à cette recherche.</p>
+                            <p>{{ __('Aucun cours ne correspond à cette recherche.') }}</p>
                         </div>
                     </template>
 
                     <div class="upac-fil-legend">
-                        <span><i class="is-cm"></i> CM : cours magistraux</span>
-                        <span><i class="is-td"></i> TD : travaux dirigés</span>
-                        <span><i class="is-tp"></i> TP : travaux pratiques</span>
+                        <span><i class="is-cm"></i> {{ __('CM : cours magistraux') }}</span>
+                        <span><i class="is-td"></i> {{ __('TD : travaux dirigés') }}</span>
+                        <span><i class="is-tp"></i> {{ __('TP : travaux pratiques') }}</span>
                     </div>
                 </div>
             </div>
@@ -394,14 +394,14 @@
             @foreach($programs->filter->hasDocument() as $program)
             <div class="upac-fil-official" x-show="programId === {{ $program->id }}" x-data="{ open: false }">
                 <div class="upac-fil-official-bar">
-                    <span><i class="ri-file-pdf-2-line"></i> <strong>{{ $program->documentLabel() }}</strong> <small>Document officiel de l'université</small></span>
+                    <span><i class="ri-file-pdf-2-line"></i> <strong>{{ $program->documentLabel() }}</strong> <small>{{ __('Document officiel de l\'université') }}</small></span>
                     <span class="d-flex gap-2 flex-wrap">
                         @if($program->isReadableOnline())
                         <button type="button" class="upac-fil-official-btn" x-on:click="open = !open">
                             <i :class="open ? 'ri-eye-off-line' : 'ri-eye-line'"></i> <span x-text="open ? 'Masquer' : 'Lire en ligne'"></span>
                         </button>
                         @endif
-                        <a class="upac-fil-official-btn is-light" href="{{ route('program-document', $program->slug) }}"><i class="ri-download-2-line"></i> Télécharger</a>
+                        <a class="upac-fil-official-btn is-light" href="{{ route('program-document', $program->slug) }}"><i class="ri-download-2-line"></i> {{ __('Télécharger') }}</a>
                     </span>
                 </div>
                 @if($program->isReadableOnline())
@@ -424,8 +424,8 @@
         <div class="container">
             <div class="upac-fil-explorer-head">
                 <div>
-                    <span class="upac-fil-eyebrow upac-reveal">Après la formation</span>
-                    <h2 class="upac-fil-h2 upac-reveal">Ce que vous saurez faire, et où vous l'exercerez</h2>
+                    <span class="upac-fil-eyebrow upac-reveal">{{ __('Après la formation') }}</span>
+                    <h2 class="upac-fil-h2 upac-reveal">{{ __('Ce que vous saurez faire, et où vous l\'exercerez') }}</h2>
                 </div>
                 @if($careerPhoto)
                 <figure class="upac-fil-career-photo upac-reveal">
@@ -448,8 +448,8 @@
                     @if($program->listOf('skills')->isNotEmpty())
                     <div class="col-lg-6">
                         <div class="upac-fil-skills">
-                            <h3><i class="ri-lightbulb-flash-line"></i> Compétences visées</h3>
-                            <p class="upac-fil-muted">Le diplômé est capable de :</p>
+                            <h3><i class="ri-lightbulb-flash-line"></i> {{ __('Compétences visées') }}</h3>
+                            <p class="upac-fil-muted">{{ __('Le diplômé est capable de :') }}</p>
                             <ul>
                                 @foreach($program->listOf('skills') as $skill)
                                     <li style="--d: {{ $loop->index * 60 }}ms"><i class="ri-checkbox-circle-fill"></i> {{ $skill }}</li>
@@ -460,7 +460,7 @@
                     @endif
                     @if($program->listOf('careers')->isNotEmpty())
                     <div class="col-lg-6">
-                        <h3 class="upac-fil-h3"><i class="ri-briefcase-4-line"></i> Débouchés</h3>
+                        <h3 class="upac-fil-h3"><i class="ri-briefcase-4-line"></i> {{ __('Débouchés') }}</h3>
                         <div class="upac-fil-careers">
                             @foreach($program->listOf('careers') as $career)
                             <div class="upac-fil-career" style="--d: {{ $loop->index * 60 }}ms">
@@ -475,8 +475,8 @@
 
                 @if($program->listOf('key_courses')->isNotEmpty())
                 <div class="upac-fil-keycourses">
-                    <h3 class="upac-fil-h3"><i class="ri-sparkling-2-line"></i> Enseignements phares</h3>
-                    <div class="upac-fil-marquee" aria-label="Enseignements phares">
+                    <h3 class="upac-fil-h3"><i class="ri-sparkling-2-line"></i> {{ __('Enseignements phares') }}</h3>
+                    <div class="upac-fil-marquee" aria-label="{{ __('Enseignements phares') }}">
                         <div class="upac-fil-marquee-track">
                             @foreach([1, 2] as $copy)
                                 @foreach($program->listOf('key_courses') as $course)
@@ -511,7 +511,7 @@
             <div class="upac-fil-mosaic count-{{ min($galleryPhotos->count(), 6) }}">
                 @foreach($galleryPhotos->take(6) as $photo)
                 <button type="button" class="upac-fil-mosaic-item upac-reveal" style="--d: {{ $loop->index * 70 }}ms" x-on:click="show({{ $loop->index }})" aria-label="Agrandir : {{ $photo['caption'] ?? 'photo ' . $loop->iteration }}">
-                    <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->name }}" loading="lazy">
+                    <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? $department->tr('name') }}" loading="lazy">
                     @if($photo['caption'])<span>{{ $photo['caption'] }}</span>@endif
                     <i class="ri-zoom-in-line" aria-hidden="true"></i>
                 </button>
@@ -520,10 +520,10 @@
         </div>
 
         <template x-teleport="body">
-            <div class="upac-fil-lightbox" :class="{ 'is-open': open !== null }" :aria-hidden="open === null" x-on:click.self="close()" role="dialog" aria-modal="true" aria-label="Visionneuse de photos">
-                <button type="button" class="upac-fil-lb-close" x-on:click="close()" aria-label="Fermer"><i class="ri-close-line"></i></button>
+            <div class="upac-fil-lightbox" :class="{ 'is-open': open !== null }" :aria-hidden="open === null" x-on:click.self="close()" role="dialog" aria-modal="true" aria-label="{{ __('Visionneuse de photos') }}">
+                <button type="button" class="upac-fil-lb-close" x-on:click="close()" aria-label="{{ __('Fermer') }}"><i class="ri-close-line"></i></button>
                 <template x-if="photos.length > 1">
-                    <button type="button" class="upac-fil-lb-nav is-prev" x-on:click="move(-1)" aria-label="Photo précédente"><i class="ri-arrow-left-s-line"></i></button>
+                    <button type="button" class="upac-fil-lb-nav is-prev" x-on:click="move(-1)" aria-label="{{ __('Photo précédente') }}"><i class="ri-arrow-left-s-line"></i></button>
                 </template>
                 <figure>
                     <img :src="open !== null ? photos[open].url : ''" :alt="open !== null ? (photos[open].caption || '') : ''">
@@ -533,7 +533,7 @@
                     </figcaption>
                 </figure>
                 <template x-if="photos.length > 1">
-                    <button type="button" class="upac-fil-lb-nav is-next" x-on:click="move(1)" aria-label="Photo suivante"><i class="ri-arrow-right-s-line"></i></button>
+                    <button type="button" class="upac-fil-lb-nav is-next" x-on:click="move(1)" aria-label="{{ __('Photo suivante') }}"><i class="ri-arrow-right-s-line"></i></button>
                 </template>
             </div>
         </template>
@@ -544,8 +544,8 @@
     <section id="admission" class="upac-fil-section bg-primary">
         <div class="container">
             <div class="text-center mb-50">
-                <span class="upac-fil-eyebrow upac-reveal">Admission</span>
-                <h2 class="upac-fil-h2 upac-reveal">Rejoindre la filière en quelques étapes</h2>
+                <span class="upac-fil-eyebrow upac-reveal">{{ __('Admission') }}</span>
+                <h2 class="upac-fil-h2 upac-reveal">{{ __('Rejoindre la filière en quelques étapes') }}</h2>
             </div>
 
             @if($steps->isNotEmpty())
@@ -560,13 +560,13 @@
             </ol>
             @endif
 
-            @if($programs->filter(fn ($p) => filled($p->admission_requirements))->isNotEmpty())
+            @if($programs->filter(fn ($p) => filled($p->tr('admission_requirements')))->isNotEmpty())
             <div class="row g-4 mt-20">
-                @foreach($programs->filter(fn ($p) => filled($p->admission_requirements)) as $program)
+                @foreach($programs->filter(fn ($p) => filled($p->tr('admission_requirements'))) as $program)
                 <div class="col-lg-6">
                     <div class="upac-fil-requirement upac-reveal">
-                        <h3><span>{{ $program->degreeLabel() }}</span> Qui peut postuler ?</h3>
-                        <div class="upac-fil-richtext">{!! \App\Support\SafeHtml::clean($program->admission_requirements) !!}</div>
+                        <h3><span>{{ $program->degreeLabel() }}</span> {{ __('Qui peut postuler ?') }}</h3>
+                        <div class="upac-fil-richtext">{!! \App\Support\SafeHtml::clean($program->tr('admission_requirements')) !!}</div>
                         <a class="upac-fil-link" href="{{ $applyUrl($program) }}">Candidater en {{ $program->label() }} <i class="ri-arrow-right-line"></i></a>
                     </div>
                 </div>
@@ -576,13 +576,13 @@
 
             <div class="upac-fil-cta upac-reveal">
                 <div>
-                    <h3>Prêt à écrire la prochaine ligne de votre avenir ?</h3>
-                    <p>Déposez votre candidature en ligne, notre équipe vous accompagne à chaque étape.</p>
+                    <h3>{{ __('Prêt à écrire la prochaine ligne de votre avenir ?') }}</h3>
+                    <p>{{ __('Déposez votre candidature en ligne, notre équipe vous accompagne à chaque étape.') }}</p>
                 </div>
                 <div class="d-flex gap-3 flex-wrap">
-                    <a class="rs-btn has-theme-yellow" href="{{ $applyUrl() }}">Je candidate maintenant</a>
+                    <a class="rs-btn has-theme-yellow" href="{{ $applyUrl() }}">{{ __('Je candidate maintenant') }}</a>
                     @if($contactPhones)
-                    <a class="upac-fil-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $contactPhones[0]) }}"><i class="ri-phone-line"></i> Nous appeler</a>
+                    <a class="upac-fil-ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $contactPhones[0]) }}"><i class="ri-phone-line"></i> {{ __('Nous appeler') }}</a>
                     @endif
                 </div>
             </div>
@@ -595,8 +595,8 @@
             <div class="row g-5">
                 @if($partners->isNotEmpty())
                 <div class="col-lg-6">
-                    <span class="upac-fil-eyebrow upac-reveal">Ils nous accompagnent</span>
-                    <h2 class="upac-fil-h2 upac-reveal">Partenaires</h2>
+                    <span class="upac-fil-eyebrow upac-reveal">{{ __('Ils nous accompagnent') }}</span>
+                    <h2 class="upac-fil-h2 upac-reveal">{{ __('Partenaires') }}</h2>
                     <div class="upac-fil-partners">
                         @foreach($partners as $partner)
                         @php($tag = ! empty($partner['url']) ? 'a' : 'div')
@@ -617,23 +617,23 @@
                 </div>
                 @endif
                 <div class="{{ $partners->isNotEmpty() ? 'col-lg-6' : 'col-lg-8 mx-auto' }}">
-                    <span class="upac-fil-eyebrow upac-reveal">Une question ?</span>
-                    <h2 class="upac-fil-h2 upac-reveal">Contactez la filière</h2>
+                    <span class="upac-fil-eyebrow upac-reveal">{{ __('Une question ?') }}</span>
+                    <h2 class="upac-fil-h2 upac-reveal">{{ __('Contactez la filière') }}</h2>
                     <div class="upac-fil-contact upac-reveal">
                         @if($contactPhones)
-                        <div><i class="ri-phone-line"></i><span><small>Téléphone</small>
+                        <div><i class="ri-phone-line"></i><span><small>{{ __('Téléphone') }}</small>
                             @foreach($contactPhones as $phone)
                                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">{{ $phone }}</a>@if(! $loop->last)<br>@endif
                             @endforeach
                         </span></div>
                         @endif
                         @if($contactEmail)
-                        <div><i class="ri-mail-line"></i><span><small>Email</small><a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></span></div>
+                        <div><i class="ri-mail-line"></i><span><small>{{ __('Email') }}</small><a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></span></div>
                         @endif
                         @if($department->location)
-                        <div><i class="ri-map-pin-2-line"></i><span><small>Lieu de formation</small>{{ $department->location }}</span></div>
+                        <div><i class="ri-map-pin-2-line"></i><span><small>{{ __('Lieu de formation') }}</small>{{ $department->location }}</span></div>
                         @endif
-                        <a class="upac-fil-contact-btn" href="{{ route('contact') }}"><i class="ri-mail-send-line"></i> Écrire à l'université</a>
+                        <a class="upac-fil-contact-btn" href="{{ route('contact') }}"><i class="ri-mail-send-line"></i> {{ __('Écrire à l\'université') }}</a>
                     </div>
                 </div>
             </div>

@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 use Livewire\Component;
 
 /**
- * Bulle de discussion avec l'assistant du site (William).
+ * Bulle de discussion avec l'assistant du site (Will).
  * La conversation suit le visiteur de page en page (session) ; aucune requête
  * en base tant qu'il n'écrit pas.
  */
@@ -55,7 +55,7 @@ class Chatbot extends Component
         $max = max(1, (int) config('services.chatbot.max_per_hour', 30));
         if (RateLimiter::tooManyAttempts($key, $max)) {
             $this->messages[] = ['role' => 'user', 'text' => $question];
-            $this->messages[] = ['role' => 'assistant', 'text' => 'Vous avez envoyé beaucoup de messages. Merci de patienter un peu, ou contactez-nous via la [page Contact](' . route('contact') . ').'];
+            $this->messages[] = ['role' => 'assistant', 'text' => __('Vous avez envoyé beaucoup de messages. Merci de patienter un peu, ou contactez-nous via la [page Contact](:url).', ['url' => route('contact')])];
             $this->remember();
 
             return;
@@ -135,9 +135,21 @@ class Chatbot extends Component
 
     public function render()
     {
+        // Relais vers un conseiller : WhatsApp au numéro de l'université, avec la dernière question pré-remplie
+        $whatsapp = null;
+        if ($this->open && $this->messages) {
+            $phone = \App\Models\Enterprise::current()?->phones()[0] ?? null;
+            if ($phone) {
+                $last = collect($this->messages)->where('role', 'user')->last()['text'] ?? '';
+                $whatsapp = 'https://wa.me/' . preg_replace('/^0/', '243', preg_replace('/[^0-9]/', '', $phone))
+                    . '?text=' . rawurlencode(__('Bonjour, je viens du site de l\'UPAC.') . ' ' . $last);
+            }
+        }
+
         return view('livewire.components.chatbot', [
             'name' => Assistant::name(),
             'enabled' => (bool) config('services.chatbot.enabled', true),
+            'whatsapp' => $whatsapp,
         ]);
     }
 }

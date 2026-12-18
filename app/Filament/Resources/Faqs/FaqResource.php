@@ -58,6 +58,7 @@ class FaqResource extends Resource
                         ->required()
                         ->columnSpanFull(),
                 ])->columns(2),
+            \App\Filament\Support\EnglishFields::section(['question' => ['Question (anglais)', 'text'], 'answer' => ['Réponse (anglais)', 'rich']])
         ]);
     }
 

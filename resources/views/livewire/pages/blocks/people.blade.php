@@ -15,7 +15,7 @@
                 @else
                     <span class="upac-pg-person-initials">{{ $member->initials() }}</span>
                 @endif
-                @if($clickable)<span class="upac-pg-person-more"><i class="ri-user-search-line" aria-hidden="true"></i> Voir la fiche</span>@endif
+                @if($clickable)<span class="upac-pg-person-more"><i class="ri-user-search-line" aria-hidden="true"></i> {{ __('Voir la fiche') }}</span>@endif
             </div>
             <h3>{{ $member->name }}</h3>
             @if($member->role)<p>{{ $member->role }}</p>@endif
@@ -29,7 +29,7 @@
         <div class="upac-pg-member-modal" x-show="open !== null" x-transition.opacity x-cloak @click.self="open = null" role="dialog" aria-modal="true">
             <template x-if="open !== null">
                 <div class="upac-pg-member-modal-card">
-                    <button type="button" class="upac-pg-member-modal-close" @click="open = null" aria-label="Fermer"><i class="ri-close-line"></i></button>
+                    <button type="button" class="upac-pg-member-modal-close" @click="open = null" aria-label="{{ __('Fermer') }}"><i class="ri-close-line"></i></button>
                     <div class="upac-pg-member-modal-photo">
                         <template x-if="cards[open].photo"><img :src="cards[open].photo" :alt="cards[open].name"></template>
                         <template x-if="!cards[open].photo"><span class="upac-pg-person-initials" x-text="cards[open].initials"></span></template>

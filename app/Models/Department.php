@@ -12,6 +12,8 @@ use Illuminate\Support\Str;
 
 class Department extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     use HasFactory;
 
 

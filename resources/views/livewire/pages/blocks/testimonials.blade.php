@@ -24,7 +24,7 @@
                 @if($story->headline)<h3>{{ $story->headline }}</h3>@endif
                 <div class="upac-pg-testimonial-text {{ $long ? 'is-clamped' : '' }}" @if($long) :class="{ 'is-clamped': !open }" @endif>{!! nl2br(e($story->testimony)) !!}</div>
                 @if($long)
-                    <button type="button" class="upac-pg-readmore" @click="open = !open" x-text="open ? 'Réduire' : 'Lire tout le témoignage'">Lire tout le témoignage</button>
+                    <button type="button" class="upac-pg-readmore" @click="open = !open" x-text="open ? 'Réduire' : 'Lire tout le témoignage'">{{ __('Lire tout le témoignage') }}</button>
                 @endif
             </div>
         </article>

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Faculty extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     use HasFactory;
     protected $fillable=['name','icon','image','description','status','slug'];
     public function departments():HasMany

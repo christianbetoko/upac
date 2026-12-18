@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Schema;
  */
 class MenuItem extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
     public const TYPES = [
         'page' => 'Page du site (rubrique « Pages du site »)',
         'route' => 'Page fixe du site (actualités, contact, galeries…)',
@@ -42,6 +44,11 @@ class MenuItem extends Model
         'media.publications' => ['Publications & revues', ['media.publications', 'media.publication']],
         'media.podcasts' => ['Podcasts & interviews', ['media.podcasts', 'media.podcast']],
         'sitemap' => ['Plan du site', ['sitemap']],
+        'orientation' => ['Quiz d\'orientation', ['orientation']],
+        'careers' => ['Carrières : stages et emplois', ['careers', 'careers.show']],
+        'access' => ['Plan d\'accès et visite du campus', ['access']],
+        'verification' => ['Vérifier un diplôme', ['verification', 'verification.show']],
+        'ent' => ['Espace étudiant (ENT)', []],
     ];
 
     public const PROMO_STYLES = [
@@ -60,7 +67,7 @@ class MenuItem extends Model
         'promo' => 'array',
     ];
 
-    protected static ?array $memo = null;
+    protected static array $memo = [];
 
     protected static function booted(): void
     {
@@ -114,8 +121,10 @@ class MenuItem extends Model
 
     public static function flush(): void
     {
-        static::$memo = null;
-        Cache::forget('site-menu');
+        static::$memo = [];
+        foreach (array_keys(\App\Support\Locale::SUPPORTED) as $locale) {
+            Cache::forget('site-menu.' . $locale);
+        }
     }
 
     /**
@@ -124,20 +133,22 @@ class MenuItem extends Model
      */
     public static function tree(): array
     {
-        if (static::$memo !== null) {
-            return static::$memo;
+        $locale = \App\Support\Locale::current();
+        if (isset(static::$memo[$locale])) {
+            return static::$memo[$locale];
         }
 
         try {
             if (! Schema::hasTable('menu_items')) {
-                return static::$memo = [];
+                return static::$memo[$locale] = [];
             }
 
-            return static::$memo = Cache::rememberForever('site-menu', fn () => static::build());
+            // Un menu par langue : libellés et adresses (/en/…) diffèrent
+            return static::$memo[$locale] = Cache::rememberForever('site-menu.' . $locale, fn () => static::build());
         } catch (\Throwable $e) {
             report($e);
 
-            return static::$memo = [];
+            return static::$memo[$locale] = [];
         }
     }
 
@@ -150,17 +161,19 @@ class MenuItem extends Model
         $resolve = function (MenuItem $item, int $depth) use (&$resolve, $items, $published, &$departments): array {
             // La liste des filières se déploie en autant de liens
             if ($item->type === 'departments') {
-                $departments ??= Department::where('status', true)->orderBy('sort')->orderBy('name')->get(['name', 'slug']);
+                $departments ??= Department::where('status', true)->orderBy('sort')->orderBy('name')->get(['name', 'slug', 'translations']);
 
                 return $departments->map(fn ($d) => [
-                    'label' => $d->name, 'url' => route('filiere', $d->slug), 'icon' => null, 'new_tab' => false,
+                    'label' => $d->tr('name'), 'url' => route('filiere', $d->slug), 'icon' => null, 'new_tab' => false,
                     'match' => ['routes' => ['filiere'], 'slug' => $d->slug], 'children' => [],
                 ])->all();
             }
 
             $url = match ($item->type) {
                 'page' => isset($published[$item->page_slug]) ? route('page', $item->page_slug) : null,
-                'route' => $item->route && Route::has($item->route) ? route($item->route) : null,
+                'route' => $item->route === 'ent'
+                    ? (config('app.ent_url') ?: null)
+                    : ($item->route && Route::has($item->route) ? route($item->route) : null),
                 'url' => $item->url ?: null,
                 default => null,
             };
@@ -185,11 +198,11 @@ class MenuItem extends Model
             }
 
             $node = [
-                'label' => $item->label, 'url' => $url, 'icon' => $item->icon ?: null, 'new_tab' => $item->new_tab,
+                'label' => $item->tr('label'), 'url' => $url, 'icon' => $item->icon ?: null, 'new_tab' => $item->new_tab,
                 'match' => $match, 'children' => $children,
             ];
             if ($depth === 1 && ! empty($item->promo['title']) && ! empty($item->promo['url'])) {
-                $node['promo'] = $item->promo;
+                $node['promo'] = array_merge($item->promo, array_filter((array) data_get($item->translations, \App\Support\Locale::current() . '.promo', [])));
             }
 
             return [$node];

@@ -47,7 +47,7 @@
 
     <x-upac-hero
         kicker="Centre d'aide"
-        title="Des réponses à <em>vos questions</em>"
+        title="{{ __('Des réponses à <em>vos questions</em>') }}"
         subtitle="Inscriptions, frais, filières, examens, vie sur le campus : trouvez rapidement l'information dont vous avez besoin."
         :image="asset('storage/pages/seed/bibliotheque.jpg')"
         :crumbs="['Foire aux questions']"
@@ -55,8 +55,8 @@
         @if($total)
             <label class="upac-faq-search">
                 <i class="ri-search-line" aria-hidden="true"></i>
-                <input type="search" x-model.debounce.150ms="q" @input="if (q) cat = 'all'" placeholder="Rechercher : inscription, frais, horaires…" aria-label="Rechercher dans la FAQ">
-                <button type="button" x-show="q" x-cloak @click="q = ''" aria-label="Effacer"><i class="ri-close-line"></i></button>
+                <input type="search" x-model.debounce.150ms="q" @input="if (q) cat = 'all'" placeholder="{{ __('Rechercher : inscription, frais, horaires…') }}" aria-label="{{ __('Rechercher dans la FAQ') }}">
+                <button type="button" x-show="q" x-cloak @click="q = ''" aria-label="{{ __('Effacer') }}"><i class="ri-close-line"></i></button>
             </label>
             <p class="upac-faq-search-hint"><strong>{{ $total }}</strong> réponse{{ $total > 1 ? 's' : '' }} dans <strong>{{ $categories->count() }}</strong> thème{{ $categories->count() > 1 ? 's' : '' }}</p>
         @endif
@@ -67,18 +67,18 @@
             @if($categories->isNotEmpty())
                 <div class="upac-faq-layout">
                     <!-- Thèmes -->
-                    <aside class="upac-faq-side" aria-label="Thèmes">
-                        <span class="upac-faq-side-title">Thèmes</span>
+                    <aside class="upac-faq-side" aria-label="{{ __('Thèmes') }}">
+                        <span class="upac-faq-side-title">{{ __('Thèmes') }}</span>
                         <nav class="upac-faq-cats">
                             <button type="button" @click="pick('all')" :class="{ 'is-active': cat === 'all' && !q }">
                                 <span class="upac-faq-cat-icon"><i class="ri-apps-2-line" aria-hidden="true"></i></span>
-                                <span>Toutes les questions</span>
+                                <span>{{ __('Toutes les questions') }}</span>
                                 <small>{{ $total }}</small>
                             </button>
                             @foreach($categories as $category)
                                 <button type="button" @click="pick('{{ $category->id }}')" :class="{ 'is-active': cat === '{{ $category->id }}' && !q }">
                                     <span class="upac-faq-cat-icon"><i class="{{ $category->icon ?: 'ri-question-line' }}" aria-hidden="true"></i></span>
-                                    <span>{{ $category->name }}</span>
+                                    <span>{{ $category->tr('name') }}</span>
                                     <small x-text="q ? countIn('{{ $category->id }}') : {{ $category->faqs->count() }}">{{ $category->faqs->count() }}</small>
                                 </button>
                             @endforeach
@@ -86,46 +86,46 @@
 
                         <div class="upac-faq-side-help">
                             <i class="ri-customer-service-2-line" aria-hidden="true"></i>
-                            <strong>Pas trouvé votre réponse ?</strong>
-                            <p>Notre équipe vous répond rapidement.</p>
-                            <a href="{{ route('contact') }}">Poser ma question <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                            <strong>{{ __('Pas trouvé votre réponse ?') }}</strong>
+                            <p>{{ __('Notre équipe vous répond rapidement.') }}</p>
+                            <a href="{{ route('contact') }}">{{ __('Poser ma question') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
                         </div>
                     </aside>
 
                     <!-- Questions -->
                     <div class="upac-faq-main" id="faq-list">
                         <div class="upac-faq-result" x-show="q" x-cloak>
-                            <span x-show="results > 0"><strong x-text="results"></strong> résultat<span x-show="results > 1">s</span> pour « <span x-text="q"></span> »</span>
-                            <button type="button" @click="q = ''">Effacer la recherche</button>
+                            <span x-show="results > 0"><strong x-text="results"></strong> {{ __('résultat') }}<span x-show="results > 1">s</span> {{ __('pour «') }} <span x-text="q"></span> »</span>
+                            <button type="button" @click="q = ''">{{ __('Effacer la recherche') }}</button>
                         </div>
 
                         @foreach($categories as $category)
                             <section class="upac-faq-group" x-show="countIn('{{ $category->id }}') > 0" x-transition.opacity.duration.250ms>
                                 <h2 class="upac-faq-group-title">
                                     <span class="upac-faq-cat-icon"><i class="{{ $category->icon ?: 'ri-question-line' }}" aria-hidden="true"></i></span>
-                                    {{ $category->name }}
+                                    {{ $category->tr('name') }}
                                 </h2>
 
                                 <div class="upac-faq-items">
                                     @foreach($category->faqs as $faq)
                                         <article id="question-{{ $faq->id }}" class="upac-faq-item"
                                                  data-faq="{{ $faq->id }}" data-cat="{{ $category->id }}"
-                                                 data-search="{{ $search($faq->question . ' ' . $plain($faq->answer) . ' ' . $category->name) }}"
+                                                 data-search="{{ $search($faq->tr('question') . ' ' . $plain($faq->tr('answer')) . ' ' . $category->tr('name')) }}"
                                                  x-show="visible({{ $faq->id }})"
                                                  :class="{ 'is-open': open === '{{ $faq->id }}' }">
                                             <h3>
                                                 <button type="button" @click="toggle({{ $faq->id }})" :aria-expanded="open === '{{ $faq->id }}'" aria-controls="answer-{{ $faq->id }}">
-                                                    <span>{{ $faq->question }}</span>
+                                                    <span>{{ $faq->tr('question') }}</span>
                                                     <i class="ri-add-line" aria-hidden="true"></i>
                                                 </button>
                                             </h3>
                                             <div class="upac-faq-answer" id="answer-{{ $faq->id }}" role="region">
                                                 <div>
-                                                    <div class="upac-faq-answer-body">{!! \App\Support\SafeHtml::clean($faq->answer) !!}</div>
+                                                    <div class="upac-faq-answer-body">{!! \App\Support\SafeHtml::clean($faq->tr('answer')) !!}</div>
                                                     <div class="upac-faq-answer-foot">
                                                         <button type="button" @click="copy({{ $faq->id }})">
                                                             <i :class="copied === '{{ $faq->id }}' ? 'ri-check-line' : 'ri-link'" aria-hidden="true"></i>
-                                                            <span x-text="copied === '{{ $faq->id }}' ? 'Lien copié' : 'Copier le lien'">Copier le lien</span>
+                                                            <span x-text="copied === '{{ $faq->id }}' ? 'Lien copié' : 'Copier le lien'">{{ __('Copier le lien') }}</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -138,11 +138,11 @@
 
                         <div class="upac-faq-empty" x-show="results === 0" x-cloak>
                             <span><i class="ri-question-answer-line" aria-hidden="true"></i></span>
-                            <h3>Aucune réponse pour « <span x-text="q"></span> »</h3>
-                            <p>Essayez un autre mot-clé, ou posez-nous directement votre question.</p>
+                            <h3>{{ __('Aucune réponse pour «') }} <span x-text="q"></span> »</h3>
+                            <p>{{ __('Essayez un autre mot-clé, ou posez-nous directement votre question.') }}</p>
                             <div>
-                                <button type="button" @click="q = ''" class="upac-faq-btn is-ghost">Voir toutes les questions</button>
-                                <a href="{{ route('contact') }}" class="upac-faq-btn">Poser ma question</a>
+                                <button type="button" @click="q = ''" class="upac-faq-btn is-ghost">{{ __('Voir toutes les questions') }}</button>
+                                <a href="{{ route('contact') }}" class="upac-faq-btn">{{ __('Poser ma question') }}</a>
                             </div>
                         </div>
                     </div>
@@ -150,36 +150,36 @@
             @else
                 <div class="upac-faq-empty">
                     <span><i class="ri-question-answer-line" aria-hidden="true"></i></span>
-                    <h3>La FAQ arrive bientôt</h3>
-                    <p>En attendant, notre équipe répond à toutes vos questions.</p>
-                    <div><a href="{{ route('contact') }}" class="upac-faq-btn">Nous contacter</a></div>
+                    <h3>{{ __('La FAQ arrive bientôt') }}</h3>
+                    <p>{{ __('En attendant, notre équipe répond à toutes vos questions.') }}</p>
+                    <div><a href="{{ route('contact') }}" class="upac-faq-btn">{{ __('Nous contacter') }}</a></div>
                 </div>
             @endif
 
             <!-- Toujours une question ? -->
-            <section class="upac-faq-cta" aria-label="Nous contacter">
+            <section class="upac-faq-cta" aria-label="{{ __('Nous contacter') }}">
                 <div class="upac-faq-cta-text">
-                    <span class="upac-faq-cta-kicker">Toujours une question ?</span>
-                    <h2>Parlons-en <em>directement</em></h2>
-                    <p>Le Service des Admissions et le secrétariat vous accompagnent du lundi au samedi.</p>
+                    <span class="upac-faq-cta-kicker">{{ __('Toujours une question ?') }}</span>
+                    <h2>{{ __('Parlons-en') }} <em>{{ __('directement') }}</em></h2>
+                    <p>{{ __('Le Service des Admissions et le secrétariat vous accompagnent du lundi au samedi.') }}</p>
                 </div>
                 <div class="upac-faq-cta-cards">
                     <a href="{{ route('contact') }}" class="upac-faq-cta-card">
                         <i class="ri-mail-send-line" aria-hidden="true"></i>
-                        <strong>Écrivez-nous</strong>
+                        <strong>{{ __('Écrivez-nous') }}</strong>
                         <small>{{ $enterprise?->email ?: 'Formulaire de contact' }}</small>
                     </a>
                     @if($phones)
                         <a href="{{ $enterprise->telLink($phones[0]) }}" class="upac-faq-cta-card">
                             <i class="ri-phone-line" aria-hidden="true"></i>
-                            <strong>Appelez-nous</strong>
+                            <strong>{{ __('Appelez-nous') }}</strong>
                             <small>{{ $phones[0] }}</small>
                         </a>
                     @endif
                     <a href="{{ route('admission') }}" class="upac-faq-cta-card is-yellow">
                         <i class="ri-graduation-cap-line" aria-hidden="true"></i>
-                        <strong>Déposer mon dossier</strong>
-                        <small>Candidature 100 % en ligne</small>
+                        <strong>{{ __('Déposer mon dossier') }}</strong>
+                        <small>{{ __('Candidature 100 % en ligne') }}</small>
                     </a>
                 </div>
             </section>

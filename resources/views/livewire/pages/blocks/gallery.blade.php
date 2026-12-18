@@ -27,9 +27,9 @@
                     <p><strong x-text="shots[current].caption"></strong><span x-text="shots[current].sub"></span></p>
                 </div>
             </template>
-            <button type="button" class="is-close" @click="current = null" aria-label="Fermer"><i class="ri-close-line"></i></button>
-            <button type="button" class="is-prev" @click="move(-1)" x-show="shots.length > 1" aria-label="Précédente"><i class="ri-arrow-left-s-line"></i></button>
-            <button type="button" class="is-next" @click="move(1)" x-show="shots.length > 1" aria-label="Suivante"><i class="ri-arrow-right-s-line"></i></button>
+            <button type="button" class="is-close" @click="current = null" aria-label="{{ __('Fermer') }}"><i class="ri-close-line"></i></button>
+            <button type="button" class="is-prev" @click="move(-1)" x-show="shots.length > 1" aria-label="{{ __('Précédente') }}"><i class="ri-arrow-left-s-line"></i></button>
+            <button type="button" class="is-next" @click="move(1)" x-show="shots.length > 1" aria-label="{{ __('Suivante') }}"><i class="ri-arrow-right-s-line"></i></button>
         </div>
     </template>
 </div>

@@ -52,6 +52,7 @@ class CategoryFaqResource extends Resource
                         ->required()
                         ->columnSpanFull(),
                 ])->columns(2),
+            \App\Filament\Support\EnglishFields::section(['name' => ['Nom (anglais)', 'text']])
         ]);
     }
 
