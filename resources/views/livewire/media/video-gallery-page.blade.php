@@ -9,7 +9,7 @@
 
     <x-upac-hero
         kicker="Médiathèque"
-        title="Galerie <em>vidéos</em>"
+        title="{{ __('Galerie <em>vidéos</em>') }}"
         subtitle="Conférences, cérémonies, témoignages et films institutionnels : l'UPAC en mouvement."
         :image="asset('storage/pages/seed/salle-informatique.jpg')"
         :crumbs="['Médias', 'Galerie vidéos']">
@@ -39,7 +39,7 @@
                             <span><i class="ri-calendar-line"></i> {{ $featured->published_at->translatedFormat('d F Y') }}</span>
                         </div>
                         @if($featured->description)<p>{{ $featured->excerpt(260) }}</p>@endif
-                        <button type="button" class="upac-list-btn is-yellow" @click="play(@js($f))"><i class="ri-play-fill"></i> Regarder</button>
+                        <button type="button" class="upac-list-btn is-yellow" @click="play(@js($f))"><i class="ri-play-fill"></i> {{ __('Regarder') }}</button>
                     </div>
                 </section>
             @endif
@@ -48,14 +48,14 @@
                 <div class="upac-list-toolbar">
                     <label class="upac-list-search">
                         <i class="ri-search-line" aria-hidden="true"></i>
-                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="Rechercher une vidéo…" aria-label="Rechercher une vidéo">
+                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="{{ __('Rechercher une vidéo…') }}" aria-label="{{ __('Rechercher une vidéo') }}">
                         @if($search !== '')
-                            <button type="button" wire:click="$set('search', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                            <button type="button" wire:click="$set('search', '')" aria-label="{{ __('Effacer la recherche') }}"><i class="ri-close-line"></i></button>
                         @endif
                     </label>
                     @if($categories->count() > 1)
-                        <div class="upac-list-chips" role="tablist" aria-label="Thèmes">
-                            <button type="button" wire:click="setCategory('')" class="{{ $category === '' ? 'is-active' : '' }}">Toutes</button>
+                        <div class="upac-list-chips" role="tablist" aria-label="{{ __('Thèmes') }}">
+                            <button type="button" wire:click="setCategory('')" class="{{ $category === '' ? 'is-active' : '' }}">{{ __('Toutes') }}</button>
                             @foreach($categories as $key => $label)
                                 <button type="button" wire:click="setCategory('{{ $key }}')" class="{{ $category === $key ? 'is-active' : '' }}">{{ $label }}</button>
                             @endforeach
@@ -67,7 +67,7 @@
             @if($filtering)
                 <div class="upac-list-result">
                     <span><strong>{{ $videos->total() }}</strong> vidéo{{ $videos->total() > 1 ? 's' : '' }} trouvée{{ $videos->total() > 1 ? 's' : '' }}@if($search !== '') pour « {{ $search }} »@endif</span>
-                    <button type="button" wire:click="resetFilters">Tout afficher</button>
+                    <button type="button" wire:click="resetFilters">{{ __('Tout afficher') }}</button>
                 </div>
             @endif
 
@@ -96,13 +96,13 @@
                     <div class="upac-list-empty">
                         <i class="ri-film-line" aria-hidden="true"></i>
                         @if($filtering)
-                            <h3>Aucune vidéo ne correspond</h3>
-                            <p>Essayez un autre mot-clé ou affichez tous les thèmes.</p>
-                            <button type="button" class="upac-list-btn" wire:click="resetFilters">Voir toutes les vidéos</button>
+                            <h3>{{ __('Aucune vidéo ne correspond') }}</h3>
+                            <p>{{ __('Essayez un autre mot-clé ou affichez tous les thèmes.') }}</p>
+                            <button type="button" class="upac-list-btn" wire:click="resetFilters">{{ __('Voir toutes les vidéos') }}</button>
                         @else
-                            <h3>Les vidéos arrivent bientôt</h3>
-                            <p>Les premières vidéos de l'université seront publiées ici très prochainement.</p>
-                            <a href="{{ route('media.photos') }}" class="upac-list-btn"><i class="ri-gallery-line"></i> Voir les photos</a>
+                            <h3>{{ __('Les vidéos arrivent bientôt') }}</h3>
+                            <p>{{ __('Les premières vidéos de l\'université seront publiées ici très prochainement.') }}</p>
+                            <a href="{{ route('media.photos') }}" class="upac-list-btn"><i class="ri-gallery-line"></i> {{ __('Voir les photos') }}</a>
                         @endif
                     </div>
                 @endif
@@ -113,7 +113,7 @@
     {{-- Fenêtre de lecture --}}
     <div class="upac-vm" x-show="open" x-cloak x-transition.opacity role="dialog" aria-modal="true" :aria-label="v.title" @click.self="close()">
         <div class="upac-vm-box">
-            <button type="button" class="upac-lb-btn upac-vm-close" @click="close()" aria-label="Fermer la vidéo"><i class="ri-close-line"></i></button>
+            <button type="button" class="upac-lb-btn upac-vm-close" @click="close()" aria-label="{{ __('Fermer la vidéo') }}"><i class="ri-close-line"></i></button>
             <div class="upac-vm-frame">
                 <template x-if="open && v.embed">
                     <iframe :src="v.embed" :title="v.title" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>

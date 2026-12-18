@@ -31,7 +31,7 @@
                 <div class="upac-pd-main">
                     @if($pub->description)
                         <section class="upac-md-panel">
-                            <span class="upac-md-kicker">Résumé</span>
+                            <span class="upac-md-kicker">{{ __('Résumé') }}</span>
                             <div class="upac-pd-abstract">{!! nl2br(e($pub->description)) !!}</div>
                             @if($keywords = $pub->keywordList())
                                 <div class="upac-md-chiprow upac-pd-kw">
@@ -46,7 +46,7 @@
                     @if($pub->hasFile() && $pub->isPdf())
                         <section class="upac-pd-viewer" id="lecture">
                             <div class="upac-pd-viewer-head">
-                                <span class="upac-md-kicker">Lire en ligne</span>
+                                <span class="upac-md-kicker">{{ __('Lire en ligne') }}</span>
                                 <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-md-copy" rel="nofollow" download><i class="ri-download-2-line"></i> Télécharger @if($size = $pub->fileSize())<small>({{ $size }})</small>@endif</a>
                             </div>
                             <x-document-viewer :url="$pub->fileUrl()" :download-url="route('media.publication.download', $pub->slug)" type="pdf" :title="$pub->typeLabel()" :file-name="$pub->downloadName()" />
@@ -55,7 +55,7 @@
 
                     <section class="upac-md-panel upac-pd-cite" x-data="upacCopy(@js($pub->citation()))">
                         <div class="upac-pd-cite-head">
-                            <span class="upac-md-kicker">Citer cette publication</span>
+                            <span class="upac-md-kicker">{{ __('Citer cette publication') }}</span>
                             <button type="button" class="upac-md-copy" :class="{ 'is-done': done }" @click="copy()">
                                 <i :class="done ? 'ri-check-line' : 'ri-file-copy-line'"></i> <span x-text="done ? 'Copiée !' : 'Copier'"></span>
                             </button>
@@ -77,30 +77,30 @@
                         </div>
                         <div class="upac-pd-actions">
                             @if($pub->hasFile() && $pub->isPdf())
-                                <a href="#lecture" class="upac-list-btn is-yellow" onclick="event.preventDefault(); document.getElementById('lecture').scrollIntoView({ behavior: 'smooth', block: 'start' })"><i class="ri-book-read-line"></i> Lire le document</a>
+                                <a href="#lecture" class="upac-list-btn is-yellow" onclick="event.preventDefault(); document.getElementById('lecture').scrollIntoView({ behavior: 'smooth', block: 'start' })"><i class="ri-book-read-line"></i> {{ __('Lire le document') }}</a>
                             @endif
                             @if($pub->hasFile())
                                 <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-list-btn" rel="nofollow" download>
-                                    <i class="ri-download-2-line"></i> Télécharger
+                                    <i class="ri-download-2-line"></i> {{ __('Télécharger') }}
                                     <small class="upac-pd-size">{{ strtoupper(pathinfo($pub->file, PATHINFO_EXTENSION)) }}@if($size = $pub->fileSize()) · {{ $size }}@endif</small>
                                 </a>
                             @endif
                             @if($pub->external_url)
-                                <a href="{{ $pub->external_url }}" class="upac-list-btn" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Voir chez l'éditeur</a>
+                                <a href="{{ $pub->external_url }}" class="upac-list-btn" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> {{ __('Voir chez l\'éditeur') }}</a>
                             @endif
                         </div>
                         <dl class="upac-pd-facts">
-                            <div><dt>Type</dt><dd>{{ $pub->typeLabel() }}</dd></div>
-                            <div><dt>Parution</dt><dd>{{ $pub->published_at->translatedFormat('d F Y') }}</dd></div>
+                            <div><dt>{{ __('Type') }}</dt><dd>{{ $pub->typeLabel() }}</dd></div>
+                            <div><dt>{{ __('Parution') }}</dt><dd>{{ $pub->published_at->translatedFormat('d F Y') }}</dd></div>
                             @if($pub->author)<div><dt>Auteur(s)</dt><dd>{{ $pub->author }}</dd></div>@endif
-                            @if($pub->journal)<div><dt>Revue / éditeur</dt><dd>{{ $pub->journal }}</dd></div>@endif
-                            @if($pub->volume || $pub->issue)<div><dt>Volume / n°</dt><dd>{{ collect([$pub->volume ? 'vol. ' . $pub->volume : null, $pub->issue ? 'n° ' . $pub->issue : null])->filter()->join(', ') }}</dd></div>@endif
-                            @if($pub->pages)<div><dt>Pages</dt><dd>{{ $pub->pages }}</dd></div>@endif
-                            @if($pub->isbn)<div><dt>ISBN / ISSN</dt><dd>{{ $pub->isbn }}</dd></div>@endif
-                            @if($pub->doiUrl())<div><dt>DOI</dt><dd><a href="{{ $pub->doiUrl() }}" target="_blank" rel="noopener">{{ $pub->doi }}</a></dd></div>@endif
-                            @if($pub->department)<div><dt>Filière</dt><dd><a href="{{ route('filiere', $pub->department->slug) }}">{{ $pub->department->name }}</a></dd></div>@endif
-                            <div><dt>Consultations</dt><dd>{{ number_format($pub->views_count, 0, ',', ' ') }}</dd></div>
-                            @if($pub->hasFile())<div><dt>Téléchargements</dt><dd>{{ number_format($pub->downloads_count, 0, ',', ' ') }}</dd></div>@endif
+                            @if($pub->journal)<div><dt>{{ __('Revue / éditeur') }}</dt><dd>{{ $pub->journal }}</dd></div>@endif
+                            @if($pub->volume || $pub->issue)<div><dt>{{ __('Volume / n°') }}</dt><dd>{{ collect([$pub->volume ? 'vol. ' . $pub->volume : null, $pub->issue ? 'n° ' . $pub->issue : null])->filter()->join(', ') }}</dd></div>@endif
+                            @if($pub->pages)<div><dt>{{ __('Pages') }}</dt><dd>{{ $pub->pages }}</dd></div>@endif
+                            @if($pub->isbn)<div><dt>{{ __('ISBN / ISSN') }}</dt><dd>{{ $pub->isbn }}</dd></div>@endif
+                            @if($pub->doiUrl())<div><dt>{{ __('DOI') }}</dt><dd><a href="{{ $pub->doiUrl() }}" target="_blank" rel="noopener">{{ $pub->doi }}</a></dd></div>@endif
+                            @if($pub->department)<div><dt>{{ __('Filière') }}</dt><dd><a href="{{ route('filiere', $pub->department->slug) }}">{{ $pub->department->name }}</a></dd></div>@endif
+                            <div><dt>{{ __('Consultations') }}</dt><dd>{{ number_format($pub->views_count, 0, ',', ' ') }}</dd></div>
+                            @if($pub->hasFile())<div><dt>{{ __('Téléchargements') }}</dt><dd>{{ number_format($pub->downloads_count, 0, ',', ' ') }}</dd></div>@endif
                         </dl>
                     </div>
                 </aside>
@@ -110,10 +110,10 @@
                 <section class="upac-pd-related">
                     <div class="upac-md-head">
                         <div>
-                            <span class="upac-md-kicker">Pour aller plus loin</span>
-                            <h2>Publications similaires</h2>
+                            <span class="upac-md-kicker">{{ __('Pour aller plus loin') }}</span>
+                            <h2>{{ __('Publications similaires') }}</h2>
                         </div>
-                        <a href="{{ route('media.publications') }}" class="upac-list-btn">Toutes les publications <i class="ri-arrow-right-line"></i></a>
+                        <a href="{{ route('media.publications') }}" class="upac-list-btn">{{ __('Toutes les publications') }} <i class="ri-arrow-right-line"></i></a>
                     </div>
                     <div class="upac-md-grid">
                         @foreach($related as $r)

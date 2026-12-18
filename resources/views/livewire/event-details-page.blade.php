@@ -46,10 +46,10 @@
                 <div class="upac-evd-hero-overlay"></div>
             </div>
             <div class="container">
-                <nav class="upac-hero-crumbs" aria-label="Fil d'Ariane">
-                    <a href="{{ route('home') }}"><i class="ri-home-5-line" aria-hidden="true"></i> Accueil</a>
+                <nav class="upac-hero-crumbs" aria-label="{{ __('Fil d\'Ariane') }}">
+                    <a href="{{ route('home') }}"><i class="ri-home-5-line" aria-hidden="true"></i> {{ __('Accueil') }}</a>
                     <i class="ri-arrow-right-s-line"></i>
-                    <a href="{{ route('events') }}">Événements</a>
+                    <a href="{{ route('events') }}">{{ __('Événements') }}</a>
                     <i class="ri-arrow-right-s-line"></i>
                     <span>{{ \Illuminate\Support\Str::limit($event->title, 40) }}</span>
                 </nav>
@@ -69,17 +69,17 @@
                         </div>
                         <div class="upac-evd-hero-actions">
                             @if($event->canRegister() && ! $confirmedReference)
-                                <a class="rs-btn has-theme-yellow" href="#inscription">Je réserve ma place</a>
+                                <a class="rs-btn has-theme-yellow" href="#inscription">{{ __('Je réserve ma place') }}</a>
                             @endif
                             @if(! $event->isPast() && $event->startsAt())
                                 <div class="upac-evd-cal">
                                     <button type="button" class="upac-ev-ghost-btn" data-cal-toggle aria-expanded="false">
-                                        <i class="ri-calendar-check-line"></i> Ajouter à mon agenda <i class="ri-arrow-down-s-line"></i>
+                                        <i class="ri-calendar-check-line"></i> {{ __('Ajouter à mon agenda') }} <i class="ri-arrow-down-s-line"></i>
                                     </button>
                                     <div class="upac-evd-cal-menu">
-                                        <a href="{{ $event->googleCalendarUrl() }}" target="_blank" rel="noopener"><i class="ri-google-fill"></i> Google Agenda</a>
-                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-microsoft-fill"></i> Outlook</a>
-                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-apple-fill"></i> Apple Calendrier</a>
+                                        <a href="{{ $event->googleCalendarUrl() }}" target="_blank" rel="noopener"><i class="ri-google-fill"></i> {{ __('Google Agenda') }}</a>
+                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-microsoft-fill"></i> {{ __('Outlook') }}</a>
+                                        <a href="{{ route('event-calendar', $event->slug) }}"><i class="ri-apple-fill"></i> {{ __('Apple Calendrier') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -88,14 +88,14 @@
                     <div class="col-lg-4">
                         <div class="upac-evd-glass">
                             @if($event->isOngoing())
-                                <span class="upac-evd-glass-label">Statut</span>
-                                <div class="upac-evd-live"><span></span> L'événement a lieu en ce moment</div>
+                                <span class="upac-evd-glass-label">{{ __('Statut') }}</span>
+                                <div class="upac-evd-live"><span></span> {{ __('L\'événement a lieu en ce moment') }}</div>
                             @elseif($event->startsAt() && $event->startsAt()->isFuture())
-                                <span class="upac-evd-glass-label">L'événement commence dans</span>
+                                <span class="upac-evd-glass-label">{{ __('L\'événement commence dans') }}</span>
                                 <x-event-countdown :event="$event" />
                             @else
-                                <span class="upac-evd-glass-label">Événement terminé</span>
-                                <p class="mb-0">Merci à toutes et à tous pour votre participation. Découvrez nos <a href="{{ route('events') }}">prochains rendez-vous</a>.</p>
+                                <span class="upac-evd-glass-label">{{ __('Événement terminé') }}</span>
+                                <p class="mb-0">{{ __('Merci à toutes et à tous pour votre participation. Découvrez nos') }} <a href="{{ route('events') }}">{{ __('prochains rendez-vous') }}</a>.</p>
                             @endif
                         </div>
                     </div>
@@ -111,20 +111,20 @@
                 <div class="upac-evd-strip-grid">
                     <div class="upac-evd-strip-item">
                         <i class="ri-calendar-2-line"></i>
-                        <div><small>Date</small><strong>{{ $event->event_date?->translatedFormat('d F Y') }}</strong></div>
+                        <div><small>{{ __('Date') }}</small><strong>{{ $event->event_date?->translatedFormat('d F Y') }}</strong></div>
                     </div>
                     <div class="upac-evd-strip-item">
                         <i class="ri-time-line"></i>
-                        <div><small>Horaire</small><strong>{{ $event->timeRange() ?? 'À préciser' }}</strong></div>
+                        <div><small>{{ __('Horaire') }}</small><strong>{{ $event->timeRange() ?? 'À préciser' }}</strong></div>
                     </div>
                     <div class="upac-evd-strip-item">
                         <i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-2-line' }}"></i>
-                        <div><small>Lieu</small><strong>{{ $event->placeLabel() }}</strong></div>
+                        <div><small>{{ __('Lieu') }}</small><strong>{{ $event->placeLabel() }}</strong></div>
                     </div>
                     <div class="upac-evd-strip-item">
                         <i class="ri-group-line"></i>
                         <div>
-                            <small>Places</small>
+                            <small>{{ __('Places') }}</small>
                             <strong>
                                 @if($remaining === null) Ouvert à tous
                                 @elseif($event->isPast()) {{ $event->available_tickets }} places
@@ -144,7 +144,7 @@
                     <div class="col-xl-8 col-lg-8" data-upac-article>
 
                         <div class="upac-evd-card">
-                            <h4 class="upac-evd-section-title"><span>01</span> À propos de l'événement</h4>
+                            <h4 class="upac-evd-section-title"><span>01</span> {{ __('À propos de l\'événement') }}</h4>
                             <div class="upac-prose upac-event-description">
                                 {!! \App\Support\SafeHtml::clean($event->description) !!}
                             </div>
@@ -183,7 +183,7 @@
                                         @include('livewire.partials.speaker-socials', ['speaker' => $speaker])
                                         @if($speaker->bio)
                                         <details class="upac-speaker-more">
-                                            <summary>Biographie</summary>
+                                            <summary>{{ __('Biographie') }}</summary>
                                             <p>{{ $speaker->bio }}</p>
                                         </details>
                                         @endif
@@ -219,7 +219,7 @@
                         <div id="inscription" class="upac-event-registration upac-evd-block rs-postbox-comment-form">
                             <div class="upac-evd-reg-head">
                                 <div>
-                                    <h4 class="upac-evd-section-title mb-5">Réservez votre place</h4>
+                                    <h4 class="upac-evd-section-title mb-5">{{ __('Réservez votre place') }}</h4>
                                     <p class="mb-0">
                                         @if($event->isFree()) Participation gratuite, inscription obligatoire.
                                         @else Participation : <strong>{{ $event->priceLabel() }}</strong>, paiement sécurisé par Mobile Money ou carte. @endif
@@ -230,9 +230,9 @@
 
                             @if($confirmedReference)
                                 <div class="upac-event-notice is-success">
-                                    <h5>Votre inscription est confirmée !</h5>
-                                    <p>Votre référence : <strong>{{ $confirmedReference }}</strong></p>
-                                    <p class="mb-0">Un email de confirmation vous a été envoyé. Présentez cette référence à l'accueil le jour de l'événement.</p>
+                                    <h5>{{ __('Votre inscription est confirmée !') }}</h5>
+                                    <p>{{ __('Votre référence :') }} <strong>{{ $confirmedReference }}</strong></p>
+                                    <p class="mb-0">{{ __('Un email de confirmation vous a été envoyé. Présentez cette référence à l\'accueil le jour de l\'événement.') }}</p>
                                     @if($this->receiptUrl)
                                         <p class="mb-0 mt-2"><a href="{{ $this->receiptUrl }}" target="_blank" rel="noopener"><i class="ri-file-download-line"></i> Télécharger mon reçu (PDF)</a></p>
                                     @endif
@@ -242,28 +242,28 @@
                                 @if(! $this->waitingExpired)
                                 <div class="upac-event-notice is-pending" wire:poll.10s="checkPayment">
                                     <div class="upac-spinner"></div>
-                                    <h5>En attente de votre paiement…</h5>
-                                    <p>Une demande de paiement de <strong>{{ $event->priceLabel() }}</strong> a été envoyée sur votre téléphone. Validez-la en saisissant votre code PIN Mobile Money.</p>
+                                    <h5>{{ __('En attente de votre paiement…') }}</h5>
+                                    <p>{{ __('Une demande de paiement de') }} <strong>{{ $event->priceLabel() }}</strong> {{ __('a été envoyée sur votre téléphone. Validez-la en saisissant votre code PIN Mobile Money.') }}</p>
                                     <p class="mb-0 small">Référence : {{ $pendingReference }} — cette page se met à jour automatiquement (encore ~{{ max(1, (int) ceil($this->remainingSeconds / 60)) }} min).</p>
-                                    <button type="button" wire:click="cancelWaiting" class="rs-btn is-transparent mt-2">Changer de moyen de paiement</button>
+                                    <button type="button" wire:click="cancelWaiting" class="rs-btn is-transparent mt-2">{{ __('Changer de moyen de paiement') }}</button>
                                 </div>
                                 @else
                                 <div class="upac-event-notice is-pending">
-                                    <h5>Nous n'avons pas encore reçu la confirmation du paiement.</h5>
-                                    <p>Si vous avez validé le paiement, il sera confirmé automatiquement et vous recevrez un email. Référence : <strong>{{ $pendingReference }}</strong></p>
+                                    <h5>{{ __('Nous n\'avons pas encore reçu la confirmation du paiement.') }}</h5>
+                                    <p>{{ __('Si vous avez validé le paiement, il sera confirmé automatiquement et vous recevrez un email. Référence :') }} <strong>{{ $pendingReference }}</strong></p>
                                     <div class="d-flex flex-wrap gap-2">
                                         <button type="button" wire:click="checkPayment" wire:loading.attr="disabled" class="rs-btn has-theme-yellow">
-                                            <span wire:loading.remove wire:target="checkPayment">Vérifier à nouveau</span>
-                                            <span wire:loading wire:target="checkPayment">Vérification…</span>
+                                            <span wire:loading.remove wire:target="checkPayment">{{ __('Vérifier à nouveau') }}</span>
+                                            <span wire:loading wire:target="checkPayment">{{ __('Vérification…') }}</span>
                                         </button>
-                                        <button type="button" wire:click="cancelWaiting" class="rs-btn is-transparent">Recommencer</button>
+                                        <button type="button" wire:click="cancelWaiting" class="rs-btn is-transparent">{{ __('Recommencer') }}</button>
                                     </div>
                                 </div>
                                 @endif
 
                             @elseif($event->isPast())
                                 <div class="upac-event-notice">
-                                    <p class="mb-0">Cet événement est terminé. Consultez nos <a href="{{ route('events') }}">événements à venir</a>.</p>
+                                    <p class="mb-0">{{ __('Cet événement est terminé. Consultez nos') }} <a href="{{ route('events') }}">{{ __('événements à venir') }}</a>.</p>
                                 </div>
 
                             @elseif(! $event->canRegister())
@@ -283,7 +283,7 @@
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box mb-20">
                                                 <div class="rs-contact-input">
-                                                    <input wire:model="first_name" type="text" placeholder="Votre prénom *">
+                                                    <input wire:model="first_name" type="text" placeholder="{{ __('Votre prénom *') }}">
                                                 </div>
                                                 @error('first_name') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
@@ -291,7 +291,7 @@
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box mb-20">
                                                 <div class="rs-contact-input">
-                                                    <input wire:model="last_name" type="text" placeholder="Votre nom *">
+                                                    <input wire:model="last_name" type="text" placeholder="{{ __('Votre nom *') }}">
                                                 </div>
                                                 @error('last_name') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
@@ -299,7 +299,7 @@
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box mb-20">
                                                 <div class="rs-contact-input">
-                                                    <input wire:model="email" type="email" placeholder="Adresse email *">
+                                                    <input wire:model="email" type="email" placeholder="{{ __('Adresse email *') }}">
                                                 </div>
                                                 @error('email') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
@@ -307,7 +307,7 @@
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box mb-20">
                                                 <div class="rs-contact-input">
-                                                    <input wire:model="phone" type="tel" placeholder="Téléphone * (ex : 0812345678)">
+                                                    <input wire:model="phone" type="tel" placeholder="{{ __('Téléphone * (ex : 0812345678)') }}">
                                                 </div>
                                                 @error('phone') <span class="text-danger small">{{ $message }}</span> @enderror
                                             </div>
@@ -315,23 +315,23 @@
 
                                         @unless($event->isFree())
                                         <div class="col-12">
-                                            <p class="mb-10"><strong>Frais de participation : {{ $event->priceLabel() }}</strong> — choisissez votre moyen de paiement :</p>
+                                            <p class="mb-10"><strong>Frais de participation : {{ $event->priceLabel() }}</strong> {{ __('— choisissez votre moyen de paiement :') }}</p>
                                         </div>
                                         <div class="col-md-6 mb-20">
                                             <label class="upac-pay-option {{ $payment_method === 'mobile_money' ? 'is-active' : '' }}">
                                                 <input type="radio" wire:model.live="payment_method" value="mobile_money" class="form-check-input me-2">
-                                                <span><strong>Mobile Money</strong><br><small>M-Pesa, Orange Money, Airtel Money, Africell</small></span>
+                                                <span><strong>{{ __('Mobile Money') }}</strong><br><small>{{ __('M-Pesa, Orange Money, Airtel Money, Africell') }}</small></span>
                                             </label>
                                         </div>
                                         <div class="col-md-6 mb-20">
                                             <label class="upac-pay-option {{ $payment_method === 'card' ? 'is-active' : '' }}">
                                                 <input type="radio" wire:model.live="payment_method" value="card" class="form-check-input me-2">
-                                                <span><strong>Carte bancaire</strong><br><small>Visa / Mastercard</small></span>
+                                                <span><strong>{{ __('Carte bancaire') }}</strong><br><small>{{ __('Visa / Mastercard') }}</small></span>
                                             </label>
                                         </div>
                                         @if($payment_method === 'mobile_money')
                                         <div class="col-12 mb-20">
-                                            <small class="text-muted">La demande de paiement sera envoyée au numéro de téléphone indiqué ci-dessus.</small>
+                                            <small class="text-muted">{{ __('La demande de paiement sera envoyée au numéro de téléphone indiqué ci-dessus.') }}</small>
                                         </div>
                                         @endif
                                         @error('payment_method') <div class="col-12"><span class="text-danger small">{{ $message }}</span></div> @enderror
@@ -340,9 +340,9 @@
                                         <div class="col-12 mb-20">
                                             <div class="rs-form-check">
                                                 <input wire:model="terms" id="terms" type="checkbox">
-                                                <label for="terms">J'accepte que mes informations soient utilisées pour la gestion de cet événement (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" style="text-decoration: underline">politique de confidentialité</a>).</label>
+                                                <label for="terms">J'accepte que mes informations soient utilisées pour la gestion de cet événement (<a href="{{ route('page', 'politique-de-confidentialite') }}" target="_blank" style="text-decoration: underline">{{ __('politique de confidentialité') }}</a>).</label>
                                             </div>
-                                            @error('terms') <span class="text-danger small">Veuillez accepter pour continuer.</span> @enderror
+                                            @error('terms') <span class="text-danger small">{{ __('Veuillez accepter pour continuer.') }}</span> @enderror
                                         </div>
 
                                         <div class="col-12">
@@ -354,7 +354,7 @@
                                                         Payer {{ $event->priceLabel() }} et m'inscrire
                                                     @endif
                                                 </span>
-                                                <span wire:loading wire:target="register">Traitement en cours...</span>
+                                                <span wire:loading wire:target="register">{{ __('Traitement en cours...') }}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -370,14 +370,14 @@
                             <!-- billet -->
                             <div class="upac-ticket">
                                 <div class="upac-ticket-top">
-                                    <span class="upac-ticket-label">Billet d'entrée</span>
+                                    <span class="upac-ticket-label">{{ __('Billet d\'entrée') }}</span>
                                     <span class="upac-ticket-price">{{ $event->priceLabel() }}</span>
                                     <span class="upac-ticket-date">{{ ucfirst($event->event_date?->translatedFormat('l d F Y')) }}@if($event->timeRange()) · {{ $event->timeRange() }}@endif</span>
                                 </div>
                                 <div class="upac-ticket-bottom">
                                     @if($fill !== null && ! $event->isPast())
                                     <div class="upac-ev-fill">
-                                        <div class="d-flex justify-content-between mb-5"><small>Places réservées</small><small><strong>{{ $fill }} %</strong></small></div>
+                                        <div class="d-flex justify-content-between mb-5"><small>{{ __('Places réservées') }}</small><small><strong>{{ $fill }} %</strong></small></div>
                                         <div class="upac-ev-fill-bar"><span style="width: {{ $fill }}%"></span></div>
                                         <small>{{ $remaining }} place{{ $remaining > 1 ? 's' : '' }} disponible{{ $remaining > 1 ? 's' : '' }} sur {{ $event->available_tickets }}</small>
                                     </div>
@@ -388,9 +388,9 @@
                                     @endif
 
                                     @if($confirmedReference)
-                                        <div class="upac-ticket-ok"><i class="ri-checkbox-circle-fill"></i> Votre place est réservée<br><small>Réf. {{ $confirmedReference }}</small></div>
+                                        <div class="upac-ticket-ok"><i class="ri-checkbox-circle-fill"></i> {{ __('Votre place est réservée') }}<br><small>Réf. {{ $confirmedReference }}</small></div>
                                     @elseif($event->canRegister())
-                                        <a class="rs-btn has-theme-yellow w-100" href="#inscription">Je réserve ma place</a>
+                                        <a class="rs-btn has-theme-yellow w-100" href="#inscription">{{ __('Je réserve ma place') }}</a>
                                     @elseif(! $event->isPast())
                                         <div class="upac-ticket-closed">{{ $event->registration_enabled ? 'Complet' : 'Inscriptions fermées' }}</div>
                                     @endif
@@ -405,18 +405,18 @@
 
                             @if(! $event->is_online && $event->location)
                             <div class="upac-evd-side-card" wire:ignore>
-                                <h5 class="upac-evd-side-title"><i class="ri-map-pin-2-line"></i> Trouver le lieu</h5>
+                                <h5 class="upac-evd-side-title"><i class="ri-map-pin-2-line"></i> {{ __('Trouver le lieu') }}</h5>
                                 <p class="small mb-15">{{ $event->location }}</p>
                                 <div class="upac-evd-map">
                                     <iframe src="https://maps.google.com/maps?q={{ urlencode($event->location) }}&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte : {{ $event->location }}"></iframe>
                                 </div>
-                                <a class="upac-ticket-link" href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode($event->location) }}" target="_blank" rel="noopener"><i class="ri-route-line"></i> Itinéraire</a>
+                                <a class="upac-ticket-link" href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode($event->location) }}" target="_blank" rel="noopener"><i class="ri-route-line"></i> {{ __('Itinéraire') }}</a>
                             </div>
                             @endif
 
                             @if($socials->isNotEmpty())
                             <div class="upac-evd-side-card">
-                                <h5 class="upac-evd-side-title"><i class="ri-heart-line"></i> Suivez-nous</h5>
+                                <h5 class="upac-evd-side-title"><i class="ri-heart-line"></i> {{ __('Suivez-nous') }}</h5>
                                 <div class="theme-social has-border">
                                     @foreach($socials as $social)
                                     <a href="{{ $social->url }}" target="_blank" rel="noopener"><i class="{{ $social->icon }}"></i></a>
@@ -435,10 +435,10 @@
             <div class="container">
                 <div class="upac-art-more-head">
                     <div>
-                        <span>À ne pas manquer</span>
-                        <h2>Nos prochains rendez-vous</h2>
+                        <span>{{ __('À ne pas manquer') }}</span>
+                        <h2>{{ __('Nos prochains rendez-vous') }}</h2>
                     </div>
-                    <a href="{{ route('events') }}">Tout l'agenda <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a href="{{ route('events') }}">{{ __('Tout l\'agenda') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
                 <div class="upac-art-grid">
                     @foreach($otherEvents as $other)
@@ -453,7 +453,7 @@
                             <div class="upac-art-mini-body">
                                 <small><i class="{{ $other->is_online ? 'ri-live-line' : 'ri-map-pin-2-line' }}" aria-hidden="true"></i> {{ $other->placeLabel() }}@if($other->timeRange()) · {{ $other->timeRange() }}@endif</small>
                                 <strong>{{ $other->title }}</strong>
-                                <em>Voir l'événement <i class="ri-arrow-right-up-line" aria-hidden="true"></i></em>
+                                <em>{{ __('Voir l\'événement') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></em>
                             </div>
                         </a>
                     @endforeach
@@ -466,7 +466,7 @@
         <!-- barre d'inscription mobile -->
         <div class="upac-evd-mobile-cta">
             <span><small>{{ $event->event_date?->translatedFormat('d M') }}</small><strong>{{ $event->priceLabel() }}</strong></span>
-            <a class="rs-btn has-theme-yellow" href="#inscription">Réserver</a>
+            <a class="rs-btn has-theme-yellow" href="#inscription">{{ __('Réserver') }}</a>
         </div>
         @endif
 

@@ -4,26 +4,26 @@
         @php($academicYear = now()->month >= 7 ? now()->year : now()->year - 1)
         <x-upac-hero
             :kicker="'Admissions ' . $academicYear . '-' . ($academicYear + 1)"
-            title="Votre avenir commence <em>ici</em>"
+            title="{{ __('Votre avenir commence <em>ici</em>') }}"
             subtitle="Constituez votre dossier en ligne en une quinzaine de minutes, réglez les frais d'inscription en toute sécurité et suivez votre candidature par email."
             :image="asset('storage/pages/seed/amphitheatre.jpg')"
             :crumbs="['Admission']"
             wave="var(--upac-mist)">
             <div class="upac-hero-stats">
-                <span><i class="ri-computer-line"></i>Dossier 100 % en ligne</span>
-                <span><i class="ri-wallet-3-line"></i>Frais d'inscription : <strong>{{ $fee }}</strong></span>
-                <span><i class="ri-graduation-cap-line"></i><strong>{{ $this->departments->count() }}</strong> filières</span>
+                <span><i class="ri-computer-line"></i>{{ __('Dossier 100 % en ligne') }}</span>
+                <span><i class="ri-wallet-3-line"></i>{{ __('Frais d\'inscription :') }} <strong>{{ $fee }}</strong></span>
+                <span><i class="ri-graduation-cap-line"></i><strong>{{ $this->departments->count() }}</strong> {{ __('filières') }}</span>
             </div>
         </x-upac-hero>
 
         <!-- Parcours de candidature -->
-        <section class="upac-adm-steps" wire:ignore aria-label="Étapes de la candidature">
+        <section class="upac-adm-steps" wire:ignore aria-label="{{ __('Étapes de la candidature') }}">
             <div class="container">
                 <ol>
-                    <li style="--d: 0ms"><span class="upac-adm-step-num">01</span><i class="ri-edit-2-line" aria-hidden="true"></i><strong>Remplissez</strong><small>Identité, études et filière choisie</small></li>
-                    <li style="--d: 90ms"><span class="upac-adm-step-num">02</span><i class="ri-upload-cloud-2-line" aria-hidden="true"></i><strong>Joignez vos pièces</strong><small>Diplôme, pièce d'identité… (PDF ou photo)</small></li>
+                    <li style="--d: 0ms"><span class="upac-adm-step-num">01</span><i class="ri-edit-2-line" aria-hidden="true"></i><strong>{{ __('Remplissez') }}</strong><small>{{ __('Identité, études et filière choisie') }}</small></li>
+                    <li style="--d: 90ms"><span class="upac-adm-step-num">02</span><i class="ri-upload-cloud-2-line" aria-hidden="true"></i><strong>{{ __('Joignez vos pièces') }}</strong><small>Diplôme, pièce d'identité… (PDF ou photo)</small></li>
                     <li style="--d: 180ms"><span class="upac-adm-step-num">03</span><i class="ri-secure-payment-line" aria-hidden="true"></i><strong>Envoyez &amp; payez</strong><small>{{ $fee }} par Mobile Money, carte ou au guichet</small></li>
-                    <li style="--d: 270ms"><span class="upac-adm-step-num">04</span><i class="ri-mail-check-line" aria-hidden="true"></i><strong>Recevez la réponse</strong><small>Carte d'admission et suivi par email</small></li>
+                    <li style="--d: 270ms"><span class="upac-adm-step-num">04</span><i class="ri-mail-check-line" aria-hidden="true"></i><strong>{{ __('Recevez la réponse') }}</strong><small>{{ __('Carte d\'admission et suivi par email') }}</small></li>
                 </ol>
             </div>
         </section>
@@ -38,8 +38,8 @@
                             <div class="rs-contact-form-wrapper upac-admission__form-card">
                                 @if(! $dossierCode)
                                 <div class="upac-admission__form-intro">
-                                    <span class="upac-admission__eyebrow">Candidature en ligne</span>
-                                    <h2>Constituez votre dossier d’admission</h2>
+                                    <span class="upac-admission__eyebrow">{{ __('Candidature en ligne') }}</span>
+                                    <h2>{{ __('Constituez votre dossier d’admission') }}</h2>
                                     <p>Complétez les informations ci-dessous. Les champs marqués d’un astérisque (*) sont obligatoires.</p>
                                 </div>
                                
@@ -47,20 +47,20 @@
     
    
      <h5 id="sec-identite" class="form-title upac-admission__section-title mb-20">
-                                    Informations personnelles
+                                    {{ __('Informations personnelles') }}
                                 </h5>
     <div class="row justify-content-center mb-4">
     <div class="col-md-6 text-center">
         <label class="form-label fw-semibold text-dark d-block mb-3" style="font-size: 15px;">
-            Photo d'identité / Profil 
+            {{ __('Photo d\'identité / Profil') }} 
         </label>
         
         <div class="mb-3 d-flex justify-content-center">
             <div class="upac-admission__photo-preview d-flex align-items-center justify-content-center shadow-sm position-relative">
                 @if ($photo)
-                    <img src="{{ $photo->temporaryUrl() }}" alt="Aperçu" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="{{ $photo->temporaryUrl() }}" alt="{{ __('Aperçu') }}" style="width: 100%; height: 100%; object-fit: cover;">
                 @else
-                    <span class="text-muted" style="font-size: 13px;">Aucun aperçu</span>
+                    <span class="text-muted" style="font-size: 13px;">{{ __('Aucun aperçu') }}</span>
                 @endif
 
                 {{-- <div wire:loading wire:target="photo" class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="background: rgba(255,255,255,0.8);">
@@ -86,10 +86,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="first_name">Prénom<span>*</span></label>
+                    <label for="first_name">{{ __('Prénom') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="first_name" wire:model="first_name" type="text" placeholder="Votre prénom">
+                    <input id="first_name" wire:model="first_name" type="text" placeholder="{{ __('Votre prénom') }}">
               
                 </div>
                 @error('first_name') <span class="text-danger small">{{ $message }}</span> @enderror
@@ -99,10 +99,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="last_name">Nom<span>*</span></label>
+                    <label for="last_name">{{ __('Nom') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="last_name" wire:model="last_name" type="text" placeholder="Votre nom">
+                    <input id="last_name" wire:model="last_name" type="text" placeholder="{{ __('Votre nom') }}">
                 </div>
                 @error('last_name') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -111,10 +111,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="middle_name">Postnom</label>
+                    <label for="middle_name">{{ __('Postnom') }}</label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="middle_name" wire:model="middle_name" type="text" placeholder="Votre postnom">
+                    <input id="middle_name" wire:model="middle_name" type="text" placeholder="{{ __('Votre postnom') }}">
                 </div>
                 @error('middle_name') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -123,7 +123,7 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="email">Adresse Email<span>*</span></label>
+                    <label for="email">{{ __('Adresse Email') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
                     <input id="email" wire:model="email" type="email" placeholder="Ex: nom@domaine.com">
@@ -135,10 +135,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="phone">Téléphone<span>*</span></label>
+                    <label for="phone">{{ __('Téléphone') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="phone" wire:model="phone" type="text" placeholder="Ex: +243...">
+                    <input id="phone" wire:model="phone" type="text" placeholder="{{ __('Ex: +243...') }}">
                 </div>
                 @error('phone') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -147,10 +147,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="rs-date">Date de naissance<span>*</span></label>
+                    <label for="rs-date">{{ __('Date de naissance') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="rs-date" wire:model.live="birth_date" name="date" type="text" placeholder="Sélectionnez votre date de naissance" autocomplete="off">
+                    <input id="rs-date" wire:model.live="birth_date" name="date" type="text" placeholder="{{ __('Sélectionnez votre date de naissance') }}" autocomplete="off">
                
                 </div>
                 @error('birth_date') <span class="text-danger small">{{ $message }}</span> @enderror
@@ -165,7 +165,7 @@
         <select id="gender" 
                 wire:model="gender" 
                 class="form-select @error('gender') is-invalid @enderror">
-            <option value="">Sélectionner le genre</option>
+            <option value="">{{ __('Sélectionner le genre') }}</option>
             @foreach(\App\Models\LookupOption::options('gender') as $value => $label)
                 <option value="{{ $value }}">{{ $label }}</option>
             @endforeach
@@ -182,17 +182,17 @@
     <div class="row">
         <div class="col-md-12" >
             <h5 id="sec-secondaire" class="form-title upac-admission__section-title mt-20 mb-20">
-        Informations scolaires
+        {{ __('Informations scolaires') }}
     </h5>
             <div class="row">
                 
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="school_name">École secondaire<span>*</span></label>
+                    <label for="school_name">{{ __('École secondaire') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="school_name" wire:model="school_name" type="text" placeholder="Nom de l'école d'origine">
+                    <input id="school_name" wire:model="school_name" type="text" placeholder="{{ __('Nom de l\'école d\'origine') }}">
                 </div>
                 @error('school_name') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -200,10 +200,10 @@
          <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="school_option">Option<span>*</span></label>
+                    <label for="school_option">{{ __('Option') }}<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="school_option" wire:model="school_option" type="text" placeholder="Option suivie à l'école secondaire">
+                    <input id="school_option" wire:model="school_option" type="text" placeholder="{{ __('Option suivie à l\'école secondaire') }}">
                 </div>
                 @error('school_option') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -215,7 +215,7 @@
                     <label for="school_grad_year">Année Obtention (Diplôme)<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="school_grad_year" wire:model="school_grad_year" type="number" min="1960" max="3000" placeholder="Ex: 2022">
+                    <input id="school_grad_year" wire:model="school_grad_year" type="number" min="1960" max="3000" placeholder="{{ __('Ex: 2022') }}">
                 </div>
                 @error('school_grad_year') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -227,7 +227,7 @@
                     <label for="school_percentage">Pourcentage d'État (%)<span>*</span></label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="school_percentage" wire:model="school_percentage" type="number" step="0.01" min="50" max="100" placeholder="Ex: 65">
+                    <input id="school_percentage" wire:model="school_percentage" type="number" step="0.01" min="50" max="100" placeholder="{{ __('Ex: 65') }}">
                 </div>
                 @error('school_percentage') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -237,7 +237,7 @@
         <input type="file" id="school_file" wire:model="school_file" class="file-input">
         
         <div wire:loading wire:target="school_file" class="text-info small mt-1">
-            Téléchargement du fichier en cours...
+            {{ __('Téléchargement du fichier en cours...') }}
         </div>
         @error('school_file') <span class="text-danger small d-block">{{ $message }}</span> @enderror
     </div>
@@ -246,7 +246,7 @@
         <hr></hr>
         <div class="col-md-12" >
             <h5 id="sec-universite" class="form-title upac-admission__section-title mt-20 mb-20">
-        Informations académiques si applicable
+        {{ __('Informations académiques si applicable') }}
     </h5>
             <div class="row">
             
@@ -256,7 +256,7 @@
                     <label for="university_name">Université (Précédente)</label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="university_name" wire:model="university_name" type="text" placeholder="Si applicable">
+                    <input id="university_name" wire:model="university_name" type="text" placeholder="{{ __('Si applicable') }}">
                 </div>
                 @error('university_name') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -264,10 +264,10 @@
  <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="university_option">Filière</label>
+                    <label for="university_option">{{ __('Filière') }}</label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="university_option" wire:model="university_option" type="text" placeholder="Nom de la filière suivie à l'université">
+                    <input id="university_option" wire:model="university_option" type="text" placeholder="{{ __('Nom de la filière suivie à l\'université') }}">
                 </div>
                 @error('university_option') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -275,10 +275,10 @@
         <div class="col-md-6">
             <div class="rs-contact-input-box">
                 <div class="rs-contact-input-title">
-                    <label for="university_grad_year">Année d'obtention</label>
+                    <label for="university_grad_year">{{ __('Année d\'obtention') }}</label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="university_grad_year" wire:model="university_grad_year" type="number" min="1960" max="2026" placeholder="Ex: 2025">
+                    <input id="university_grad_year" wire:model="university_grad_year" type="number" min="1960" max="2026" placeholder="{{ __('Ex: 2025') }}">
                 </div>
                 @error('university_grad_year') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -286,16 +286,16 @@
 
         <div class="col-md-6 mb-4">
     <label for="university_mention" class="form-label fw-semibold text-dark mb-2" style="font-size: 15px;">
-        Mention obtenue
+        {{ __('Mention obtenue') }}
     </label>
     <div class="position-relative">
         <select id="university_mention" 
                     wire:model="university_mention"
                     class="form-select @error('university_mention') is-invalid @enderror">
-            <option value="">Sélectionner la mention</option>
-            <option value="Grande Distinction">Grande Distinction</option>
-            <option value="Distinction">Distinction</option>
-            <option value="Satisfaction">Satisfaction</option>
+            <option value="">{{ __('Sélectionner la mention') }}</option>
+            <option value="Grande Distinction">{{ __('Grande Distinction') }}</option>
+            <option value="Distinction">{{ __('Distinction') }}</option>
+            <option value="Satisfaction">{{ __('Satisfaction') }}</option>
         </select>
     </div>
     @error('university_mention') 
@@ -309,7 +309,7 @@
                     <label for="university_percentage">Pourcentage (%)</label>
                 </div>
                 <div class="rs-contact-input">
-                    <input id="university_percentage" wire:model="university_percentage" type="number" step="0.01" min="50" max="100" placeholder="Ex: 72">
+                    <input id="university_percentage" wire:model="university_percentage" type="number" step="0.01" min="50" max="100" placeholder="{{ __('Ex: 72') }}">
                 </div>
                 @error('university_percentage') <span class="text-danger small">{{ $message }}</span> @enderror
             </div>
@@ -319,7 +319,7 @@
         <input type="file" id="university_file" wire:model="university_file" class="file-input">
         
         <div wire:loading wire:target="university_file" class="text-info small mt-1">
-            Téléchargement du fichier en cours...
+            {{ __('Téléchargement du fichier en cours...') }}
         </div>
         @error('university_file') <span class="text-danger small d-block">{{ $message }}</span> @enderror
     </div>
@@ -328,20 +328,20 @@
     </div>
 
     <h5 id="sec-filiere" class="form-title upac-admission__section-title mt-20 mb-20">
-        Programme d'Études Choisi
+        {{ __('Programme d\'Études Choisi') }}
     </h5>
     
     <div class="row">
     <div class="col-md-6 mb-4">
         <label for="selected_program" class="form-label fw-semibold text-dark mb-2" style="font-size: 15px;">
-            Programme / Filière <span class="text-danger">*</span>
+            {{ __('Programme / Filière') }} <span class="text-danger">*</span>
         </label>
         <div class="position-relative">
             <select id="selected_program" 
                     wire:model.live="selected_program" 
                     class="form-select @error('selected_program') is-invalid @enderror">
                
-                    <option value="">Sélectionnez une filière</option>
+                    <option value="">{{ __('Sélectionnez une filière') }}</option>
                 @foreach ($this->departments as $department)
                     <option value="{{ $department->id }}" wire:key="dept-{{ $department->id }}">
                         {{ $department->name }}
@@ -356,7 +356,7 @@
 
     <div class="col-md-6 mb-4" wire:key="container-levels-{{ count($this->levels) }}">
         <label for="selected_level" class="form-label fw-semibold text-dark mb-2" style="font-size: 15px;">
-            Niveau ciblé <span class="text-danger">*</span>
+            {{ __('Niveau ciblé') }} <span class="text-danger">*</span>
         </label>
         <div class="position-relative">
             <select id="selected_level" 
@@ -380,7 +380,7 @@
 </div>
 
      <h5 id="sec-documents" class="form-title upac-admission__section-title mt-20 mb-20">
-       Autres documents 
+       {{ __('Autres documents') }} 
     </h5>
      <div class="row">
    
@@ -390,7 +390,7 @@
         <input type="file" id="national_id" wire:model="national_id" class="file-input">
         
         <div wire:loading wire:target="national_id" class="text-info small mt-1">
-            Téléchargement du fichier en cours...
+            {{ __('Téléchargement du fichier en cours...') }}
         </div>
         @error('national_id') <span class="text-danger small d-block">{{ $message }}</span> @enderror
     </div>
@@ -399,7 +399,7 @@
         <input type="file" id="birth_certificate" wire:model="birth_certificate" class="file-input">
         
         <div wire:loading wire:target="birth_certificate" class="text-info small mt-1">
-            Téléchargement du fichier en cours...
+            {{ __('Téléchargement du fichier en cours...') }}
         </div>
         @error('birth_certificate') <span class="text-danger small d-block">{{ $message }}</span> @enderror
     </div>
@@ -409,7 +409,7 @@
         <input type="file" id="good_conduct_certificate" wire:model="good_conduct_certificate" class="file-input">
         
         <div wire:loading wire:target="good_conduct_certificate" class="text-info small mt-1">
-            Téléchargement du fichier en cours...
+            {{ __('Téléchargement du fichier en cours...') }}
         </div>
         @error('good_conduct_certificate') <span class="text-danger small d-block">{{ $message }}</span> @enderror
     </div>
@@ -421,22 +421,22 @@
     </h5>
 
     @if($paymentAvailable)
-    <div class="upac-pay-modes" role="radiogroup" aria-label="Mode d'envoi">
+    <div class="upac-pay-modes" role="radiogroup" aria-label="{{ __('Mode d\'envoi') }}">
         <label class="upac-pay-mode {{ $submission_mode === 'pay' ? 'is-active' : '' }}">
             <input type="radio" wire:model.live="submission_mode" value="pay">
             <span class="upac-pay-mode-icon"><i class="ri-secure-payment-line" aria-hidden="true"></i></span>
             <span class="upac-pay-mode-text">
-                <strong>Envoyer et payer maintenant</strong>
-                <small>Réglez les frais d'inscription de <b>{{ $fee }}</b> en ligne : votre dossier est complet tout de suite.</small>
+                <strong>{{ __('Envoyer et payer maintenant') }}</strong>
+                <small>{{ __('Réglez les frais d\'inscription de') }} <b>{{ $fee }}</b> {{ __('en ligne : votre dossier est complet tout de suite.') }}</small>
             </span>
-            <span class="upac-pay-mode-badge">Recommandé</span>
+            <span class="upac-pay-mode-badge">{{ __('Recommandé') }}</span>
         </label>
         <label class="upac-pay-mode {{ $submission_mode === 'submit' ? 'is-active' : '' }}">
             <input type="radio" wire:model.live="submission_mode" value="submit">
             <span class="upac-pay-mode-icon"><i class="ri-send-plane-line" aria-hidden="true"></i></span>
             <span class="upac-pay-mode-text">
-                <strong>Envoyer mon dossier seulement</strong>
-                <small>Vous paierez les {{ $fee }} plus tard, en ligne (lien reçu par email) ou au guichet de l'université.</small>
+                <strong>{{ __('Envoyer mon dossier seulement') }}</strong>
+                <small>{{ __('Vous paierez les :fee plus tard, en ligne (lien reçu par email) ou au guichet de l\'université.', ['fee' => $fee]) }}</small>
             </span>
         </label>
     </div>
@@ -445,7 +445,7 @@
         @include('livewire.partials.admission-payment-fields')
     @endif
     @else
-    <p class="upac-pay-note"><i class="ri-information-line" aria-hidden="true"></i> Les frais d'inscription de <b>{{ $fee }}</b> se règlent au guichet de l'université (paiement en ligne momentanément indisponible).</p>
+    <p class="upac-pay-note"><i class="ri-information-line" aria-hidden="true"></i> {{ __('Les frais d\'inscription de') }} <b>{{ $fee }}</b> se règlent au guichet de l'université (paiement en ligne momentanément indisponible).</p>
     @endif
 
     <div class="rs-contact-btn">
@@ -457,7 +457,7 @@
                     Envoyer ma candidature
                 @endif
             </span>
-            <span wire:loading wire:target="envoyer">Traitement en cours...</span>
+            <span wire:loading wire:target="envoyer">{{ __('Traitement en cours...') }}</span>
         </button>
     </div>
 </form>
@@ -492,8 +492,8 @@
                                         <span x-text="percent + '%'">0%</span>
                                     </div>
                                     <div>
-                                        <strong>Votre dossier</strong>
-                                        <small x-text="percent === 100 ? 'Prêt à être envoyé !' : (total - count) + ' champ' + (total - count > 1 ? 's' : '') + ' obligatoire' + (total - count > 1 ? 's' : '') + ' restant' + (total - count > 1 ? 's' : '')">Champs obligatoires à remplir</small>
+                                        <strong>{{ __('Votre dossier') }}</strong>
+                                        <small x-text="percent === 100 ? 'Prêt à être envoyé !' : (total - count) + ' champ' + (total - count > 1 ? 's' : '') + ' obligatoire' + (total - count > 1 ? 's' : '') + ' restant' + (total - count > 1 ? 's' : '')">{{ __('Champs obligatoires à remplir') }}</small>
                                     </div>
                                 </div>
                                 <ul>
@@ -512,28 +512,28 @@
 
                             <!-- Frais d'inscription -->
                             <div class="upac-adm-card upac-adm-fee">
-                                <span class="upac-adm-fee-label">Frais d'inscription</span>
+                                <span class="upac-adm-fee-label">{{ __('Frais d\'inscription') }}</span>
                                 <strong class="upac-adm-fee-amount">{{ $fee }}</strong>
-                                <p>Payables à l'envoi du dossier, plus tard en ligne via le lien reçu par email, ou au guichet de l'université.</p>
+                                <p>{{ __('Payables à l\'envoi du dossier, plus tard en ligne via le lien reçu par email, ou au guichet de l\'université.') }}</p>
                                 <div class="upac-adm-fee-ways">
-                                    <span><i class="ri-smartphone-line" aria-hidden="true"></i> Mobile Money</span>
-                                    <span><i class="ri-bank-card-line" aria-hidden="true"></i> Visa / Mastercard</span>
-                                    <span><i class="ri-store-2-line" aria-hidden="true"></i> Guichet</span>
+                                    <span><i class="ri-smartphone-line" aria-hidden="true"></i> {{ __('Mobile Money') }}</span>
+                                    <span><i class="ri-bank-card-line" aria-hidden="true"></i> {{ __('Visa / Mastercard') }}</span>
+                                    <span><i class="ri-store-2-line" aria-hidden="true"></i> {{ __('Guichet') }}</span>
                                 </div>
-                                <small><i class="ri-shield-check-line" aria-hidden="true"></i> Paiement sécurisé par FlexPay</small>
+                                <small><i class="ri-shield-check-line" aria-hidden="true"></i> {{ __('Paiement sécurisé par FlexPay') }}</small>
                             </div>
 
                             <!-- Pièces à préparer -->
                             <div class="upac-adm-card upac-adm-docs" wire:ignore>
-                                <h3><i class="ri-folder-check-line" aria-hidden="true"></i> Pièces à préparer</h3>
+                                <h3><i class="ri-folder-check-line" aria-hidden="true"></i> {{ __('Pièces à préparer') }}</h3>
                                 <ul>
-                                    <li>Photo d'identité récente</li>
-                                    <li>Diplôme ou attestation d'État</li>
-                                    <li>Pièce d'identité ou passeport</li>
-                                    <li>Acte de naissance</li>
-                                    <li>Certificat de bonne vie et mœurs</li>
+                                    <li>{{ __('Photo d\'identité récente') }}</li>
+                                    <li>{{ __('Diplôme ou attestation d\'État') }}</li>
+                                    <li>{{ __('Pièce d\'identité ou passeport') }}</li>
+                                    <li>{{ __('Acte de naissance') }}</li>
+                                    <li>{{ __('Certificat de bonne vie et mœurs') }}</li>
                                 </ul>
-                                <small>PDF, JPG ou PNG, 10 Mo maximum par fichier. Les pièces jointes sont facultatives pour envoyer le dossier, mais elles accélèrent son étude.</small>
+                                <small>{{ __('PDF, JPG ou PNG, 10 Mo maximum par fichier. Les pièces jointes sont facultatives pour envoyer le dossier, mais elles accélèrent son étude.') }}</small>
                             </div>
 
                             <!-- Aide -->
@@ -543,8 +543,8 @@
                                         <img src="{{ asset('storage/' . $enterprise->logo_without_bg) }}" alt="" width="54" height="54">
                                     @endif
                                     <div>
-                                        <strong>Besoin d'aide ?</strong>
-                                        <small>Le Service des Admissions vous répond.</small>
+                                        <strong>{{ __('Besoin d\'aide ?') }}</strong>
+                                        <small>{{ __('Le Service des Admissions vous répond.') }}</small>
                                     </div>
                                 </div>
                                 @foreach($enterprise?->phones() ?? [] as $phone)
@@ -553,7 +553,7 @@
                                 @if($enterprise?->email)
                                     <a href="mailto:{{ $enterprise->email }}"><i class="ri-mail-line" aria-hidden="true"></i> {{ $enterprise->email }}</a>
                                 @endif
-                                <a href="{{ route('contact') }}" class="upac-adm-help-btn">Nous écrire <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                <a href="{{ route('contact') }}" class="upac-adm-help-btn">{{ __('Nous écrire') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
                             </div>
                         </aside>
                     </div>
@@ -565,26 +565,26 @@
             <div class="container">
                 <div class="upac-adm-faq-grid">
                     <div>
-                        <span class="upac-admission__eyebrow">Questions fréquentes</span>
-                        <h2>Tout savoir avant de postuler</h2>
-                        <p>Une autre question ? Consultez la <a href="{{ route('faq') }}">FAQ complète</a> ou <a href="{{ route('contact') }}">écrivez-nous</a>.</p>
+                        <span class="upac-admission__eyebrow">{{ __('Questions fréquentes') }}</span>
+                        <h2>{{ __('Tout savoir avant de postuler') }}</h2>
+                        <p>{{ __('Une autre question ? Consultez la') }} <a href="{{ route('faq') }}">{{ __('FAQ complète') }}</a> {{ __('ou') }} <a href="{{ route('contact') }}">{{ __('écrivez-nous') }}</a>.</p>
                     </div>
                     <div class="upac-adm-faq-list">
                         <details open>
-                            <summary>Puis-je envoyer mon dossier sans payer tout de suite ?</summary>
+                            <summary>{{ __('Puis-je envoyer mon dossier sans payer tout de suite ?') }}</summary>
                             <p>Oui. Choisissez « Envoyer mon dossier seulement » : vous recevrez par email un lien pour payer les {{ $fee }} plus tard, ou vous pourrez les régler au guichet avec votre code de dossier. Le dossier est étudié dès réception des frais.</p>
                         </details>
                         <details>
-                            <summary>Comment se passe le paiement Mobile Money ?</summary>
-                            <p>Indiquez le numéro qui paie : une demande de confirmation s'affiche sur le téléphone. Saisissez votre code PIN, la page se met à jour toute seule et un reçu vous est envoyé par email.</p>
+                            <summary>{{ __('Comment se passe le paiement Mobile Money ?') }}</summary>
+                            <p>{{ __('Indiquez le numéro qui paie : une demande de confirmation s\'affiche sur le téléphone. Saisissez votre code PIN, la page se met à jour toute seule et un reçu vous est envoyé par email.') }}</p>
                         </details>
                         <details>
-                            <summary>Je n'ai pas encore tous mes documents, que faire ?</summary>
+                            <summary>{{ __('Je n\'ai pas encore tous mes documents, que faire ?') }}</summary>
                             <p>Les pièces jointes sont facultatives à l'envoi. Vous pourrez les présenter au Service des Admissions ; les joindre en ligne accélère toutefois l'étude de votre dossier.</p>
                         </details>
                         <details>
-                            <summary>Quand vais-je recevoir une réponse ?</summary>
-                            <p>Dès l'envoi, vous recevez par email votre code de dossier et votre carte d'admission. La décision vous est ensuite communiquée par email ou par téléphone après étude du dossier.</p>
+                            <summary>{{ __('Quand vais-je recevoir une réponse ?') }}</summary>
+                            <p>{{ __('Dès l\'envoi, vous recevez par email votre code de dossier et votre carte d\'admission. La décision vous est ensuite communiquée par email ou par téléphone après étude du dossier.') }}</p>
                         </details>
                     </div>
                 </div>

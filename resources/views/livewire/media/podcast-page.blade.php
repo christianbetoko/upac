@@ -15,8 +15,8 @@
     <section class="upac-pp-hero">
         <div class="upac-pp-hero-bg" @if($ep->coverUrl()) style="background-image: url('{{ $ep->coverUrl() }}')" @endif></div>
         <div class="container">
-            <nav class="upac-pp-crumbs" aria-label="Fil d'Ariane">
-                <a href="{{ route('home') }}">Accueil</a><i class="ri-arrow-right-s-line"></i>
+            <nav class="upac-pp-crumbs" aria-label="{{ __('Fil d\'Ariane') }}">
+                <a href="{{ route('home') }}">{{ __('Accueil') }}</a><i class="ri-arrow-right-s-line"></i>
                 <a href="{{ route('media.podcasts') }}">Podcasts &amp; interviews</a><i class="ri-arrow-right-s-line"></i>
                 <span>{{ $ep->label() }}</span>
             </nav>
@@ -30,7 +30,7 @@
                     <div class="upac-pp-meta">
                         <span><i class="ri-calendar-line"></i> {{ $ep->published_at->translatedFormat('d F Y') }}</span>
                         @if($ep->duration)<span><i class="ri-time-line"></i> {{ $ep->duration }}</span>@endif
-                        @if($ep->host_name)<span><i class="ri-mic-line"></i> Animé par {{ $ep->host_name }}</span>@endif
+                        @if($ep->host_name)<span><i class="ri-mic-line"></i> {{ __('Animé par :name', ['name' => $ep->host_name]) }}</span>@endif
                     </div>
                     @if(! $ep->isVideo())
                         <div class="upac-pp-player">
@@ -56,7 +56,7 @@
 
                     @if($ep->content)
                         <section class="upac-md-panel upac-pp-notes">
-                            <span class="upac-md-kicker">Notes de l'épisode</span>
+                            <span class="upac-md-kicker">{{ __('Notes de l\'épisode') }}</span>
                             <div class="upac-prose">{!! str($ep->content)->sanitizeHtml() !!}</div>
                         </section>
                     @endif
@@ -64,12 +64,12 @@
                     <x-upac-share :url="url()->current()" :title="$ep->title" />
 
                     @if($previous || $next)
-                        <nav class="upac-pp-nav" aria-label="Épisodes">
+                        <nav class="upac-pp-nav" aria-label="{{ __('Épisodes') }}">
                             @if($previous)
-                                <a href="{{ route('media.podcast', $previous->slug) }}" class="is-prev"><small><i class="ri-arrow-left-line"></i> Précédent</small><strong>{{ $previous->title }}</strong></a>
+                                <a href="{{ route('media.podcast', $previous->slug) }}" class="is-prev"><small><i class="ri-arrow-left-line"></i> {{ __('Précédent') }}</small><strong>{{ $previous->title }}</strong></a>
                             @else<span></span>@endif
                             @if($next)
-                                <a href="{{ route('media.podcast', $next->slug) }}" class="is-next"><small>Suivant <i class="ri-arrow-right-line"></i></small><strong>{{ $next->title }}</strong></a>
+                                <a href="{{ route('media.podcast', $next->slug) }}" class="is-next"><small>{{ __('Suivant') }} <i class="ri-arrow-right-line"></i></small><strong>{{ $next->title }}</strong></a>
                             @endif
                         </nav>
                     @endif
@@ -91,7 +91,7 @@
 
                     @if($others->isNotEmpty())
                         <div class="upac-md-panel upac-pp-more">
-                            <span class="upac-md-kicker">À écouter aussi</span>
+                            <span class="upac-md-kicker">{{ __('À écouter aussi') }}</span>
                             <ul>
                                 @foreach($others as $o)
                                     <li>
@@ -102,7 +102,7 @@
                                     </li>
                                 @endforeach
                             </ul>
-                            <a href="{{ route('media.podcasts') }}" class="upac-list-btn">Tous les épisodes <i class="ri-arrow-right-line"></i></a>
+                            <a href="{{ route('media.podcasts') }}" class="upac-list-btn">{{ __('Tous les épisodes') }} <i class="ri-arrow-right-line"></i></a>
                         </div>
                     @endif
                 </aside>

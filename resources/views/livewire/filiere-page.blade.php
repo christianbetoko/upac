@@ -10,10 +10,10 @@
 
 @php
     $applyUrl = fn ($program = null) => $program?->apply_url ?: route('admission');
-    $figures = collect($department->key_figures ?? []);
-    $highlights = collect($department->highlights ?? []);
-    $partners = collect($department->partners ?? []);
-    $steps = collect($department->admission_steps ?? []);
+    $figures = collect($department->tr('key_figures') ?? []);
+    $highlights = collect($department->tr('highlights') ?? []);
+    $partners = collect($department->tr('partners') ?? []);
+    $steps = collect($department->tr('admission_steps') ?? []);
     $careerIcons = ['ri-briefcase-4-line', 'ri-server-line', 'ri-database-2-line', 'ri-shield-keyhole-line', 'ri-user-star-line', 'ri-graduation-cap-line', 'ri-code-s-slash-line', 'ri-team-line'];
     // Le « terminal » convient aux filières numériques ; les autres ont une carte de synthèse.
     $isTech = \Illuminate\Support\Str::contains($department->slug, ['informatique', 'numerique', 'reseau']);
@@ -222,15 +222,15 @@
                     <article class="upac-fil-program upac-reveal" style="--d: {{ $loop->index * 120 }}ms">
                         <div class="upac-fil-program-head">
                             <span class="upac-fil-program-degree">{{ $program->degreeLabel() }}</span>
-                            @if($program->tr('mention'))<span class="upac-fil-program-mention">Mention {{ $program->tr('mention') }}</span>@endif
+                            @if($program->tr('mention'))<span class="upac-fil-program-mention">{{ __('Mention') }} {{ $program->tr('mention') }}</span>@endif
                         </div>
                         <h3>{{ $program->tr('name') }}</h3>
                         @if($program->tr('summary'))<p>{{ $program->tr('summary') }}</p>@endif
                         <div class="upac-fil-program-meta">
-                            @if($program->duration_years)<span><i class="ri-time-line"></i> {{ $program->duration_years }} ans</span>@endif
-                            @if($program->credits)<span><i class="ri-stack-line"></i> {{ $program->credits }} crédits</span>@endif
-                            <span><i class="ri-book-open-line"></i> {{ $program->courses->count() }} unités d'enseignement</span>
-                            <span><i class="ri-calendar-check-line"></i> {{ $program->hours_label ?: number_format($program->totalHours(), 0, ',', ' ') . ' h' }}</span>
+                            @if($program->duration_years)<span><i class="ri-time-line"></i> {{ $program->duration_years }} {{ __('ans') }}</span>@endif
+                            @if($program->credits)<span><i class="ri-stack-line"></i> {{ $program->credits }} {{ __('crédits') }}</span>@endif
+                            <span><i class="ri-book-open-line"></i> {{ $program->courses->count() }} {{ __('unités d\'enseignement') }}</span>
+                            <span><i class="ri-calendar-check-line"></i> {{ $program->tr('hours_label') ?: number_format($program->totalHours(), 0, ',', ' ') . ' h' }}</span>
                         </div>
                         @if($program->listOf('specialties')->isNotEmpty())
                         <div class="upac-fil-chips">
@@ -567,7 +567,7 @@
                     <div class="upac-fil-requirement upac-reveal">
                         <h3><span>{{ $program->degreeLabel() }}</span> {{ __('Qui peut postuler ?') }}</h3>
                         <div class="upac-fil-richtext">{!! \App\Support\SafeHtml::clean($program->tr('admission_requirements')) !!}</div>
-                        <a class="upac-fil-link" href="{{ $applyUrl($program) }}">Candidater en {{ $program->label() }} <i class="ri-arrow-right-line"></i></a>
+                        <a class="upac-fil-link" href="{{ $applyUrl($program) }}">{{ __('Candidater en :program', ['program' => $program->label()]) }} <i class="ri-arrow-right-line"></i></a>
                     </div>
                 </div>
                 @endforeach

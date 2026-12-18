@@ -16,7 +16,7 @@
         <div class="upac-jobd-grid">
             <article class="upac-jobd-main">
                 @if($offer->isClosed())
-                    <div class="upac-jobd-alert"><i class="ri-information-line"></i> Cette offre est clôturée depuis le {{ $offer->deadline->translatedFormat('j F Y') }}.</div>
+                    <div class="upac-jobd-alert"><i class="ri-information-line"></i> {{ __('Cette offre est clôturée depuis le :date.', ['date' => $offer->deadline->translatedFormat('j F Y')]) }}</div>
                 @endif
                 @if($offer->tr('description'))
                     <h2>{{ __('Missions et description') }}</h2>

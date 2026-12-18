@@ -12,7 +12,7 @@
 <div>
     <x-upac-hero
         kicker="Communication officielle"
-        title="Communiqués <em>officiels</em>"
+        title="{{ __('Communiqués <em>officiels</em>') }}"
         subtitle="Calendriers académiques, inscriptions, examens et décisions administratives : consultez et téléchargez les communiqués de l'université."
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Communiqués']">
@@ -33,14 +33,14 @@
             <div class="upac-list-toolbar">
                 <label class="upac-list-search">
                     <i class="ri-search-line" aria-hidden="true"></i>
-                    <input type="search" wire:model.live.debounce.400ms="search" placeholder="Objet, référence, mot-clé…" aria-label="Rechercher un communiqué">
+                    <input type="search" wire:model.live.debounce.400ms="search" placeholder="{{ __('Objet, référence, mot-clé…') }}" aria-label="{{ __('Rechercher un communiqué') }}">
                     @if($search !== '')
-                        <button type="button" wire:click="$set('search', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                        <button type="button" wire:click="$set('search', '')" aria-label="{{ __('Effacer la recherche') }}"><i class="ri-close-line"></i></button>
                     @endif
                 </label>
                 @if($categories->count() > 1)
-                    <div class="upac-list-chips" role="tablist" aria-label="Catégories">
-                        <button type="button" wire:click="setCategory('')" class="{{ $category === '' ? 'is-active' : '' }}">Tous</button>
+                    <div class="upac-list-chips" role="tablist" aria-label="{{ __('Catégories') }}">
+                        <button type="button" wire:click="setCategory('')" class="{{ $category === '' ? 'is-active' : '' }}">{{ __('Tous') }}</button>
                         @foreach($categories as $key => $label)
                             <button type="button" wire:click="setCategory('{{ $key }}')" class="{{ $category === $key ? 'is-active' : '' }}"><i class="{{ $catIcons[$key] ?? 'ri-megaphone-line' }}" aria-hidden="true"></i> {{ $label }}</button>
                         @endforeach
@@ -51,7 +51,7 @@
             @if($search !== '' || $category !== '')
                 <div class="upac-list-result">
                     <span><strong>{{ $communiques->total() }}</strong> communiqué{{ $communiques->total() > 1 ? 's' : '' }} trouvé{{ $communiques->total() > 1 ? 's' : '' }}@if($search !== '') pour « {{ $search }} »@endif</span>
-                    <button type="button" wire:click="resetFilters">Tout afficher</button>
+                    <button type="button" wire:click="resetFilters">{{ __('Tout afficher') }}</button>
                 </div>
             @endif
 
@@ -71,7 +71,7 @@
                                     <div class="upac-com-tags">
                                         <span class="upac-com-cat"><i class="{{ $catIcons[$communique->category] ?? 'ri-megaphone-line' }}" aria-hidden="true"></i> {{ $communique->categoryLabel() }}</span>
                                         @if($communique->is_pinned)
-                                            <span class="upac-com-pin"><i class="ri-pushpin-2-fill" aria-hidden="true"></i> Important</span>
+                                            <span class="upac-com-pin"><i class="ri-pushpin-2-fill" aria-hidden="true"></i> {{ __('Important') }}</span>
                                         @endif
                                         @if($communique->reference)
                                             <span class="upac-com-ref">Réf. {{ $communique->reference }}</span>
@@ -85,14 +85,14 @@
 
                                 <div class="upac-com-actions">
                                     @if($communique->hasDocument())
-                                        <span class="upac-com-file" title="Document joint">
+                                        <span class="upac-com-file" title="{{ __('Document joint') }}">
                                             <i class="{{ $communique->isPdf() ? 'ri-file-pdf-2-line' : ($communique->isImage() ? 'ri-image-line' : 'ri-file-text-line') }}" aria-hidden="true"></i>
                                             {{ $communique->isPdf() ? 'PDF' : ($communique->isImage() ? 'Image' : 'Fichier') }}
                                         </span>
                                     @endif
-                                    <a href="{{ $url }}" class="upac-com-read">Lire <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                    <a href="{{ $url }}" class="upac-com-read">{{ __('Lire') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
                                     @if($communique->hasDocument())
-                                        <a href="{{ route('communique-download', $communique->slug) }}" class="upac-com-dl" title="Télécharger le document" aria-label="Télécharger le document"><i class="ri-download-2-line"></i></a>
+                                        <a href="{{ route('communique-download', $communique->slug) }}" class="upac-com-dl" title="{{ __('Télécharger le document') }}" aria-label="{{ __('Télécharger le document') }}"><i class="ri-download-2-line"></i></a>
                                     @endif
                                 </div>
                             </article>
@@ -104,12 +104,12 @@
                     <div class="upac-list-empty">
                         <i class="ri-file-search-line" aria-hidden="true"></i>
                         @if($search !== '' || $category !== '')
-                            <h3>Aucun communiqué ne correspond</h3>
-                            <p>Vérifiez l'orthographe ou essayez une autre catégorie.</p>
-                            <button type="button" wire:click="resetFilters" class="upac-list-btn">Voir tous les communiqués</button>
+                            <h3>{{ __('Aucun communiqué ne correspond') }}</h3>
+                            <p>{{ __('Vérifiez l\'orthographe ou essayez une autre catégorie.') }}</p>
+                            <button type="button" wire:click="resetFilters" class="upac-list-btn">{{ __('Voir tous les communiqués') }}</button>
                         @else
-                            <h3>Aucun communiqué publié pour le moment</h3>
-                            <p>Les communications officielles de l'université apparaîtront ici dès leur publication.</p>
+                            <h3>{{ __('Aucun communiqué publié pour le moment') }}</h3>
+                            <p>{{ __('Les communications officielles de l\'université apparaîtront ici dès leur publication.') }}</p>
                         @endif
                     </div>
                 @endif

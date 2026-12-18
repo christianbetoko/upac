@@ -31,7 +31,7 @@
     <main class="upac-list upac-md upac-alb" x-data="upacLightbox(@js($lightbox))" @keydown.window="key($event)">
         <div class="container">
             <div class="upac-alb-bar">
-                <button type="button" class="upac-list-btn" @click="show(0)"><i class="ri-slideshow-3-line"></i> Lancer le diaporama</button>
+                <button type="button" class="upac-list-btn" @click="show(0)"><i class="ri-slideshow-3-line"></i> {{ __('Lancer le diaporama') }}</button>
                 <x-upac-share :url="url()->current()" :title="$album->title" />
             </div>
 
@@ -47,20 +47,20 @@
         </div>
 
         {{-- Visionneuse --}}
-        <div class="upac-lb" x-show="open" x-cloak x-transition.opacity role="dialog" aria-modal="true" aria-label="Visionneuse photos">
+        <div class="upac-lb" x-show="open" x-cloak x-transition.opacity role="dialog" aria-modal="true" aria-label="{{ __('Visionneuse photos') }}">
             <div class="upac-lb-top">
                 <span><strong x-text="(i + 1) + ' / ' + photos.length"></strong> · {{ $album->title }}</span>
                 <span class="upac-lb-tools">
-                    <a class="upac-lb-btn" :href="current.src" download aria-label="Télécharger la photo"><i class="ri-download-2-line"></i></a>
-                    <button type="button" class="upac-lb-btn" @click="close()" aria-label="Fermer"><i class="ri-close-line"></i></button>
+                    <a class="upac-lb-btn" :href="current.src" download aria-label="{{ __('Télécharger la photo') }}"><i class="ri-download-2-line"></i></a>
+                    <button type="button" class="upac-lb-btn" @click="close()" aria-label="{{ __('Fermer') }}"><i class="ri-close-line"></i></button>
                 </span>
             </div>
             <div class="upac-lb-stage" @touchstart.passive="touchStart($event)" @touchend="touchEnd($event)" @click.self="close()">
                 <template x-if="open">
                     <img :src="current.src" :alt="current.caption || ''" :key="i">
                 </template>
-                <button type="button" class="upac-lb-btn upac-lb-nav is-prev" @click="prev()" aria-label="Photo précédente"><i class="ri-arrow-left-s-line"></i></button>
-                <button type="button" class="upac-lb-btn upac-lb-nav is-next" @click="next()" aria-label="Photo suivante"><i class="ri-arrow-right-s-line"></i></button>
+                <button type="button" class="upac-lb-btn upac-lb-nav is-prev" @click="prev()" aria-label="{{ __('Photo précédente') }}"><i class="ri-arrow-left-s-line"></i></button>
+                <button type="button" class="upac-lb-btn upac-lb-nav is-next" @click="next()" aria-label="{{ __('Photo suivante') }}"><i class="ri-arrow-right-s-line"></i></button>
             </div>
             <div class="upac-lb-caption" x-text="current.caption || ''"></div>
             <div class="upac-lb-strip" x-ref="strip">
@@ -76,10 +76,10 @@
             <div class="container">
                 <div class="upac-md-head">
                     <div>
-                        <span class="upac-md-kicker">À voir aussi</span>
-                        <h2>D'autres albums</h2>
+                        <span class="upac-md-kicker">{{ __('À voir aussi') }}</span>
+                        <h2>{{ __('D\'autres albums') }}</h2>
                     </div>
-                    <a href="{{ route('media.photos') }}" class="upac-list-btn">Toute la galerie <i class="ri-arrow-right-line"></i></a>
+                    <a href="{{ route('media.photos') }}" class="upac-list-btn">{{ __('Toute la galerie') }} <i class="ri-arrow-right-line"></i></a>
                 </div>
                 <div class="upac-md-grid">
                     @foreach($others as $other)

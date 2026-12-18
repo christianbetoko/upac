@@ -5,7 +5,7 @@
 <div>
     <x-upac-hero
         kicker="Navigation"
-        title="Plan <em>du site</em>"
+        title="{{ __('Plan <em>du site</em>') }}"
         subtitle="Toutes les pages de l'Université Panafricaine du Congo, en un coup d'œil."
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Plan du site']" />
@@ -41,7 +41,7 @@
                         @endif
 
                         @if(! empty($section['recent']))
-                            <h3>Derniers articles</h3>
+                            <h3>{{ __('Derniers articles') }}</h3>
                             <ul class="is-recent">
                                 @foreach($section['recent'] as $link)
                                     <li><a href="{{ $link['url'] }}">{{ \Illuminate\Support\Str::limit($link['label'], 70) }}</a></li>

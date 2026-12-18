@@ -75,7 +75,7 @@ class Program extends Model
     /** Liste de textes issue d'un champ répéteur simple. */
     public function listOf(string $field): Collection
     {
-        return collect($this->{$field} ?? [])
+        return collect($this->tr($field) ?? [])
             ->map(fn ($item) => is_array($item) ? ($item['text'] ?? null) : $item)
             ->filter()
             ->values();

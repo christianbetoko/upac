@@ -74,7 +74,7 @@
                             <a href="{{ asset('storage/' . $post->file_path) }}" target="_blank" rel="noopener" class="upac-art-file">
                                 <i class="{{ Str::endsWith(Str::lower($post->file_path), '.pdf') ? 'ri-file-pdf-2-line' : 'ri-file-word-2-line' }}" aria-hidden="true"></i>
                                 <span>
-                                    <strong>Document joint</strong>
+                                    <strong>{{ __('Document joint') }}</strong>
                                     <small>{{ Str::upper(pathinfo($post->file_path, PATHINFO_EXTENSION)) }} · Cliquez pour ouvrir ou télécharger</small>
                                 </span>
                                 <i class="ri-download-2-line" aria-hidden="true"></i>
@@ -92,16 +92,16 @@
                     </article>
 
                     @if($previous || $next)
-                        <nav class="upac-art-nav" aria-label="Autres actualités">
+                        <nav class="upac-art-nav" aria-label="{{ __('Autres actualités') }}">
                             @if($previous)
                                 <a href="{{ $postUrl($previous) }}" wire:navigate>
-                                    <small><i class="ri-arrow-left-line" aria-hidden="true"></i> Précédent</small>
+                                    <small><i class="ri-arrow-left-line" aria-hidden="true"></i> {{ __('Précédent') }}</small>
                                     <strong>{{ $previous->title }}</strong>
                                 </a>
                             @endif
                             @if($next)
                                 <a href="{{ $postUrl($next) }}" class="is-next" wire:navigate>
-                                    <small>Suivant <i class="ri-arrow-right-line" aria-hidden="true"></i></small>
+                                    <small>{{ __('Suivant') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></small>
                                     <strong>{{ $next->title }}</strong>
                                 </a>
                             @endif
@@ -112,7 +112,7 @@
                 <aside class="upac-art-side">
                     @if(count($toc) >= 2)
                         <div class="upac-art-box upac-art-toc-box">
-                            <h3><i class="ri-list-unordered" aria-hidden="true"></i> Sommaire</h3>
+                            <h3><i class="ri-list-unordered" aria-hidden="true"></i> {{ __('Sommaire') }}</h3>
                             <ul class="upac-art-toc">
                                 @foreach($toc as $item)
                                     <li><a href="#{{ $item['id'] }}" class="{{ $item['level'] === 3 ? 'is-sub' : '' }}">{{ $item['text'] }}</a></li>
@@ -122,15 +122,15 @@
                     @endif
 
                     <div class="upac-art-box">
-                        <h3><i class="ri-information-line" aria-hidden="true"></i> En bref</h3>
+                        <h3><i class="ri-information-line" aria-hidden="true"></i> {{ __('En bref') }}</h3>
                         <ul class="upac-art-facts">
                             @if($date)
-                                <li><i class="ri-calendar-event-line" aria-hidden="true"></i><span><small>Publié le</small><strong>{{ $date->translatedFormat('l d F Y') }}</strong></span></li>
+                                <li><i class="ri-calendar-event-line" aria-hidden="true"></i><span><small>{{ __('Publié le') }}</small><strong>{{ $date->translatedFormat('l d F Y') }}</strong></span></li>
                             @endif
                             @if($category)
-                                <li><i class="ri-folder-3-line" aria-hidden="true"></i><span><small>Rubrique</small><strong>{{ $category->name }}</strong></span></li>
+                                <li><i class="ri-folder-3-line" aria-hidden="true"></i><span><small>{{ __('Rubrique') }}</small><strong>{{ $category->name }}</strong></span></li>
                             @endif
-                            <li><i class="ri-book-open-line" aria-hidden="true"></i><span><small>Lecture</small><strong>Environ {{ $readingTime }} minute{{ $readingTime > 1 ? 's' : '' }}</strong></span></li>
+                            <li><i class="ri-book-open-line" aria-hidden="true"></i><span><small>{{ __('Lecture') }}</small><strong>Environ {{ $readingTime }} minute{{ $readingTime > 1 ? 's' : '' }}</strong></span></li>
                         </ul>
                     </div>
 
@@ -149,10 +149,10 @@
             <div class="container">
                 <div class="upac-art-more-head">
                     <div>
-                        <span>À lire aussi</span>
-                        <h2>D'autres actualités de l'UPAC</h2>
+                        <span>{{ __('À lire aussi') }}</span>
+                        <h2>{{ __('D\'autres actualités de l\'UPAC') }}</h2>
                     </div>
-                    <a href="{{ route('blog') }}">Toutes les actualités <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    <a href="{{ route('blog') }}">{{ __('Toutes les actualités') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                 </div>
                 <div class="upac-art-grid">
                     @foreach($related as $item)
@@ -164,7 +164,7 @@
                             <div class="upac-art-mini-body">
                                 @if($item->published_at)<small><i class="ri-calendar-line" aria-hidden="true"></i> {{ $item->published_at->translatedFormat('d F Y') }}</small>@endif
                                 <strong>{{ $item->title }}</strong>
-                                <em>Lire l'article <i class="ri-arrow-right-up-line" aria-hidden="true"></i></em>
+                                <em>{{ __('Lire l\'article') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></em>
                             </div>
                         </a>
                     @endforeach

@@ -82,7 +82,7 @@
                              role="group" aria-roledescription="diapositive" aria-label="{{ $k + 1 }} sur {{ $slideCount }}"
                              :aria-hidden="i !== {{ $k }}" :inert="i !== {{ $k }}">
                             @if($k === 0)
-                                <span class="upac-hs-live"><span aria-hidden="true"></span> Inscriptions {{ $year }} ouvertes</span>
+                                <span class="upac-hs-live"><span aria-hidden="true"></span> {{ __('Inscriptions :year ouvertes', ['year' => $year]) }}</span>
                             @endif
                             @if($slide['kicker'])
                                 <span class="upac-hs-kicker">{{ $slide['kicker'] }}</span>
@@ -146,7 +146,7 @@
                 <div class="upac-hm-quick-grid upac-reveal">
                     <a href="{{ route('admission') }}" class="upac-hm-quick-item is-primary">
                         <i class="ri-user-add-line" aria-hidden="true"></i>
-                        <span><strong>{{ __('Admission') }}</strong><small>Inscriptions {{ $year }} ouvertes</small></span>
+                        <span><strong>{{ __('Admission') }}</strong><small>{{ __('Inscriptions :year ouvertes', ['year' => $year]) }}</small></span>
                         <i class="ri-arrow-right-up-line upac-hm-quick-arrow" aria-hidden="true"></i>
                     </a>
                     <a href="#formations" class="upac-hm-quick-item">
@@ -532,7 +532,7 @@
             <div class="container">
                 <div class="upac-hm-cta upac-reveal">
                     <div class="upac-hm-cta-text">
-                        <span class="upac-hm-cta-badge"><span></span> Inscriptions {{ $year }} ouvertes</span>
+                        <span class="upac-hm-cta-badge"><span></span> {{ __('Inscriptions :year ouvertes', ['year' => $year]) }}</span>
                         <h2>{{ __('Votre avenir commence') }} <em>{{ __('à l\'UPAC') }}</em></h2>
                         <p>{{ __('Rejoignez une communauté panafricaine exigeante et bienveillante. L\'inscription se fait en ligne, puis par le dépôt de votre dossier au campus.') }}</p>
                         <div class="upac-hm-actions">

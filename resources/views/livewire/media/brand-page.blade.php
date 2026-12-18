@@ -3,7 +3,7 @@
 
     <x-upac-hero
         kicker="Médiathèque"
-        title="Ressources <em>de marque</em>"
+        title="{{ __('Ressources <em>de marque</em>') }}"
         subtitle="Logos, couleurs et modèles officiels de l'UPAC : tout ce qu'il faut pour communiquer aux couleurs de l'université, en toute cohérence."
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Médias', 'Ressources de marque']" />
@@ -14,11 +14,11 @@
             <div class="container">
                 <div class="upac-md-head">
                     <div>
-                        <span class="upac-md-kicker">Notre signature</span>
-                        <h2>Le logo de l'UPAC</h2>
+                        <span class="upac-md-kicker">{{ __('Notre signature') }}</span>
+                        <h2>{{ __('Le logo de l\'UPAC') }}</h2>
                     </div>
                     @if($identityPage)
-                        <a href="{{ route('page', $identityPage->slug) }}" class="upac-list-btn"><i class="ri-palette-line"></i> Comprendre notre identité visuelle</a>
+                        <a href="{{ route('page', $identityPage->slug) }}" class="upac-list-btn"><i class="ri-palette-line"></i> {{ __('Comprendre notre identité visuelle') }}</a>
                     @endif
                 </div>
 
@@ -34,7 +34,7 @@
                                 <div class="upac-br-asset-body">
                                     <h3>{{ $logo['title'] }}</h3>
                                     <span class="upac-br-asset-meta">{{ strtoupper(pathinfo($logo['path'], PATHINFO_EXTENSION)) }}</span>
-                                    <a href="{{ asset('storage/' . $logo['path']) }}" download="logo-upac.{{ pathinfo($logo['path'], PATHINFO_EXTENSION) }}" class="upac-br-dl"><i class="ri-download-2-line"></i> Télécharger</a>
+                                    <a href="{{ asset('storage/' . $logo['path']) }}" download="logo-upac.{{ pathinfo($logo['path'], PATHINFO_EXTENSION) }}" class="upac-br-dl"><i class="ri-download-2-line"></i> {{ __('Télécharger') }}</a>
                                 </div>
                             </article>
                         @endforeach
@@ -43,21 +43,21 @@
 
                 <div class="upac-br-rules">
                     <div class="upac-br-rule is-do">
-                        <h3><i class="ri-checkbox-circle-fill"></i> À faire</h3>
+                        <h3><i class="ri-checkbox-circle-fill"></i> {{ __('À faire') }}</h3>
                         <ul>
-                            <li>Utiliser uniquement les fichiers officiels téléchargés sur cette page.</li>
-                            <li>Préserver une zone de protection autour du logo, au moins égale à la hauteur du « U ».</li>
-                            <li>Choisir la version détourée blanche sur les fonds sombres ou photographiques.</li>
-                            <li>Respecter les proportions : redimensionner en gardant le rapport largeur / hauteur.</li>
+                            <li>{{ __('Utiliser uniquement les fichiers officiels téléchargés sur cette page.') }}</li>
+                            <li>{{ __('Préserver une zone de protection autour du logo, au moins égale à la hauteur du « U ».') }}</li>
+                            <li>{{ __('Choisir la version détourée blanche sur les fonds sombres ou photographiques.') }}</li>
+                            <li>{{ __('Respecter les proportions : redimensionner en gardant le rapport largeur / hauteur.') }}</li>
                         </ul>
                     </div>
                     <div class="upac-br-rule is-dont">
-                        <h3><i class="ri-close-circle-fill"></i> À éviter</h3>
+                        <h3><i class="ri-close-circle-fill"></i> {{ __('À éviter') }}</h3>
                         <ul>
-                            <li>Déformer, étirer, incliner ou faire pivoter le logo.</li>
+                            <li>{{ __('Déformer, étirer, incliner ou faire pivoter le logo.') }}</li>
                             <li>Modifier ses couleurs ou lui ajouter des effets (ombre, contour, dégradé).</li>
-                            <li>Le placer sur un fond chargé qui nuit à sa lisibilité.</li>
-                            <li>Recomposer le logo ou en extraire une partie.</li>
+                            <li>{{ __('Le placer sur un fond chargé qui nuit à sa lisibilité.') }}</li>
+                            <li>{{ __('Recomposer le logo ou en extraire une partie.') }}</li>
                         </ul>
                     </div>
                 </div>
@@ -69,23 +69,23 @@
             <div class="container">
                 <div class="upac-md-head">
                     <div>
-                        <span class="upac-md-kicker">Palette officielle</span>
-                        <h2>Nos couleurs</h2>
+                        <span class="upac-md-kicker">{{ __('Palette officielle') }}</span>
+                        <h2>{{ __('Nos couleurs') }}</h2>
                     </div>
-                    <p class="upac-br-hint"><i class="ri-cursor-line"></i> Cliquez sur un code pour le copier.</p>
+                    <p class="upac-br-hint"><i class="ri-cursor-line"></i> {{ __('Cliquez sur un code pour le copier.') }}</p>
                 </div>
                 <div class="upac-br-colors">
                     @foreach($colors as $color)
                         <article class="upac-br-color" x-data="upacCopy('{{ $color['hex'] }}')">
                             <button type="button" class="upac-br-swatch {{ $color['dark'] ? 'is-dark' : '' }}" style="background: {{ $color['hex'] }}" @click="copy()" :aria-label="done ? 'Copié' : 'Copier {{ $color['hex'] }}'">
                                 <span x-show="!done"><i class="ri-file-copy-line"></i> {{ $color['hex'] }}</span>
-                                <span x-show="done" x-cloak><i class="ri-check-line"></i> Copié !</span>
+                                <span x-show="done" x-cloak><i class="ri-check-line"></i> {{ __('Copié !') }}</span>
                             </button>
                             <div class="upac-br-color-body">
                                 <h3>{{ $color['name'] }}</h3>
                                 <dl>
-                                    <div><dt>HEX</dt><dd>{{ $color['hex'] }}</dd></div>
-                                    <div><dt>RVB</dt><dd>{{ $color['rgb'] }}</dd></div>
+                                    <div><dt>{{ __('HEX') }}</dt><dd>{{ $color['hex'] }}</dd></div>
+                                    <div><dt>{{ __('RVB') }}</dt><dd>{{ $color['rgb'] }}</dd></div>
                                 </dl>
                                 <p>{{ $color['role'] }}</p>
                             </div>
@@ -101,7 +101,7 @@
             <div class="container">
                 <div class="upac-md-head">
                     <div>
-                        <span class="upac-md-kicker">Kit de communication</span>
+                        <span class="upac-md-kicker">{{ __('Kit de communication') }}</span>
                         <h2>Modèles &amp; documents</h2>
                     </div>
                 </div>
@@ -116,18 +116,18 @@
                 @empty
                     <div class="upac-list-empty">
                         <i class="ri-folder-open-line" aria-hidden="true"></i>
-                        <h3>Le kit complet arrive bientôt</h3>
-                        <p>Charte graphique, modèles de présentation et de documents seront disponibles ici prochainement.</p>
+                        <h3>{{ __('Le kit complet arrive bientôt') }}</h3>
+                        <p>{{ __('Charte graphique, modèles de présentation et de documents seront disponibles ici prochainement.') }}</p>
                     </div>
                 @endforelse
 
                 <aside class="upac-br-contact">
                     <i class="ri-mail-send-line" aria-hidden="true"></i>
                     <div>
-                        <h3>Besoin d'un autre format ou d'une validation ?</h3>
-                        <p>Partenaires, journalistes, étudiants : le service communication vous accompagne pour tout usage de la marque UPAC.</p>
+                        <h3>{{ __('Besoin d\'un autre format ou d\'une validation ?') }}</h3>
+                        <p>{{ __('Partenaires, journalistes, étudiants : le service communication vous accompagne pour tout usage de la marque UPAC.') }}</p>
                     </div>
-                    <a href="{{ route('contact') }}" class="upac-list-btn is-yellow">Contacter la communication <i class="ri-arrow-right-line"></i></a>
+                    <a href="{{ route('contact') }}" class="upac-list-btn is-yellow">{{ __('Contacter la communication') }} <i class="ri-arrow-right-line"></i></a>
                 </aside>
             </div>
         </section>

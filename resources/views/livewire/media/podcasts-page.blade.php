@@ -3,7 +3,7 @@
 
     <x-upac-hero
         kicker="Médiathèque"
-        title="Podcasts <em>&amp; interviews</em>"
+        title="{{ __('Podcasts <em>& interviews</em>') }}"
         subtitle="Des voix qui inspirent : enseignants, chercheurs, alumni et partenaires partagent leurs parcours, leurs idées et leur vision de l'Afrique de demain."
         :image="asset('storage/pages/seed/salle-de-cours.jpg')"
         :crumbs="['Médias', 'Podcasts & interviews']">
@@ -27,7 +27,7 @@
                         <span class="upac-md-kicker">{{ $featured->is_featured ? 'À la une' : 'Dernier épisode' }} · {{ $featured->label() }}</span>
                         <h2><a href="{{ route('media.podcast', $featured->slug) }}">{{ $featured->title }}</a></h2>
                         @if($featured->guest_name)
-                            <p class="upac-pc-guest"><i class="ri-user-voice-line"></i> Avec <strong>{{ $featured->guest_name }}</strong>@if($featured->guest_role), {{ $featured->guest_role }}@endif</p>
+                            <p class="upac-pc-guest"><i class="ri-user-voice-line"></i> {{ __('Avec') }} <strong>{{ $featured->guest_name }}</strong>@if($featured->guest_role), {{ $featured->guest_role }}@endif</p>
                         @endif
                         @if($featured->excerpt())<p class="upac-pc-sum">{{ $featured->excerpt(240) }}</p>@endif
                         @include('livewire.media.partials.podcast-player', ['episode' => $featured, 'onPlay' => '$wire.played(' . $featured->id . ')'])
@@ -39,14 +39,14 @@
                 <div class="upac-list-toolbar">
                     <label class="upac-list-search">
                         <i class="ri-search-line" aria-hidden="true"></i>
-                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="Un thème, un invité…" aria-label="Rechercher un épisode">
+                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="{{ __('Un thème, un invité…') }}" aria-label="{{ __('Rechercher un épisode') }}">
                         @if($search !== '')
-                            <button type="button" wire:click="$set('search', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                            <button type="button" wire:click="$set('search', '')" aria-label="{{ __('Effacer la recherche') }}"><i class="ri-close-line"></i></button>
                         @endif
                     </label>
                     @if($counts->count() > 1)
-                        <div class="upac-list-chips" role="tablist" aria-label="Formats">
-                            <button type="button" wire:click="setType('')" class="{{ $type === '' ? 'is-active' : '' }}">Tous</button>
+                        <div class="upac-list-chips" role="tablist" aria-label="{{ __('Formats') }}">
+                            <button type="button" wire:click="setType('')" class="{{ $type === '' ? 'is-active' : '' }}">{{ __('Tous') }}</button>
                             @foreach(\App\Models\LookupOption::options('podcast_type') as $key => $label)
                                 @if($counts->get($key))<button type="button" wire:click="setType('{{ $key }}')" class="{{ $type === $key ? 'is-active' : '' }}">{{ $label }}s</button>@endif
                             @endforeach
@@ -58,7 +58,7 @@
             @if($filtering)
                 <div class="upac-list-result">
                     <span><strong>{{ $episodes->total() }}</strong> épisode{{ $episodes->total() > 1 ? 's' : '' }}@if($search !== '') pour « {{ $search }} »@endif</span>
-                    <button type="button" wire:click="resetFilters">Tout afficher</button>
+                    <button type="button" wire:click="resetFilters">{{ __('Tout afficher') }}</button>
                 </div>
             @endif
 
@@ -81,7 +81,7 @@
                                     @if($ep->guest_name)<p class="upac-pc-guest"><i class="ri-user-voice-line"></i> {{ $ep->guest_name }}@if($ep->guest_role) · <span>{{ $ep->guest_role }}</span>@endif</p>@endif
                                     @if($ep->excerpt())<p class="upac-pc-sum">{{ $ep->excerpt(150) }}</p>@endif
                                 </div>
-                                <a href="{{ route('media.podcast', $ep->slug) }}" class="upac-pc-go" aria-label="Écouter {{ $ep->title }}"><i class="ri-headphone-line"></i><span>Écouter</span></a>
+                                <a href="{{ route('media.podcast', $ep->slug) }}" class="upac-pc-go" aria-label="Écouter {{ $ep->title }}"><i class="ri-headphone-line"></i><span>{{ __('Écouter') }}</span></a>
                             </article>
                         @endforeach
                     </div>
@@ -90,13 +90,13 @@
                     <div class="upac-list-empty">
                         <i class="ri-mic-2-line" aria-hidden="true"></i>
                         @if($filtering)
-                            <h3>Aucun épisode ne correspond</h3>
-                            <p>Essayez un autre mot-clé.</p>
-                            <button type="button" class="upac-list-btn" wire:click="resetFilters">Voir tous les épisodes</button>
+                            <h3>{{ __('Aucun épisode ne correspond') }}</h3>
+                            <p>{{ __('Essayez un autre mot-clé.') }}</p>
+                            <button type="button" class="upac-list-btn" wire:click="resetFilters">{{ __('Voir tous les épisodes') }}</button>
                         @else
-                            <h3>Le premier épisode se prépare</h3>
-                            <p>Podcasts et interviews de la communauté UPAC seront bientôt disponibles ici.</p>
-                            <a href="{{ route('media.videos') }}" class="upac-list-btn"><i class="ri-play-circle-line"></i> Voir les vidéos</a>
+                            <h3>{{ __('Le premier épisode se prépare') }}</h3>
+                            <p>{{ __('Podcasts et interviews de la communauté UPAC seront bientôt disponibles ici.') }}</p>
+                            <a href="{{ route('media.videos') }}" class="upac-list-btn"><i class="ri-play-circle-line"></i> {{ __('Voir les vidéos') }}</a>
                         @endif
                     </div>
                 @endif

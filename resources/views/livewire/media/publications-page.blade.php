@@ -5,7 +5,7 @@
 
     <x-upac-hero
         kicker="Recherche & savoirs"
-        title="Publications <em>&amp; revues</em>"
+        title="{{ __('Publications <em>& revues</em>') }}"
         subtitle="Articles scientifiques, ouvrages, actes de colloques et travaux des enseignants-chercheurs et étudiants de l'UPAC, en libre consultation."
         :image="asset('storage/pages/seed/bibliotheque.jpg')"
         :crumbs="['Médias', 'Publications & revues']">
@@ -23,17 +23,17 @@
                 <div class="upac-list-toolbar">
                     <label class="upac-list-search">
                         <i class="ri-search-line" aria-hidden="true"></i>
-                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="Titre, auteur, revue, mot-clé…" aria-label="Rechercher une publication">
+                        <input type="search" wire:model.live.debounce.400ms="search" placeholder="{{ __('Titre, auteur, revue, mot-clé…') }}" aria-label="{{ __('Rechercher une publication') }}">
                         @if($search !== '')
-                            <button type="button" wire:click="$set('search', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                            <button type="button" wire:click="$set('search', '')" aria-label="{{ __('Effacer la recherche') }}"><i class="ri-close-line"></i></button>
                         @endif
                     </label>
                     <div class="upac-pub-selects">
                         @if($departments->count())
                             <label class="upac-pub-select">
                                 <i class="ri-graduation-cap-line" aria-hidden="true"></i>
-                                <select wire:model.live="department" aria-label="Filière">
-                                    <option value="">Toutes les filières</option>
+                                <select wire:model.live="department" aria-label="{{ __('Filière') }}">
+                                    <option value="">{{ __('Toutes les filières') }}</option>
                                     @foreach($departments as $d)<option value="{{ $d->slug }}">{{ $d->name }}</option>@endforeach
                                 </select>
                             </label>
@@ -41,8 +41,8 @@
                         @if($years->count() > 1)
                             <label class="upac-pub-select">
                                 <i class="ri-calendar-line" aria-hidden="true"></i>
-                                <select wire:model.live="year" aria-label="Année">
-                                    <option value="">Toutes les années</option>
+                                <select wire:model.live="year" aria-label="{{ __('Année') }}">
+                                    <option value="">{{ __('Toutes les années') }}</option>
                                     @foreach($years as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach
                                 </select>
                             </label>
@@ -50,8 +50,8 @@
                     </div>
                 </div>
                 @if($types->count() > 1)
-                    <div class="upac-list-chips upac-pub-chips" role="tablist" aria-label="Types de publication">
-                        <button type="button" wire:click="setType('')" class="{{ $type === '' ? 'is-active' : '' }}">Tout</button>
+                    <div class="upac-list-chips upac-pub-chips" role="tablist" aria-label="{{ __('Types de publication') }}">
+                        <button type="button" wire:click="setType('')" class="{{ $type === '' ? 'is-active' : '' }}">{{ __('Tout') }}</button>
                         @foreach($types as $key => $label)
                             <button type="button" wire:click="setType('{{ $key }}')" class="{{ $type === $key ? 'is-active' : '' }}"><i class="{{ \App\Models\Publication::TYPE_ICONS[$key] ?? 'ri-article-line' }}"></i> {{ $label }}</button>
                         @endforeach
@@ -62,7 +62,7 @@
             @if($filtering)
                 <div class="upac-list-result">
                     <span><strong>{{ $publications->total() }}</strong> résultat{{ $publications->total() > 1 ? 's' : '' }}@if($search !== '') pour « {{ $search }} »@endif</span>
-                    <button type="button" wire:click="resetFilters">Réinitialiser</button>
+                    <button type="button" wire:click="resetFilters">{{ __('Réinitialiser') }}</button>
                 </div>
             @endif
 
@@ -79,14 +79,14 @@
                                     @else
                                         <span class="upac-pub-cover-ph"><i class="{{ $pub->typeIcon() }}"></i><small>{{ $pub->published_at->format('Y') }}</small></span>
                                     @endif
-                                    @if($canRead)<span class="upac-pub-cover-read"><i class="ri-book-read-line"></i> Lire</span>@endif
+                                    @if($canRead)<span class="upac-pub-cover-read"><i class="ri-book-read-line"></i> {{ __('Lire') }}</span>@endif
                                 </a>
                                 <div class="upac-pub-body">
                                     <div class="upac-md-meta">
                                         <span class="upac-pub-type"><i class="{{ $pub->typeIcon() }}"></i> {{ $pub->typeLabel() }}</span>
                                         <span><i class="ri-calendar-line"></i> {{ $pub->published_at->translatedFormat('F Y') }}</span>
                                         @if($pub->department)<span><i class="ri-graduation-cap-line"></i> {{ $pub->department->name }}</span>@endif
-                                        @if($pub->is_featured)<span class="upac-pub-feat"><i class="ri-star-fill"></i> À la une</span>@endif
+                                        @if($pub->is_featured)<span class="upac-pub-feat"><i class="ri-star-fill"></i> {{ __('À la une') }}</span>@endif
                                     </div>
                                     <h3><a href="{{ route('media.publication', $pub->slug) }}">{{ $pub->title }}</a></h3>
                                     @if($pub->author)<p class="upac-pub-authors"><i class="ri-user-3-line"></i> {{ $pub->author }}</p>@endif
@@ -94,20 +94,20 @@
                                     @if($pub->description)<p class="upac-pub-excerpt">{{ $pub->excerpt(200) }}</p>@endif
                                     <div class="upac-pub-actions">
                                         @if($canRead)
-                                            <a href="?lire={{ $pub->slug }}" class="upac-pub-link is-read" @click.prevent="show(@js($pub->readerPayload()))"><i class="ri-book-read-line"></i> Lire en ligne</a>
+                                            <a href="?lire={{ $pub->slug }}" class="upac-pub-link is-read" @click.prevent="show(@js($pub->readerPayload()))"><i class="ri-book-read-line"></i> {{ __('Lire en ligne') }}</a>
                                         @endif
                                         @if($pub->hasFile())
                                             <a href="{{ route('media.publication.download', $pub->slug) }}" class="upac-pub-link is-ghost" rel="nofollow" download>
-                                                <i class="ri-download-2-line"></i> Télécharger
+                                                <i class="ri-download-2-line"></i> {{ __('Télécharger') }}
                                                 <small>{{ strtoupper(pathinfo($pub->file, PATHINFO_EXTENSION)) }}@if($size = $pub->fileSize()) · {{ $size }}@endif</small>
                                             </a>
                                         @elseif($pub->external_url)
-                                            <a href="{{ $pub->external_url }}" class="upac-pub-link is-ghost" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> Chez l'éditeur</a>
+                                            <a href="{{ $pub->external_url }}" class="upac-pub-link is-ghost" target="_blank" rel="noopener"><i class="ri-external-link-line"></i> {{ __('Chez l\'éditeur') }}</a>
                                         @endif
-                                        <a href="{{ route('media.publication', $pub->slug) }}" class="upac-pub-link is-text">Fiche détaillée <i class="ri-arrow-right-line"></i></a>
-                                        @if($pub->doiUrl())<a href="{{ $pub->doiUrl() }}" class="upac-pub-link is-text" target="_blank" rel="noopener">DOI <i class="ri-external-link-line"></i></a>@endif
+                                        <a href="{{ route('media.publication', $pub->slug) }}" class="upac-pub-link is-text">{{ __('Fiche détaillée') }} <i class="ri-arrow-right-line"></i></a>
+                                        @if($pub->doiUrl())<a href="{{ $pub->doiUrl() }}" class="upac-pub-link is-text" target="_blank" rel="noopener">{{ __('DOI') }} <i class="ri-external-link-line"></i></a>@endif
                                         @if($pub->views_count || $pub->downloads_count)
-                                            <span class="upac-pub-stats" title="Consultations et téléchargements">
+                                            <span class="upac-pub-stats" title="{{ __('Consultations et téléchargements') }}">
                                                 <span><i class="ri-eye-line"></i> {{ $pub->views_count }}</span>
                                                 <span><i class="ri-download-line"></i> {{ $pub->downloads_count }}</span>
                                             </span>
@@ -122,13 +122,13 @@
                     <div class="upac-list-empty">
                         <i class="ri-book-open-line" aria-hidden="true"></i>
                         @if($filtering)
-                            <h3>Aucune publication ne correspond</h3>
-                            <p>Modifiez vos critères de recherche ou affichez toutes les publications.</p>
-                            <button type="button" class="upac-list-btn" wire:click="resetFilters">Tout afficher</button>
+                            <h3>{{ __('Aucune publication ne correspond') }}</h3>
+                            <p>{{ __('Modifiez vos critères de recherche ou affichez toutes les publications.') }}</p>
+                            <button type="button" class="upac-list-btn" wire:click="resetFilters">{{ __('Tout afficher') }}</button>
                         @else
-                            <h3>Les publications arrivent bientôt</h3>
-                            <p>Les travaux de recherche et revues de l'université seront mis en ligne ici très prochainement.</p>
-                            <a href="{{ route('contact') }}" class="upac-list-btn"><i class="ri-mail-line"></i> Proposer une publication</a>
+                            <h3>{{ __('Les publications arrivent bientôt') }}</h3>
+                            <p>{{ __('Les travaux de recherche et revues de l\'université seront mis en ligne ici très prochainement.') }}</p>
+                            <a href="{{ route('contact') }}" class="upac-list-btn"><i class="ri-mail-line"></i> {{ __('Proposer une publication') }}</a>
                         @endif
                     </div>
                 @endif
@@ -144,9 +144,9 @@
                 <small x-text="p.meta"></small>
             </div>
             <div class="upac-rd-tools">
-                <a :href="p.page" class="upac-rd-btn is-text"><i class="ri-file-info-line"></i> <span>Fiche</span></a>
-                <a :href="p.download" class="upac-rd-btn is-yellow" rel="nofollow" download><i class="ri-download-2-line"></i> <span>Télécharger</span></a>
-                <button type="button" class="upac-rd-btn is-close" @click="close()" aria-label="Fermer la liseuse"><i class="ri-close-line"></i></button>
+                <a :href="p.page" class="upac-rd-btn is-text"><i class="ri-file-info-line"></i> <span>{{ __('Fiche') }}</span></a>
+                <a :href="p.download" class="upac-rd-btn is-yellow" rel="nofollow" download><i class="ri-download-2-line"></i> <span>{{ __('Télécharger') }}</span></a>
+                <button type="button" class="upac-rd-btn is-close" @click="close()" aria-label="{{ __('Fermer la liseuse') }}"><i class="ri-close-line"></i></button>
             </div>
         </div>
         <div class="upac-rd-host" x-ref="host"></div>

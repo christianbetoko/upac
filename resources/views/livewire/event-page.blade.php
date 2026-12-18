@@ -4,12 +4,12 @@
 
         <x-upac-hero
             kicker="Agenda U.PA.C"
-            title="Conférences, cérémonies <em>&amp; rencontres</em>"
+            title="{{ __('Conférences, cérémonies <em>& rencontres</em>') }}"
             subtitle="Journées portes ouvertes, collations, colloques scientifiques : retrouvez tous les rendez-vous de l'Université Panafricaine du Congo et réservez votre place."
             :image="asset('storage/pages/seed/amphitheatre.jpg')"
             :crumbs="['Événements']">
             <div class="upac-hero-stats">
-                <span><i class="ri-calendar-event-line"></i><strong>{{ $counts['a-venir'] }}</strong> à venir</span>
+                <span><i class="ri-calendar-event-line"></i><strong>{{ $counts['a-venir'] }}</strong> {{ __('à venir') }}</span>
                 <span><i class="ri-history-line"></i><strong>{{ $counts['passes'] }}</strong> passé{{ $counts['passes'] > 1 ? 's' : '' }}</span>
             </div>
         </x-upac-hero>
@@ -20,17 +20,17 @@
 
                 <div class="upac-events-head">
                     <div>
-                        <span class="upac-events-kicker"><i class="ri-calendar-event-line"></i> Calendrier</span>
+                        <span class="upac-events-kicker"><i class="ri-calendar-event-line"></i> {{ __('Calendrier') }}</span>
                         <h2 class="upac-events-heading">
                             @if($periode === 'passes') Retour sur nos événements @else Ne manquez rien de la vie universitaire @endif
                         </h2>
                     </div>
                     <div class="upac-events-switch" role="tablist">
                         <button type="button" role="tab" wire:click="setPeriode('a-venir')" class="{{ $periode === 'a-venir' ? 'is-active' : '' }}" aria-selected="{{ $periode === 'a-venir' ? 'true' : 'false' }}">
-                            À venir <span>{{ $counts['a-venir'] }}</span>
+                            {{ __('À venir') }} <span>{{ $counts['a-venir'] }}</span>
                         </button>
                         <button type="button" role="tab" wire:click="setPeriode('passes')" class="{{ $periode === 'passes' ? 'is-active' : '' }}" aria-selected="{{ $periode === 'passes' ? 'true' : 'false' }}">
-                            Passés <span>{{ $counts['passes'] }}</span>
+                            {{ __('Passés') }} <span>{{ $counts['passes'] }}</span>
                         </button>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
                     <div class="upac-ev-featured-overlay"></div>
                     <div class="upac-ev-featured-content">
                         <div class="upac-ev-featured-top">
-                            <span class="upac-ev-featured-kicker"><i class="ri-flashlight-line"></i> Prochain événement</span>
+                            <span class="upac-ev-featured-kicker"><i class="ri-flashlight-line"></i> {{ __('Prochain événement') }}</span>
                             @if($badge)<span class="upac-ev-badge {{ $badge[1] }} position-static">{{ $badge[0] }}</span>@endif
                         </div>
 
@@ -72,7 +72,7 @@
                                     {{ $featured->canRegister() ? 'Je réserve ma place' : 'Découvrir l\'événement' }}
                                 </a>
                                 <a class="upac-ev-ghost-btn" href="{{ route('event-calendar', $featured->slug) }}">
-                                    <i class="ri-calendar-check-line"></i> Ajouter à mon agenda
+                                    <i class="ri-calendar-check-line"></i> {{ __('Ajouter à mon agenda') }}
                                 </a>
                             </div>
                             @if($featured->speakers->isNotEmpty())
@@ -92,7 +92,7 @@
 
                 @if($events->isNotEmpty())
                     @if($featured && $events->onFirstPage())
-                        <h4 class="upac-events-subheading upac-list-enter">Également au programme</h4>
+                        <h4 class="upac-events-subheading upac-list-enter">{{ __('Également au programme') }}</h4>
                     @endif
                     <div class="row g-4">
                         @foreach($events as $event)
@@ -107,13 +107,13 @@
                     <div class="upac-events-empty">
                         <div class="upac-events-empty-icon"><i class="ri-calendar-2-line"></i></div>
                         @if($periode === 'passes')
-                            <h4>Aucun événement passé pour le moment</h4>
-                            <p>Les événements organisés par l'université apparaîtront ici.</p>
+                            <h4>{{ __('Aucun événement passé pour le moment') }}</h4>
+                            <p>{{ __('Les événements organisés par l\'université apparaîtront ici.') }}</p>
                         @else
-                            <h4>Aucun événement à venir pour le moment</h4>
-                            <p>Revenez bientôt : de nouvelles conférences, cérémonies et journées portes ouvertes sont en préparation.</p>
+                            <h4>{{ __('Aucun événement à venir pour le moment') }}</h4>
+                            <p>{{ __('Revenez bientôt : de nouvelles conférences, cérémonies et journées portes ouvertes sont en préparation.') }}</p>
                             @if($counts['passes'] > 0)
-                            <button type="button" wire:click="setPeriode('passes')" class="upac-list-btn mt-10">Revoir les événements passés</button>
+                            <button type="button" wire:click="setPeriode('passes')" class="upac-list-btn mt-10">{{ __('Revoir les événements passés') }}</button>
                             @endif
                         @endif
                     </div>

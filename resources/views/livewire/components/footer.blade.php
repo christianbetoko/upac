@@ -16,7 +16,7 @@
         <div class="container">
             <div class="upac-ft-cta">
                 <div>
-                    <span class="upac-ft-cta-badge"><span></span> Inscriptions {{ $academicYear }}-{{ $academicYear + 1 }} ouvertes</span>
+                    <span class="upac-ft-cta-badge"><span></span> {{ __('Inscriptions :year ouvertes', ['year' => $academicYear . '-' . ($academicYear + 1)]) }}</span>
                     <h2>{{ __('Prêt à rejoindre') }} <em>{{ __('l\'UPAC') }}</em> ?</h2>
                 </div>
                 <div class="upac-ft-cta-btns">
@@ -114,7 +114,7 @@
     <div class="upac-ft-bottom">
         <div class="container">
             <div class="upac-ft-bottom-inner">
-                <p>© {{ now()->year }} Université Panafricaine du Congo. Tous droits réservés.</p>
+                <p>{{ __('© :year Université Panafricaine du Congo. Tous droits réservés.', ['year' => now()->year]) }}</p>
                 <nav class="upac-ft-legal" aria-label="{{ __('Informations légales') }}">
                     <a href="{{ route('page', 'conditions-d-utilisation') }}">{{ __('Conditions d\'utilisation') }}</a>
                     <a href="{{ route('page', 'politique-de-confidentialite') }}">{{ __('Confidentialité') }}</a>

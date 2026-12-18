@@ -9,7 +9,7 @@
 <div>
     <x-upac-hero
         kicker="Actualités"
-        title="La vie de l'UPAC, <em>au jour le jour</em>"
+        title="{{ __('La vie de l\'UPAC, <em>au jour le jour</em>') }}"
         subtitle="Rentrées, conférences, cérémonies, recherche et réussites : suivez l'actualité de l'Université Panafricaine du Congo."
         :image="asset('storage/pages/seed/amphitheatre.jpg')"
         :crumbs="['Actualités']">
@@ -26,14 +26,14 @@
             <div class="upac-list-toolbar">
                 <label class="upac-list-search">
                     <i class="ri-search-line" aria-hidden="true"></i>
-                    <input type="search" wire:model.live.debounce.350ms="searchTerm" placeholder="Rechercher un article…" aria-label="Rechercher un article">
+                    <input type="search" wire:model.live.debounce.350ms="searchTerm" placeholder="{{ __('Rechercher un article…') }}" aria-label="{{ __('Rechercher un article') }}">
                     @if($searchTerm !== '')
-                        <button type="button" wire:click="$set('searchTerm', '')" aria-label="Effacer la recherche"><i class="ri-close-line"></i></button>
+                        <button type="button" wire:click="$set('searchTerm', '')" aria-label="{{ __('Effacer la recherche') }}"><i class="ri-close-line"></i></button>
                     @endif
                 </label>
                 @if($categories->isNotEmpty())
-                    <div class="upac-list-chips" role="tablist" aria-label="Rubriques">
-                        <button type="button" wire:click="setCategory" class="{{ empty($categoryIds) ? 'is-active' : '' }}">Toutes <span>{{ $total }}</span></button>
+                    <div class="upac-list-chips" role="tablist" aria-label="{{ __('Rubriques') }}">
+                        <button type="button" wire:click="setCategory" class="{{ empty($categoryIds) ? 'is-active' : '' }}">{{ __('Toutes') }} <span>{{ $total }}</span></button>
                         @foreach($categories as $category)
                             <button type="button" wire:click="setCategory({{ $category->id }})" class="{{ in_array($category->id, $categoryIds) ? 'is-active' : '' }}">{{ $category->name }} <span>{{ $category->posts_count }}</span></button>
                         @endforeach
@@ -44,7 +44,7 @@
             @if($filtered)
                 <div class="upac-list-result">
                     <span><strong>{{ $posts->total() }}</strong> article{{ $posts->total() > 1 ? 's' : '' }} trouvé{{ $posts->total() > 1 ? 's' : '' }}@if($searchTerm !== '') pour « {{ $searchTerm }} »@endif</span>
-                    <button type="button" wire:click="resetFilters">Tout afficher</button>
+                    <button type="button" wire:click="resetFilters">{{ __('Tout afficher') }}</button>
                 </div>
             @endif
 
@@ -55,7 +55,7 @@
                         <article class="upac-blog-lead upac-list-enter" wire:key="lead-{{ $featured->id }}">
                             <a href="{{ $postUrl($featured) }}" class="upac-blog-lead-media">
                                 <img src="{{ $cover($featured) }}" alt="{{ $featured->title }}">
-                                <span class="upac-blog-badge"><i class="ri-flashlight-line" aria-hidden="true"></i> À la une</span>
+                                <span class="upac-blog-badge"><i class="ri-flashlight-line" aria-hidden="true"></i> {{ __('À la une') }}</span>
                             </a>
                             <div class="upac-blog-lead-body">
                                 <div class="upac-blog-meta">
@@ -69,7 +69,7 @@
                                     @if($featured->author)
                                         <span class="upac-blog-author"><span>{{ mb_strtoupper(mb_substr($featured->author->name, 0, 1)) }}</span>{{ $featured->author->name }}</span>
                                     @endif
-                                    <a href="{{ $postUrl($featured) }}" class="upac-list-btn">Lire l'article <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                    <a href="{{ $postUrl($featured) }}" class="upac-list-btn">{{ __('Lire l\'article') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -90,7 +90,7 @@
                                     </div>
                                     <h3><a href="{{ $postUrl($post) }}">{{ $post->title }}</a></h3>
                                     <p>{{ $excerpt($post, 120) }}</p>
-                                    <a href="{{ $postUrl($post) }}" class="upac-blog-more">Lire la suite <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+                                    <a href="{{ $postUrl($post) }}" class="upac-blog-more">{{ __('Lire la suite') }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                         @endforeach
@@ -101,13 +101,13 @@
                     <div class="upac-list-empty">
                         <i class="ri-article-line" aria-hidden="true"></i>
                         @if($filtered)
-                            <h3>Aucun article ne correspond</h3>
-                            <p>Essayez un autre mot-clé ou une autre rubrique.</p>
-                            <button type="button" wire:click="resetFilters" class="upac-list-btn">Voir tous les articles</button>
+                            <h3>{{ __('Aucun article ne correspond') }}</h3>
+                            <p>{{ __('Essayez un autre mot-clé ou une autre rubrique.') }}</p>
+                            <button type="button" wire:click="resetFilters" class="upac-list-btn">{{ __('Voir tous les articles') }}</button>
                         @else
-                            <h3>Les premières actualités arrivent bientôt</h3>
-                            <p>En attendant, découvrez nos communiqués officiels et nos prochains événements.</p>
-                            <a href="{{ route('communiques') }}" class="upac-list-btn">Voir les communiqués <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                            <h3>{{ __('Les premières actualités arrivent bientôt') }}</h3>
+                            <p>{{ __('En attendant, découvrez nos communiqués officiels et nos prochains événements.') }}</p>
+                            <a href="{{ route('communiques') }}" class="upac-list-btn">{{ __('Voir les communiqués') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                         @endif
                     </div>
                 @endif

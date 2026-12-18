@@ -53,6 +53,28 @@ class EnglishContentSeeder extends Seeder
             $data['sections'] = $this->images($data['sections'] ?? []);
             Page::where('slug', $slug)->get()->each(fn ($p) => $this->fill($p, $data));
         }
+        // Pages de l'université : blocs français traduits par correspondance exacte (translations/pages/{slug}.json)
+        foreach (glob(__DIR__ . '/translations/pages/*.json') as $file) {
+            $map = json_decode(file_get_contents($file), true) ?: [];
+            Page::where('slug', basename($file, '.json'))->get()->each(function (Page $page) use ($map) {
+                if (filled(data_get($page->translations, 'en.sections')) || empty($page->sections)) {
+                    return;
+                }
+                $this->fill($page, ['sections' => $this->translate($page->sections, $map)]);
+            });
+        }
+
+        // Filières et parcours : présentation, points forts, étapes, compétences, débouchés… (translations/filieres.json)
+        $map = json_decode((string) @file_get_contents(__DIR__ . '/translations/filieres.json'), true) ?: [];
+        if ($map) {
+            foreach (Department::get() as $department) {
+                $this->fill($department, $this->mapFields($department, ['content', 'highlights', 'admission_steps', 'key_figures', 'partners'], $map));
+            }
+            foreach (\App\Models\Program::get() as $program) {
+                $this->fill($program, $this->mapFields($program, ['name', 'mention', 'diploma', 'summary', 'description', 'admission_requirements', 'skills', 'careers', 'key_courses', 'specialties', 'hours_label'], $map));
+            }
+        }
+
         foreach (EnglishContent::pageHeaders() as $slug => $fields) {
             Page::where('slug', $slug)->get()->each(fn ($p) => $this->fill($p, $fields));
         }
@@ -80,6 +102,38 @@ class EnglishContentSeeder extends Seeder
             $model->saveQuietly();
             $this->count++;
         }
+    }
+
+    /** Version anglaise des champs dont au moins un texte est connu de la table de correspondance. */
+    protected function mapFields(Model $model, array $fields, array $map): array
+    {
+        $out = [];
+        foreach ($fields as $field) {
+            $value = $model->getAttribute($field);
+            if (blank($value)) {
+                continue;
+            }
+            $translated = is_array($value) ? $this->translate($value, $map) : ($map[$value] ?? null);
+            if ($translated !== null && $translated !== $value) {
+                $out[$field] = $translated;
+            }
+        }
+
+        return $out;
+    }
+
+    /** Remplace chaque texte connu par sa traduction (les codes, images et identifiants restent intacts). */
+    protected function translate(array $data, array $map): array
+    {
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $data[$key] = $this->translate($value, $map);
+            } elseif (is_string($value) && isset($map[$value]) && filled($map[$value])) {
+                $data[$key] = $map[$value];
+            }
+        }
+
+        return $data;
     }
 
     /** Noms d'images (« facade-upac ») → chemin publié par StaticPagesSeeder. */

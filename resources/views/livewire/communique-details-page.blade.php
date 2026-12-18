@@ -25,9 +25,9 @@
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Communiqués' => route('communiques'), Str::limit($communique->title, 40)]">
         <div class="upac-art-meta">
-            @if($date)<span><i class="ri-calendar-line" aria-hidden="true"></i> Publié le {{ $date->translatedFormat('d F Y') }}</span>@endif
+            @if($date)<span><i class="ri-calendar-line" aria-hidden="true"></i> {{ __('Publié le :date', ['date' => $date->translatedFormat('d F Y')]) }}</span>@endif
             @if($communique->reference)<span><i class="ri-hashtag" aria-hidden="true"></i> {{ $communique->reference }}</span>@endif
-            @if($communique->hasDocument())<span><i class="ri-attachment-2" aria-hidden="true"></i> Document joint</span>@endif
+            @if($communique->hasDocument())<span><i class="ri-attachment-2" aria-hidden="true"></i> {{ __('Document joint') }}</span>@endif
             @if($communique->views_count)<span><i class="ri-eye-line" aria-hidden="true"></i> {{ number_format($communique->views_count, 0, ',', ' ') }} consultation{{ $communique->views_count > 1 ? 's' : '' }}</span>@endif
         </div>
     </x-upac-hero>
@@ -44,19 +44,19 @@
                                     <img src="{{ asset('storage/' . $enterprise->logo_without_bg) }}" alt="" width="64" height="64">
                                 @endif
                                 <div>
-                                    <strong>Université Panafricaine du Congo</strong>
+                                    <strong>{{ __('Université Panafricaine du Congo') }}</strong>
                                     <small>{{ $communique->categoryLabel() }}</small>
                                 </div>
                             </div>
                             <div class="upac-com-ref">
-                                @if($communique->reference)<span>Réf. <b>{{ $communique->reference }}</b></span>@endif
+                                @if($communique->reference)<span>{{ __('Réf.') }} <b>{{ $communique->reference }}</b></span>@endif
                                 @if($date)<span>Kinshasa, le {{ $date->translatedFormat('d F Y') }}</span>@endif
                             </div>
                         </header>
 
                         <div class="upac-com-head">
                             <h2 class="upac-com-title">{{ $communique->title }}</h2>
-                            <span class="upac-com-stamp" aria-hidden="true">Officiel</span>
+                            <span class="upac-com-stamp" aria-hidden="true">{{ __('Officiel') }}</span>
                         </div>
 
                         @if($communique->summary)
@@ -75,7 +75,7 @@
                         @endif
 
                         <div class="upac-art-foot">
-                            <a href="{{ route('communiques') }}" class="upac-art-tag"><i class="ri-arrow-left-line" aria-hidden="true"></i> Tous les communiqués</a>
+                            <a href="{{ route('communiques') }}" class="upac-art-tag"><i class="ri-arrow-left-line" aria-hidden="true"></i> {{ __('Tous les communiqués') }}</a>
                             <x-upac-share :url="$pageUrl" :title="$communique->title" />
                         </div>
                     </article>
@@ -86,7 +86,7 @@
                                 :url="$communique->documentUrl()"
                                 :download-url="route('communique-download', $communique->slug)"
                                 :type="$communique->isPdf() ? 'pdf' : 'image'"
-                                title="Document officiel" />
+                                title="{{ __('Document officiel') }}" />
                         </div>
                     @endif
                 </div>
@@ -95,20 +95,20 @@
                     @if($communique->hasDocument())
                         <div class="upac-art-box upac-com-dl">
                             <i class="{{ $communique->isPdf() ? 'ri-file-pdf-2-line' : 'ri-file-text-line' }}" aria-hidden="true"></i>
-                            <strong>Document officiel</strong>
+                            <strong>{{ __('Document officiel') }}</strong>
                             <small>{{ $communique->document_name ?: Str::upper($communique->documentExtension()) }}@if($communique->downloads_count) · {{ $communique->downloads_count }} téléchargement{{ $communique->downloads_count > 1 ? 's' : '' }}@endif</small>
-                            <a href="{{ route('communique-download', $communique->slug) }}" class="upac-com-dl-btn"><i class="ri-download-2-line" aria-hidden="true"></i> Télécharger</a>
-                            <a href="{{ $communique->documentUrl() }}" target="_blank" rel="noopener" class="upac-com-dl-link">Ouvrir dans un nouvel onglet <i class="ri-external-link-line" aria-hidden="true"></i></a>
+                            <a href="{{ route('communique-download', $communique->slug) }}" class="upac-com-dl-btn"><i class="ri-download-2-line" aria-hidden="true"></i> {{ __('Télécharger') }}</a>
+                            <a href="{{ $communique->documentUrl() }}" target="_blank" rel="noopener" class="upac-com-dl-link">{{ __('Ouvrir dans un nouvel onglet') }} <i class="ri-external-link-line" aria-hidden="true"></i></a>
                         </div>
                     @endif
 
                     <div class="upac-art-box">
-                        <h3><i class="ri-information-line" aria-hidden="true"></i> Informations</h3>
+                        <h3><i class="ri-information-line" aria-hidden="true"></i> {{ __('Informations') }}</h3>
                         <ul class="upac-art-facts">
-                            @if($date)<li><i class="ri-calendar-event-line" aria-hidden="true"></i><span><small>Date de publication</small><strong>{{ ucfirst($date->translatedFormat('l d F Y')) }}</strong></span></li>@endif
-                            @if($communique->reference)<li><i class="ri-hashtag" aria-hidden="true"></i><span><small>Référence</small><strong>{{ $communique->reference }}</strong></span></li>@endif
-                            <li><i class="ri-folder-3-line" aria-hidden="true"></i><span><small>Catégorie</small><strong>{{ $communique->categoryLabel() }}</strong></span></li>
-                            @if($communique->signatory)<li><i class="ri-quill-pen-line" aria-hidden="true"></i><span><small>Signataire</small><strong>{{ $communique->signatory }}</strong></span></li>@endif
+                            @if($date)<li><i class="ri-calendar-event-line" aria-hidden="true"></i><span><small>{{ __('Date de publication') }}</small><strong>{{ ucfirst($date->translatedFormat('l d F Y')) }}</strong></span></li>@endif
+                            @if($communique->reference)<li><i class="ri-hashtag" aria-hidden="true"></i><span><small>{{ __('Référence') }}</small><strong>{{ $communique->reference }}</strong></span></li>@endif
+                            <li><i class="ri-folder-3-line" aria-hidden="true"></i><span><small>{{ __('Catégorie') }}</small><strong>{{ $communique->categoryLabel() }}</strong></span></li>
+                            @if($communique->signatory)<li><i class="ri-quill-pen-line" aria-hidden="true"></i><span><small>{{ __('Signataire') }}</small><strong>{{ $communique->signatory }}</strong></span></li>@endif
                         </ul>
                     </div>
 
@@ -118,7 +118,7 @@
 
                     @if($recent->isNotEmpty())
                         <div class="upac-art-box">
-                            <h3><i class="ri-megaphone-line" aria-hidden="true"></i> Autres communiqués</h3>
+                            <h3><i class="ri-megaphone-line" aria-hidden="true"></i> {{ __('Autres communiqués') }}</h3>
                             <ul class="upac-com-list">
                                 @foreach($recent as $other)
                                     <li wire:key="com-{{ $other->id }}">
@@ -134,7 +134,7 @@
                                     </li>
                                 @endforeach
                             </ul>
-                            <a href="{{ route('communiques') }}" class="upac-com-dl-link">Voir tous les communiqués <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                            <a href="{{ route('communiques') }}" class="upac-com-dl-link">{{ __('Voir tous les communiqués') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
                         </div>
                     @endif
 
