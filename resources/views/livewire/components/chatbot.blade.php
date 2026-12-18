@@ -63,12 +63,13 @@
 
     @once
         <style>
-            .upac-chat { position: fixed; right: 24px; bottom: 24px; z-index: 9990; font-family: inherit; --chat-navy: var(--upac-navy, #001F38); --chat-yellow: var(--upac-yellow, #f5b81c); }
+            /* Au-dessus du bouton « haut de page » du thème (42 px, à 20 px du bas et du bord droit) */
+            .upac-chat { position: fixed; right: 20px; bottom: 78px; z-index: 9990; font-family: inherit; --chat-navy: var(--upac-navy, #001F38); --chat-yellow: var(--upac-yellow, #f5b81c); }
             .upac-chat-launcher { display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 22px 0 18px; border: 0; border-radius: 50px; background: var(--chat-navy); color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 14px 30px -10px rgba(0, 31, 56, .6); cursor: pointer; transition: transform .25s, box-shadow .25s; }
             .upac-chat-launcher i { font-size: 26px; color: var(--chat-yellow); }
             .upac-chat-launcher:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -10px rgba(0, 31, 56, .7); }
             .upac-chat.is-open .upac-chat-launcher { width: 58px; padding: 0; justify-content: center; }
-            .upac-chat-panel { position: absolute; right: 0; bottom: 74px; width: 380px; max-width: calc(100vw - 32px); height: min(600px, calc(100vh - 120px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 30px 70px -20px rgba(0, 31, 56, .45); animation: upacChatIn .25s ease-out; }
+            .upac-chat-panel { position: absolute; right: 0; bottom: 74px; width: 380px; max-width: calc(100vw - 32px); height: min(600px, calc(100vh - 175px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 30px 70px -20px rgba(0, 31, 56, .45); animation: upacChatIn .25s ease-out; }
             @keyframes upacChatIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
             .upac-chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; background: linear-gradient(135deg, var(--chat-navy), #0b4a86); color: #fff; }
             .upac-chat-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--chat-yellow); color: var(--chat-navy); font-size: 22px; }
@@ -100,7 +101,7 @@
             .upac-chat-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
             .upac-chat-note { margin: 0; padding: 0 14px 10px; background: #fff; font-size: 11.5px; color: #7a8699; text-align: center; }
             @media (max-width: 575px) {
-                .upac-chat { right: 14px; bottom: 14px; }
+                .upac-chat { right: 20px; bottom: 76px; }
                 .upac-chat-launcher-label { display: none; }
                 .upac-chat-launcher { width: 56px; height: 56px; padding: 0; justify-content: center; }
                 .upac-chat-panel { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; border-radius: 0; bottom: 0; }
