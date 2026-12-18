@@ -80,6 +80,8 @@
                         </div>
                     </article>
 
+                    <livewire:components.comments type="communique" :target-id="$communique->id" :key="'cmt-com-' . $communique->id" />
+
                     @if($communique->hasDocument() && $communique->isReadableOnline())
                         <div class="upac-com-viewer">
                             <x-document-viewer

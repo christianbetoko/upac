@@ -91,6 +91,8 @@
                         </div>
                     </article>
 
+                    <livewire:components.comments type="post" :target-id="$post->id" :key="'cmt-post-' . $post->id" />
+
                     @if($previous || $next)
                         <nav class="upac-art-nav" aria-label="{{ __('Autres actualités') }}">
                             @if($previous)

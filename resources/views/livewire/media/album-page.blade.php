@@ -69,6 +69,9 @@
                 </template>
             </div>
         </div>
+        <div class="container" style="padding-bottom: 70px;">
+            <div style="max-width: 860px;"><livewire:components.comments type="album" :target-id="$album->id" :key="'cmt-album-' . $album->id" /></div>
+        </div>
     </main>
 
     @if($others->isNotEmpty())

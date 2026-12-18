@@ -1,6 +1,6 @@
 <div x-data="{
         open: false, v: {},
-        play(video) { this.v = video; this.open = true; document.documentElement.style.overflow = 'hidden'; $wire.played(video.id); history.replaceState(null, '', '?video=' + encodeURIComponent(video.slug)); },
+        play(video) { this.v = video; this.open = true; document.documentElement.style.overflow = 'hidden'; $wire.played(video.id); Livewire.dispatch('comments-target', { type: 'video', id: video.id }); history.replaceState(null, '', '?video=' + encodeURIComponent(video.slug)); },
         close() { this.open = false; this.v = {}; document.documentElement.style.overflow = ''; history.replaceState(null, '', location.pathname); }
      }"
      @keydown.escape.window="open && close()"
@@ -125,6 +125,13 @@
                     <p x-text="v.meta"></p>
                 </div>
                 <a :href="v.link" target="_blank" rel="noopener" class="upac-list-btn is-yellow"><i class="ri-external-link-line"></i> <span x-text="'Voir sur ' + (v.provider || '')"></span></a>
+            </div>
+            <style>
+                .upac-vm-box { max-height: calc(100vh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+                .upac-vm-comments .upac-cmt { margin-top: 16px; }
+            </style>
+            <div class="upac-vm-comments">
+                <livewire:components.comments type="video" key="cmt-video" />
             </div>
         </div>
     </div>

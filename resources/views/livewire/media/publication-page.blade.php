@@ -130,6 +130,9 @@
                 </section>
             @endif
         </div>
+        <div class="container" style="padding-bottom: 70px;">
+            <div style="max-width: 860px;"><livewire:components.comments type="publication" :target-id="$pub->id" :key="'cmt-publication-' . $pub->id" /></div>
+        </div>
     </main>
 
     <style>

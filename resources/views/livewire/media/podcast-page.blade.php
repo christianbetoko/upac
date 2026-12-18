@@ -108,6 +108,9 @@
                 </aside>
             </div>
         </div>
+        <div class="container" style="padding-bottom: 70px;">
+            <div style="max-width: 860px;"><livewire:components.comments type="podcast" :target-id="$ep->id" :key="'cmt-podcast-' . $ep->id" /></div>
+        </div>
     </main>
 
     <style>

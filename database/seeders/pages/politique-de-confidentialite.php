@@ -31,6 +31,7 @@ return [
                 ['icon' => 'ri-shield-check-line', 'title' => 'Données techniques', 'text' => 'Adresse IP et journaux techniques du serveur : pour assurer la sécurité du site, prévenir les abus et diagnostiquer les erreurs.'],
                 ['icon' => 'ri-chat-smile-3-line', 'title' => 'Assistant Will', 'text' => 'Vos questions et les réponses de l\'assistant, la page de départ et une empreinte anonymisée de votre connexion (jamais l\'adresse IP en clair) : pour répondre à vos questions et améliorer la FAQ. Ne saisissez pas de données personnelles dans la discussion.'],
                 ['icon' => 'ri-bar-chart-2-line', 'title' => 'Mesure d\'audience', 'text' => 'Pages consultées, date et heure, site d\'origine, type d\'appareil et navigateur, avec une empreinte anonymisée renouvelée chaque jour : pour compter les visites sans cookie et sans vous identifier. Les administrateurs connectés et les robots ne sont pas comptés.'],
+                ['icon' => 'ri-chat-3-line', 'title' => 'Commentaires', 'text' => 'Nom, adresse électronique (jamais publiée) et commentaire : pour modérer et publier votre réaction sur une actualité, un communiqué, une publication, un événement ou un média. Rien n\'est publié sans validation par l\'Université.'],
             ],
         ]],
         ['type' => 'text', 'data' => [
@@ -59,6 +60,7 @@ return [
                 . "<li><strong>Données de paiement</strong> : selon les durées prévues par la réglementation comptable.</li>"
                 . "<li><strong>Lettre d'information</strong> : jusqu'à votre désinscription ; les inscriptions jamais confirmées sont supprimées.</li>"
                 . '<li><strong>Conversations avec l\'assistant Will</strong> : 90 jours, puis suppression automatique.</li><li><strong>Mesure d\'audience</strong> : 90 jours pour le détail des pages vues ; au-delà, seuls des totaux anonymes par jour sont conservés.</li>'
+                . '<li><strong>Commentaires</strong> : tant que le contenu commenté est en ligne ; les commentaires refusés sont supprimés au plus tard après 1 an. Vous pouvez demander la suppression de votre commentaire à tout moment.</li>'
                 . "<li><strong>Journaux techniques</strong> : quelques semaines.</li></ul>",
             'background' => 'white',
         ]],

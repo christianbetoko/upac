@@ -430,6 +430,11 @@
             </div>
         </section>
         <!-- event details area end -->
+        <section class="upac-evd-comments" style="padding: 0 0 80px;">
+            <div class="container"><div class="row"><div class="col-xl-8 col-lg-8">
+                <livewire:components.comments type="event" :target-id="$event->id" :key="'cmt-event-' . $event->id" />
+            </div></div></div>
+        </section>
         @if($otherEvents->isNotEmpty())
         <section class="upac-art-more">
             <div class="container">
