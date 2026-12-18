@@ -18,7 +18,7 @@
         <div class="upac-topbar">
             <div class="upac-topbar-inner">
                 <div class="upac-topbar-left">
-                    <span class="upac-topbar-welcome"><i class="ri-graduation-cap-line" aria-hidden="true"></i> {{ __('Bienvenue à l\'Université Panafricaine du Congo') }}</span>
+                    {{-- <span class="upac-topbar-welcome"><i class="ri-graduation-cap-line" aria-hidden="true"></i> {{ __('Bienvenue à l\'Université Panafricaine du Congo') }}</span> --}}
                     @if($enterprise?->phones())
                         <a class="upac-topbar-info" href="{{ $enterprise->telLink() }}"><i class="ri-phone-line" aria-hidden="true"></i> {{ $enterprise->phones()[0] }}</a>
                     @endif
