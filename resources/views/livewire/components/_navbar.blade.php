@@ -21,11 +21,11 @@
                 <span>{{ __('Admission') }}</span>
                 <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
             </a>
-            <div class="header-hamburger sidebar-toggle">
-                <button class="header-bar-icon upac-hamburger" type="button" aria-label="{{ __('Ouvrir le menu') }}" aria-controls="upac-offcanvas" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="header-hamburger" x-data="{ open: false }" @upac-menu-state.window="open = $event.detail">
+                <button class="upac-burger" type="button" :class="{ 'is-open': open }" @click="window.dispatchEvent(new CustomEvent('upac-menu-toggle'))"
+                        aria-controls="upac-drawer" :aria-expanded="open.toString()" aria-expanded="false" aria-label="{{ __('Ouvrir le menu') }}">
+                    <span class="upac-burger-text" aria-hidden="true"><span>{{ __('Menu') }}</span><span>{{ __('Fermer') }}</span></span>
+                    <span class="upac-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
                 </button>
             </div>
         </div>
