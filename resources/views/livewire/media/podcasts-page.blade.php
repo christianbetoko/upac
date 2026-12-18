@@ -2,9 +2,9 @@
     @include('partials.upac-media')
 
     <x-upac-hero
-        kicker="Médiathèque"
-        title="{{ __('Podcasts <em>& interviews</em>') }}"
-        subtitle="Des voix qui inspirent : enseignants, chercheurs, alumni et partenaires partagent leurs parcours, leurs idées et leur vision de l'Afrique de demain."
+        :kicker="__('Médiathèque')"
+        :title="__('Podcasts <em>& interviews</em>')"
+        :subtitle="__('Des voix qui inspirent : enseignants, chercheurs, alumni et partenaires partagent leurs parcours, leurs idées et leur vision de l\'Afrique de demain.')"
         :image="asset('storage/pages/seed/salle-de-cours.jpg')"
         :crumbs="['Médias', 'Podcasts & interviews']">
         @if($total)

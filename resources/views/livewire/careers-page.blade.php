@@ -4,9 +4,9 @@
 @endsection
 
 <x-upac-hero
-    kicker="Carrières"
-    title="{{ __('Stages, emplois et <em>recrutements</em>') }}"
-    subtitle="Les opportunités proposées par nos partenaires aux étudiants et diplômés de l'UPAC, et les postes ouverts au sein de l'université."
+    :kicker="__('Carrières')"
+    :title="__('Stages, emplois et <em>recrutements</em>')"
+    :subtitle="__('Les opportunités proposées par nos partenaires aux étudiants et diplômés de l\'UPAC, et les postes ouverts au sein de l\'université.')"
     :image="asset('storage/pages/seed/15ans-stage-dgrad.jpg')"
     :crumbs="['Carrières']" />
 

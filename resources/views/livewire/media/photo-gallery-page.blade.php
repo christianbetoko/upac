@@ -2,9 +2,9 @@
     @include('partials.upac-media')
 
     <x-upac-hero
-        kicker="Médiathèque"
-        title="{{ __('Galerie <em>photos</em>') }}"
-        subtitle="Cérémonies, conférences, vie du campus : revivez en images les grands moments de l'Université Panafricaine du Congo."
+        :kicker="__('Médiathèque')"
+        :title="__('Galerie <em>photos</em>')"
+        :subtitle="__('Cérémonies, conférences, vie du campus : revivez en images les grands moments de l\'Université Panafricaine du Congo.')"
         :image="asset('storage/pages/seed/amphitheatre.jpg')"
         :crumbs="['Médias', 'Galerie photos']">
         @if($totalAlbums)

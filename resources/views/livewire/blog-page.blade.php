@@ -8,9 +8,9 @@
 
 <div>
     <x-upac-hero
-        kicker="Actualités"
-        title="{{ __('La vie de l\'UPAC, <em>au jour le jour</em>') }}"
-        subtitle="Rentrées, conférences, cérémonies, recherche et réussites : suivez l'actualité de l'Université Panafricaine du Congo."
+        :kicker="__('Actualités')"
+        :title="__('La vie de l\'UPAC, <em>au jour le jour</em>')"
+        :subtitle="__('Rentrées, conférences, cérémonies, recherche et réussites : suivez l\'actualité de l\'Université Panafricaine du Congo.')"
         :image="asset('storage/pages/seed/amphitheatre.jpg')"
         :crumbs="['Actualités']">
         <div class="upac-hero-stats">

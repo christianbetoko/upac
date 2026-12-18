@@ -10,9 +10,9 @@
         {{-- ============ EN-TÊTE ============ --}}
         <x-upac-hero
             class="upac-hero--center upac-hero--overlap"
-            kicker="Contact"
-            title="{{ __('Parlons de <em>votre projet</em>') }}"
-            subtitle="Une question sur nos formations, l'admission ou la vie à l'UPAC ? Notre équipe vous répond."
+            :kicker="__('Contact')"
+            :title="__('Parlons de <em>votre projet</em>')"
+            :subtitle="__('Une question sur nos formations, l\'admission ou la vie à l\'UPAC ? Notre équipe vous répond.')"
             :image="asset('storage/pages/seed/facade-upac.jpg')"
             :crumbs="['Contact']" />
 

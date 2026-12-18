@@ -4,9 +4,9 @@
     @include('partials.upac-doc-viewer-assets')
 
     <x-upac-hero
-        kicker="Recherche & savoirs"
-        title="{{ __('Publications <em>& revues</em>') }}"
-        subtitle="Articles scientifiques, ouvrages, actes de colloques et travaux des enseignants-chercheurs et étudiants de l'UPAC, en libre consultation."
+        :kicker="__('Recherche & savoirs')"
+        :title="__('Publications <em>& revues</em>')"
+        :subtitle="__('Articles scientifiques, ouvrages, actes de colloques et travaux des enseignants-chercheurs et étudiants de l\'UPAC, en libre consultation.')"
         :image="asset('storage/pages/seed/bibliotheque.jpg')"
         :crumbs="['Médias', 'Publications & revues']">
         @if($total)

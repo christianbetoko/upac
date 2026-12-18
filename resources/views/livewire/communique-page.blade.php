@@ -11,9 +11,9 @@
 
 <div>
     <x-upac-hero
-        kicker="Communication officielle"
-        title="{{ __('Communiqués <em>officiels</em>') }}"
-        subtitle="Calendriers académiques, inscriptions, examens et décisions administratives : consultez et téléchargez les communiqués de l'université."
+        :kicker="__('Communication officielle')"
+        :title="__('Communiqués <em>officiels</em>')"
+        :subtitle="__('Calendriers académiques, inscriptions, examens et décisions administratives : consultez et téléchargez les communiqués de l\'université.')"
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Communiqués']">
         <div class="upac-hero-stats">

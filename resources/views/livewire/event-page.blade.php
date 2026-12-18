@@ -3,9 +3,9 @@
     <main class="upac-ev-main">
 
         <x-upac-hero
-            kicker="Agenda U.PA.C"
-            title="{{ __('Conférences, cérémonies <em>& rencontres</em>') }}"
-            subtitle="Journées portes ouvertes, collations, colloques scientifiques : retrouvez tous les rendez-vous de l'Université Panafricaine du Congo et réservez votre place."
+            :kicker="__('Agenda U.PA.C')"
+            :title="__('Conférences, cérémonies <em>& rencontres</em>')"
+            :subtitle="__('Journées portes ouvertes, collations, colloques scientifiques : retrouvez tous les rendez-vous de l\'Université Panafricaine du Congo et réservez votre place.')"
             :image="asset('storage/pages/seed/amphitheatre.jpg')"
             :crumbs="['Événements']">
             <div class="upac-hero-stats">

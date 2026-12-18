@@ -26,9 +26,9 @@
             @foreach($crumbs as $label => $url)
                 <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
                 @if(is_string($label))
-                    <a href="{{ $url }}">{{ $label }}</a>
+                    <a href="{{ $url }}">{{ __($label) }}</a>
                 @else
-                    <span aria-current="page">{{ $url }}</span>
+                    <span aria-current="page">{{ __($url) }}</span>
                 @endif
             @endforeach
         </nav>

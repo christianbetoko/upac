@@ -46,9 +46,9 @@
      }">
 
     <x-upac-hero
-        kicker="Centre d'aide"
-        title="{{ __('Des réponses à <em>vos questions</em>') }}"
-        subtitle="Inscriptions, frais, filières, examens, vie sur le campus : trouvez rapidement l'information dont vous avez besoin."
+        :kicker="__('Centre d\'aide')"
+        :title="__('Des réponses à <em>vos questions</em>')"
+        :subtitle="__('Inscriptions, frais, filières, examens, vie sur le campus : trouvez rapidement l\'information dont vous avez besoin.')"
         :image="asset('storage/pages/seed/bibliotheque.jpg')"
         :crumbs="['Foire aux questions']"
         wave="var(--upac-cream)">

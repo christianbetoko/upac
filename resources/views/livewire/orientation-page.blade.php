@@ -6,9 +6,9 @@
 @endsection
 
 <x-upac-hero
-    kicker="Orientation"
-    title="{{ __('Quelle filière est <em>faite pour moi</em> ?') }}"
-    subtitle="Répondez à 8 questions rapides et découvrez les filières de l'UPAC qui correspondent le mieux à vos goûts et à votre projet."
+    :kicker="__('Orientation')"
+    :title="__('Quelle filière est <em>faite pour moi</em> ?')"
+    :subtitle="__('Répondez à 8 questions rapides et découvrez les filières de l\'UPAC qui correspondent le mieux à vos goûts et à votre projet.')"
     :image="asset('storage/pages/seed/amphitheatre.jpg')"
     :crumbs="['Quiz d\'orientation']" />
 

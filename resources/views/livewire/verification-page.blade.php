@@ -5,9 +5,9 @@
 @endsection
 
 <x-upac-hero
-    kicker="Authenticité des documents"
-    title="{{ __('Vérifier un <em>diplôme</em>') }}"
-    subtitle="Employeurs, institutions, universités : vérifiez en quelques secondes qu'un diplôme ou une attestation a bien été délivré par l'UPAC."
+    :kicker="__('Authenticité des documents')"
+    :title="__('Vérifier un <em>diplôme</em>')"
+    :subtitle="__('Employeurs, institutions, universités : vérifiez en quelques secondes qu\'un diplôme ou une attestation a bien été délivré par l\'UPAC.')"
     :image="asset('storage/pages/seed/15ans-collation-2024-2025.jpg')"
     :crumbs="['Vérification des diplômes']" />
 

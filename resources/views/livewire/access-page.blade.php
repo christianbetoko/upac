@@ -8,9 +8,9 @@
 @endsection
 
 <x-upac-hero
-    kicker="Campus"
-    title="{{ __('Plan d\'accès et <em>visite du campus</em>') }}"
-    subtitle="Venir à l'UPAC, à Mont-Ngafula, et découvrir nos espaces avant même de passer la porte."
+    :kicker="__('Campus')"
+    :title="__('Plan d\'accès et <em>visite du campus</em>')"
+    :subtitle="__('Venir à l\'UPAC, à Mont-Ngafula, et découvrir nos espaces avant même de passer la porte.')"
     :image="asset('storage/pages/seed/facade-upac.jpg')"
     :crumbs="['Plan d\'accès']" />
 

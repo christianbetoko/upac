@@ -4,9 +4,9 @@
 
 <div>
     <x-upac-hero
-        kicker="Navigation"
-        title="{{ __('Plan <em>du site</em>') }}"
-        subtitle="Toutes les pages de l'Université Panafricaine du Congo, en un coup d'œil."
+        :kicker="__('Navigation')"
+        :title="__('Plan <em>du site</em>')"
+        :subtitle="__('Toutes les pages de l\'Université Panafricaine du Congo, en un coup d\'œil.')"
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Plan du site']" />
 

@@ -2,9 +2,9 @@
     @include('partials.upac-media')
 
     <x-upac-hero
-        kicker="Médiathèque"
-        title="{{ __('Ressources <em>de marque</em>') }}"
-        subtitle="Logos, couleurs et modèles officiels de l'UPAC : tout ce qu'il faut pour communiquer aux couleurs de l'université, en toute cohérence."
+        :kicker="__('Médiathèque')"
+        :title="__('Ressources <em>de marque</em>')"
+        :subtitle="__('Logos, couleurs et modèles officiels de l\'UPAC : tout ce qu\'il faut pour communiquer aux couleurs de l\'université, en toute cohérence.')"
         :image="asset('storage/pages/seed/facade-upac.jpg')"
         :crumbs="['Médias', 'Ressources de marque']" />
 

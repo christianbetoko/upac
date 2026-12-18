@@ -8,9 +8,9 @@
     @include('partials.upac-media')
 
     <x-upac-hero
-        kicker="Médiathèque"
-        title="{{ __('Galerie <em>vidéos</em>') }}"
-        subtitle="Conférences, cérémonies, témoignages et films institutionnels : l'UPAC en mouvement."
+        :kicker="__('Médiathèque')"
+        :title="__('Galerie <em>vidéos</em>')"
+        :subtitle="__('Conférences, cérémonies, témoignages et films institutionnels : l\'UPAC en mouvement.')"
         :image="asset('storage/pages/seed/salle-informatique.jpg')"
         :crumbs="['Médias', 'Galerie vidéos']">
         @if($total)

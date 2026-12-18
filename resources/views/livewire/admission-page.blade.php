@@ -3,9 +3,9 @@
 
         @php($academicYear = now()->month >= 7 ? now()->year : now()->year - 1)
         <x-upac-hero
-            :kicker="'Admissions ' . $academicYear . '-' . ($academicYear + 1)"
-            title="{{ __('Votre avenir commence <em>ici</em>') }}"
-            subtitle="Constituez votre dossier en ligne en une quinzaine de minutes, réglez les frais d'inscription en toute sécurité et suivez votre candidature par email."
+            :kicker="__('Admissions') . ' ' . $academicYear . '-' . ($academicYear + 1)"
+            :title="__('Votre avenir commence <em>ici</em>')"
+            :subtitle="__('Constituez votre dossier en ligne en une quinzaine de minutes, réglez les frais d\'inscription en toute sécurité et suivez votre candidature par email.')"
             :image="asset('storage/pages/seed/amphitheatre.jpg')"
             :crumbs="['Admission']"
             wave="var(--upac-mist)">
