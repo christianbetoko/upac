@@ -6,7 +6,7 @@
     @if($open)
         <section class="upac-chat-panel" role="dialog" aria-label="Discussion avec {{ $name }}, assistant de l'UPAC">
             <header class="upac-chat-head">
-                <span class="upac-chat-avatar" aria-hidden="true"><i class="ri-graduation-cap-fill"></i></span>
+                <span class="upac-chat-avatar" aria-hidden="true">@include('partials.will-robot', ['size' => 30])</span>
                 <div class="upac-chat-title">
                     <strong>{{ $name }}</strong>
                     <span><i class="upac-chat-dot"></i> {{ __('Assistant virtuel de l\'UPAC') }}</span>
@@ -63,7 +63,11 @@
     @endif
 
     <button type="button" class="upac-chat-launcher" wire:click="toggle" aria-label="{{ $open ? 'Fermer la discussion' : 'Discuter avec ' . $name . ', l\'assistant de l\'UPAC' }}" aria-expanded="{{ $open ? 'true' : 'false' }}">
-        <i class="{{ $open ? 'ri-close-line' : 'ri-chat-smile-3-fill' }}" aria-hidden="true"></i>
+        @if($open)
+            <i class="ri-close-line" aria-hidden="true"></i>
+        @else
+            <span class="upac-chat-launcher-bot">@include('partials.will-robot', ['size' => 34])<span class="upac-chat-launcher-online" aria-hidden="true"></span></span>
+        @endif
         @unless($open)<span class="upac-chat-launcher-label">{{ __('Une question ?') }}</span>@endunless
     </button>
 
@@ -78,7 +82,12 @@
             .upac-chat-panel { position: absolute; right: 0; bottom: 74px; width: 380px; max-width: calc(100vw - 32px); height: min(600px, calc(100vh - 175px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 30px 70px -20px rgba(0, 31, 56, .45); animation: upacChatIn .25s ease-out; }
             @keyframes upacChatIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
             .upac-chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; background: linear-gradient(135deg, var(--chat-navy), #0b4a86); color: #fff; }
-            .upac-chat-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--chat-yellow); color: var(--chat-navy); font-size: 22px; }
+            .upac-chat-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+            .upac-chat-launcher-bot { position: relative; display: inline-flex; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+            .upac-chat-launcher:hover .upac-chat-launcher-bot { transform: rotate(-12deg) scale(1.08); }
+            .upac-chat-launcher-online { position: absolute; right: -1px; bottom: 2px; width: 11px; height: 11px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px var(--chat-navy); }
+            .upac-chat-launcher-online::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #3ddc84; animation: upacChatOnline 2s ease-out infinite; }
+            @keyframes upacChatOnline { from { transform: scale(1); opacity: .7; } to { transform: scale(2.4); opacity: 0; } }
             .upac-chat-title { flex: 1; min-width: 0; line-height: 1.25; }
             .upac-chat-title strong { display: block; font-size: 16px; color: #fff; }
             .upac-chat-title span { font-size: 12.5px; color: rgba(255, 255, 255, .8); }
@@ -116,7 +125,7 @@
                 .upac-chat-panel { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; border-radius: 0; bottom: 0; }
                 .upac-chat.is-open .upac-chat-launcher { display: none; }
             }
-            @media (prefers-reduced-motion: reduce) { .upac-chat-panel, .upac-chat-msg.is-typing span { animation: none; } }
+            @media (prefers-reduced-motion: reduce) { .upac-chat-panel, .upac-chat-msg.is-typing span, .upac-chat-launcher-online::after { animation: none; } }
         </style>
     @endonce
 </div>
