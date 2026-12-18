@@ -22,6 +22,13 @@ return [
     'ent_url' => env('ENT_URL', 'https://ent.upac.ac.cd'),
 
     /*
+    | Domaine officiel du site (ex. https://upac.ac.cd). S'il est défini, les liens générés l'utilisent
+    | et les visites par une autre adresse (adresse temporaire de l'hébergeur) y sont redirigées.
+    | Laisser vide en local.
+    */
+    'canonical_url' => env('APP_CANONICAL_URL'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------

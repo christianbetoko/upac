@@ -41,7 +41,7 @@ class Knowledge
             $e->address && $out[] = "Adresse : {$e->address}";
             $e->phones() && $out[] = 'Téléphone : ' . implode(' / ', $e->phones());
             $e->email && $out[] = "Email : {$e->email}";
-            $out[] = 'Page Contact : ' . route('contact');
+            $out[] = 'Page Contact : ' . route('contact', [], false);
             foreach (['about' => 'Présentation', 'mission' => 'Mission', 'vision' => 'Vision'] as $field => $label) {
                 if ($e->{$field}) {
                     $out[] = "{$label} : " . $clean($e->{$field}, 800);
@@ -51,9 +51,9 @@ class Knowledge
 
         // Admission
         $out[] = "\n## Admission et inscription";
-        $out[] = 'Dossier de candidature en ligne : ' . route('admission') . ' (formulaire, pièces justificatives, paiement des frais par Mobile Money ou carte via FlexPay).';
+        $out[] = 'Dossier de candidature en ligne : ' . route('admission', [], false) . ' (formulaire, pièces justificatives, paiement des frais par Mobile Money ou carte via FlexPay).';
         $out[] = 'Frais de dossier d\'inscription : ' . Admission::fee() . ' ' . Admission::feeCurrency() . '.';
-        $out[] = 'Questions fréquentes : ' . route('faq');
+        $out[] = 'Questions fréquentes : ' . route('faq', [], false);
 
         // Filières et parcours
         $departments = Department::where('status', true)->with(['faculty:id,name', 'programs' => fn ($q) => $q->where('status', true)->orderBy('sort')])->orderBy('sort')->orderBy('name')->get();
@@ -61,7 +61,7 @@ class Knowledge
             $out[] = "\n## Filières (" . $departments->count() . ')';
             foreach ($departments as $d) {
                 $out[] = "\n### {$d->name}" . ($d->faculty ? " (faculté : {$d->faculty->name})" : '');
-                $out[] = 'Page : ' . route('filiere', $d->slug);
+                $out[] = 'Page : ' . route('filiere', $d->slug, false);
                 $d->tagline && $out[] = $clean($d->tagline, 200);
                 $d->description && $out[] = $clean($d->description, 500);
                 $d->contact_email && $out[] = "Contact filière : {$d->contact_email}" . ($d->contact_phone ? ", {$d->contact_phone}" : '');
@@ -98,7 +98,7 @@ class Knowledge
                         $texts[] = $value;
                     }
                 });
-                $out[] = "\n### {$page->title} — " . route('page', $page->slug);
+                $out[] = "\n### {$page->title} — " . route('page', $page->slug, false);
                 $out[] = $clean(($page->subtitle ? $page->subtitle . ' ' : '') . implode(' ', $texts), 1500);
             }
         }
@@ -106,11 +106,11 @@ class Knowledge
         // Événements à venir
         $events = Event::where('status', 'published')->whereDate('event_date', '>=', today())->orderBy('event_date')->limit(8)->get(['title', 'slug', 'event_date', 'event_start_time', 'location']);
         $out[] = "\n## Événements à venir";
-        $out[] = $events->isEmpty() ? 'Aucun événement programmé pour le moment. Agenda : ' . route('events') : '';
+        $out[] = $events->isEmpty() ? 'Aucun événement programmé pour le moment. Agenda : ' . route('events', [], false) : '';
         foreach ($events as $ev) {
             $out[] = '- ' . $ev->title . ' — ' . \Illuminate\Support\Carbon::parse($ev->event_date)->translatedFormat('j F Y')
                 . ($ev->event_start_time ? ' à ' . substr((string) $ev->event_start_time, 0, 5) : '')
-                . ($ev->location ? ", {$ev->location}" : '') . ' — ' . route('event-details', $ev->slug);
+                . ($ev->location ? ", {$ev->location}" : '') . ' — ' . route('event-details', $ev->slug, false);
         }
 
         // Communiqués récents
@@ -118,11 +118,11 @@ class Knowledge
         if ($communiques->isNotEmpty()) {
             $out[] = "\n## Communiqués récents";
             foreach ($communiques as $c) {
-                $out[] = '- ' . ($c->published_at ?? $c->created_at)?->translatedFormat('j F Y') . " : {$c->title}" . ($c->summary ? ' — ' . $clean($c->summary, 200) : '') . ' — ' . route('communique-details', $c->slug);
+                $out[] = '- ' . ($c->published_at ?? $c->created_at)?->translatedFormat('j F Y') . " : {$c->title}" . ($c->summary ? ' — ' . $clean($c->summary, 200) : '') . ' — ' . route('communique-details', $c->slug, false);
             }
         }
 
-        $out[] = "\nAutres liens : actualités " . route('blog') . ', galerie photos ' . route('media.photos') . ', plan du site ' . route('sitemap') . '.';
+        $out[] = "\nAutres liens : actualités " . route('blog', [], false) . ', galerie photos ' . route('media.photos', [], false) . ', plan du site ' . route('sitemap', [], false) . '.';
 
         return trim(implode("\n", array_filter($out, fn ($l) => $l !== '')));
     }

@@ -45,8 +45,8 @@ class FreeAnswers
         $e = Enterprise::current();
         $phone = $e?->phones()[0] ?? null;
 
-        return "Je n'ai pas trouvé de réponse précise à votre question. Vous pouvez consulter la [foire aux questions](" . route('faq') . '), '
-            . 'ou contacter directement l\'université via la [page Contact](' . route('contact') . ')'
+        return "Je n'ai pas trouvé de réponse précise à votre question. Vous pouvez consulter la [foire aux questions](" . route('faq', [], false) . '), '
+            . 'ou contacter directement l\'université via la [page Contact](' . route('contact', [], false) . ')'
             . ($phone ? " ou au {$phone}" : '') . '.';
     }
 
@@ -66,7 +66,7 @@ class FreeAnswers
     protected static function htmlToText(string $html): string
     {
         $html = preg_replace_callback('#<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>#is', function ($m) {
-            $url = str_starts_with($m[1], '/') ? url($m[1]) : $m[1];
+            $url = $m[1];
 
             return '[' . strip_tags($m[2]) . '](' . $url . ')';
         }, $html);
@@ -109,25 +109,25 @@ class FreeAnswers
 
             $e = Enterprise::current();
 
-            $add('inscription inscrire candidature candidater admission dossier postuler', 'Les candidatures se font en ligne : remplissez le [formulaire d\'admission](' . route('admission') . '), joignez vos pièces justificatives, puis réglez les frais de dossier (' . Admission::fee() . ' ' . Admission::feeCurrency() . ') par Mobile Money ou par carte.', 2);
-            $add('frais prix cout coute coutent tarif payer paiement montant dossier', 'Les frais de dossier d\'inscription s\'élèvent à ' . Admission::fee() . ' ' . Admission::feeCurrency() . ', payables en ligne (Mobile Money ou carte) depuis le [formulaire d\'admission](' . route('admission') . '). Pour les frais académiques, contactez la [scolarité](' . route('contact') . ').', 2);
+            $add('inscription inscrire candidature candidater admission dossier postuler', 'Les candidatures se font en ligne : remplissez le [formulaire d\'admission](' . route('admission', [], false) . '), joignez vos pièces justificatives, puis réglez les frais de dossier (' . Admission::fee() . ' ' . Admission::feeCurrency() . ') par Mobile Money ou par carte.', 2);
+            $add('frais prix cout coute coutent tarif payer paiement montant dossier', 'Les frais de dossier d\'inscription s\'élèvent à ' . Admission::fee() . ' ' . Admission::feeCurrency() . ', payables en ligne (Mobile Money ou carte) depuis le [formulaire d\'admission](' . route('admission', [], false) . '). Pour les frais académiques, contactez la [scolarité](' . route('contact', [], false) . ').', 2);
             if ($e) {
-                $add('adresse situe trouve localisation ou lieu campus venir acces plan', "L'université se trouve à l'adresse suivante : {$e->address}. Plus d'informations sur la [page Contact](" . route('contact') . ').', 2);
-                $add('contact telephone numero appeler email mail joindre ecrire', 'Vous pouvez joindre l\'université' . ($e->phones() ? ' au ' . implode(' / ', $e->phones()) : '') . ($e->email ? " ou par email à {$e->email}" : '') . ', ou via la [page Contact](' . route('contact') . ').', 2);
+                $add('adresse situe trouve localisation ou lieu campus venir acces plan', "L'université se trouve à l'adresse suivante : {$e->address}. Plus d'informations sur la [page Contact](" . route('contact', [], false) . ').', 2);
+                $add('contact telephone numero appeler email mail joindre ecrire', 'Vous pouvez joindre l\'université' . ($e->phones() ? ' au ' . implode(' / ', $e->phones()) : '') . ($e->email ? " ou par email à {$e->email}" : '') . ', ou via la [page Contact](' . route('contact', [], false) . ').', 2);
             }
             $departments = Department::where('status', true)->orderBy('sort')->get(['name', 'slug', 'tagline']);
             if ($departments->isNotEmpty()) {
-                $list = $departments->map(fn ($d) => "[{$d->name}](" . route('filiere', $d->slug) . ')')->implode(', ');
+                $list = $departments->map(fn ($d) => "[{$d->name}](" . route('filiere', $d->slug, false) . ')')->implode(', ');
                 $add('filiere formation etude cursus programme faculte option domaine licence master', "L'UPAC propose les filières suivantes : {$list}.", 2);
                 foreach ($departments as $d) {
-                    $add($d->name, "**{$d->name}** — " . ($d->tagline ?: 'Découvrez le programme, les parcours et les débouchés') . ' : [voir la filière](' . route('filiere', $d->slug) . ').', 2);
+                    $add($d->name, "**{$d->name}** — " . ($d->tagline ?: 'Découvrez le programme, les parcours et les débouchés') . ' : [voir la filière](' . route('filiere', $d->slug, false) . ').', 2);
                 }
             }
             foreach (Page::active()->get(['title', 'slug', 'subtitle']) as $p) {
-                $add($p->title, "{$p->title} : " . ($p->subtitle ? Str::limit($p->subtitle, 180) . ' ' : '') . '[lire la page](' . route('page', $p->slug) . ').', 1);
+                $add($p->title, "{$p->title} : " . ($p->subtitle ? Str::limit($p->subtitle, 180) . ' ' : '') . '[lire la page](' . route('page', $p->slug, false) . ').', 1);
             }
-            $add('evenement agenda conference activite ceremonie', 'Retrouvez les prochains événements de l\'université dans l\'[agenda](' . route('events') . ').', 2);
-            $add('communique annonce officiel information actualite news', 'Les annonces officielles sont publiées dans les [communiqués](' . route('communiques') . ') et les [actualités](' . route('blog') . ').', 1);
+            $add('evenement agenda conference activite ceremonie', 'Retrouvez les prochains événements de l\'université dans l\'[agenda](' . route('events', [], false) . ').', 2);
+            $add('communique annonce officiel information actualite news', 'Les annonces officielles sont publiées dans les [communiqués](' . route('communiques', [], false) . ') et les [actualités](' . route('blog', [], false) . ').', 1);
 
             return $entries;
         });

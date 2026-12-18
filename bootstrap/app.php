@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Langue du site public (/en/… = anglais), avant le routage
         $middleware->prepend(\App\Http\Middleware\SetLocale::class);
+        // Adresse temporaire de l'hébergeur → domaine officiel (avant tout le reste)
+        $middleware->prepend(\App\Http\Middleware\CanonicalHost::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
         // Mesure d'audience maison (pages publiques seulement, robots et backoffice exclus).

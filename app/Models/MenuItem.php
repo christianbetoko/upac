@@ -164,16 +164,17 @@ class MenuItem extends Model
                 $departments ??= Department::where('status', true)->orderBy('sort')->orderBy('name')->get(['name', 'slug', 'translations']);
 
                 return $departments->map(fn ($d) => [
-                    'label' => $d->tr('name'), 'url' => route('filiere', $d->slug), 'icon' => null, 'new_tab' => false,
+                    'label' => $d->tr('name'), 'url' => route('filiere', $d->slug, false), 'icon' => null, 'new_tab' => false,
                     'match' => ['routes' => ['filiere'], 'slug' => $d->slug], 'children' => [],
                 ])->all();
             }
 
             $url = match ($item->type) {
-                'page' => isset($published[$item->page_slug]) ? route('page', $item->page_slug) : null,
+                // Chemins relatifs : le cache ne doit jamais retenir le domaine de la requête qui l'a construit
+                'page' => isset($published[$item->page_slug]) ? route('page', $item->page_slug, false) : null,
                 'route' => $item->route === 'ent'
                     ? (config('app.ent_url') ?: null)
-                    : ($item->route && Route::has($item->route) ? route($item->route) : null),
+                    : ($item->route && Route::has($item->route) ? route($item->route, [], false) : null),
                 'url' => $item->url ?: null,
                 default => null,
             };
