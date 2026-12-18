@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Comptes bancaires officiels de l'UPAC (relevés Rawbank 2026 et Equity BCDC).
- * Relançable sans doublon : chaque compte est retrouvé par son numéro.
+ * Relançable sans doublon : chaque compte est retrouvé par son numéro. Met aussi à jour la FAQ sur les comptes.
  * php artisan db:seed --class=CompteBancaireSeeder --force
  */
 class CompteBancaireSeeder extends Seeder
@@ -44,5 +44,8 @@ class CompteBancaireSeeder extends Seeder
         foreach ($accounts as $account) {
             CompteBancaire::updateOrCreate(['number' => $account['number']], $account);
         }
+
+        // Questions de la FAQ sur les comptes bancaires, à jour avec les comptes ci-dessus
+        $this->call(FaqComptesBancairesSeeder::class);
     }
 }
