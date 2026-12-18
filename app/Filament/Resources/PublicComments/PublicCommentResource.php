@@ -34,6 +34,9 @@ class PublicCommentResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Commentaires des visiteurs';
 
+    /** Adresse sans « public » : la configuration de l'hébergeur bloque les URL contenant « /public ». */
+    protected static ?string $slug = 'commentaires';
+
     public static function getNavigationBadge(): ?string
     {
         $pending = PublicComment::where('status', 'pending')->count();
