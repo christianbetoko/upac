@@ -49,6 +49,7 @@
     .upac-pl-motto span:nth-child(1) { animation-delay: 1s; }
     .upac-pl-motto span:nth-child(3) { animation-delay: 1.18s; }
     .upac-pl-motto span:nth-child(5) { animation-delay: 1.36s; }
+    .upac-pl-duc { margin: 16px 0 0; width: 100%; text-align: center; font-family: var(--rs-ff-title, "Bitter", serif); font-size: 13px; font-weight: 700; letter-spacing: .42em; text-indent: .42em; text-transform: uppercase; color: var(--upac-yellow, #FDC72F); opacity: 0; animation: upac-pl-fade .8s ease 1.55s forwards; }
     .upac-pl-motto i { width: 5px; height: 5px; border-radius: 50%; background: var(--upac-yellow, #FDC72F); opacity: 0; animation: upac-pl-fade .5s ease 1.1s forwards; }
     @keyframes upac-pl-fade { to { opacity: 1; } }
 
@@ -66,12 +67,13 @@
     .upac-pl.is-leaving .upac-pl-layer { transform: translateY(-100%); transition: transform .85s cubic-bezier(.76, 0, .24, 1) .12s; }
 
     /* Pages suivantes de la session : version express (sans l'intro lettre par lettre) */
-    html.upac-pl-seen .upac-pl-name span, html.upac-pl-seen .upac-pl-tag, html.upac-pl-seen .upac-pl-motto span, html.upac-pl-seen .upac-pl-motto i { animation-duration: .35s; animation-delay: 0s; }
+    html.upac-pl-seen .upac-pl-name span, html.upac-pl-seen .upac-pl-tag, html.upac-pl-seen .upac-pl-motto span, html.upac-pl-seen .upac-pl-motto i, html.upac-pl-seen .upac-pl-duc { animation-duration: .35s; animation-delay: 0s; }
     html.upac-pl-seen .upac-pl-emblem { animation-duration: .45s; }
 
     @media (max-width: 575px) {
         .upac-pl-emblem { width: 136px; height: 136px; }
         .upac-pl-motto { font-size: 13.5px; gap: 9px; }
+        .upac-pl-duc { font-size: 11.5px; letter-spacing: .32em; text-indent: .32em; }
         .upac-pl-foot > span:first-child { display: none; }
         .upac-pl-count { margin-left: auto; }
         .upac-pl-tag { font-size: 10px; letter-spacing: .2em; white-space: nowrap; }
@@ -109,10 +111,11 @@
             <div class="upac-pl-motto" aria-hidden="true">
                 <span>Élitisme</span><i></i><span>Innovation</span><i></i><span>Épanouissement</span>
             </div>
+            <p class="upac-pl-duc" aria-hidden="true">Duc in altum</p>
         </div>
 
         <div class="upac-pl-foot" aria-hidden="true">
-            <span>Duc in altum</span>
+            <span></span>
             <span class="upac-pl-count"><span data-pl-count>0</span><sup>%</sup></span>
         </div>
         <div class="upac-pl-bar" data-pl-bar aria-hidden="true"></div>
