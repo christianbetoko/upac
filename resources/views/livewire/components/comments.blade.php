@@ -102,7 +102,9 @@
             .upac-cmt-form input[type=text], .upac-cmt-form input[type=email], .upac-cmt-form textarea { width: 100%; padding: 11px 14px; border: 1px solid #d5dce7; border-radius: 12px; font-size: 15px; font-family: inherit; outline: none; background: #fff; }
             .upac-cmt-form input:focus, .upac-cmt-form textarea:focus { border-color: var(--upac-navy, #001F38); }
             .upac-cmt-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #4d5767; }
-            .upac-cmt-consent input { margin-top: 4px; }
+            /* Le thème masque les cases à cocher natives (main.css) : on rend celle-ci visible */
+            .upac-cmt-consent input[type=checkbox] { display: inline-block !important; flex: none; width: 18px; height: 18px; margin: 3px 0 0; appearance: auto; -webkit-appearance: checkbox; accent-color: var(--upac-navy, #001F38); cursor: pointer; }
+            .upac-cmt-consent { cursor: pointer; }
             .upac-cmt-consent a { color: #0b4a86; text-decoration: underline; }
             .upac-cmt-error { display: block; margin-top: 4px; color: #b42318; font-weight: 600; }
             .upac-cmt-submit { justify-self: start; padding: 12px 24px; border: 0; border-radius: 50px; background: var(--upac-yellow, #f5b81c); color: var(--upac-navy, #001F38); font-weight: 700; cursor: pointer; }
