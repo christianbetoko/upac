@@ -137,8 +137,20 @@ class AdmissionPage extends Component
         $this->selected_level = null;
     }  
 
+    /** Filière proposée par le quiz d'orientation (lien « Candidater dans cette filière »). */
+    public ?string $suggestedProgram = null;
+
     public function mount(): void
     {
+        $slug = request()->query('filiere');
+        if (is_string($slug) && $slug !== '' && blank($this->selected_program)) {
+            $department = Department::where('status', true)->where('slug', $slug)->first();
+            if ($department) {
+                $this->selected_program = (string) $department->id;
+                $this->suggestedProgram = $department->tr('name');
+            }
+        }
+
         // Retour depuis la page de paiement par carte, ou lien « Payer en ligne » reçu par email
         $code = request()->query('dossier');
         if (! is_string($code) || $code === '') {

@@ -331,6 +331,17 @@
         {{ __('Programme d\'Études Choisi') }}
     </h5>
     
+    @if($suggestedProgram)
+        <div class="upac-admission-suggest" role="note">
+            <i class="ri-compass-3-line" aria-hidden="true"></i>
+            <span>{!! __('Filière proposée par votre quiz d\'orientation : <strong>:filiere</strong>. Vous pouvez la changer à tout moment.', ['filiere' => e($suggestedProgram)]) !!}</span>
+        </div>
+        <style>
+            .upac-admission-suggest { display: flex; gap: 12px; align-items: center; margin: -6px 0 18px; padding: 12px 16px; border-radius: 14px; background: #fff6dd; color: #4a3d10; font-size: 15px; }
+            .upac-admission-suggest i { font-size: 22px; color: #b9860a; }
+        </style>
+    @endif
+
     <div class="row">
     <div class="col-md-6 mb-4">
         <label for="selected_program" class="form-label fw-semibold text-dark mb-2" style="font-size: 15px;">
@@ -343,7 +354,7 @@
                
                     <option value="">{{ __('Sélectionnez une filière') }}</option>
                 @foreach ($this->departments as $department)
-                    <option value="{{ $department->id }}" wire:key="dept-{{ $department->id }}">
+                    <option value="{{ $department->id }}" wire:key="dept-{{ $department->id }}" @selected((string) $department->id === (string) $selected_program)>
                         {{ $department->name }}
                     </option>
                 @endforeach
