@@ -14,7 +14,7 @@ use App\Models\Post;
 use App\Models\Program;
 use App\Models\Slide;
 use App\Models\Stat;
-use Carbon\Carbon;
+use App\Support\HomeContent;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -23,9 +23,10 @@ class HomePage extends Component
 {
     public function render()
     {
-        Carbon::setLocale('fr');
+        $academicYear = now()->month >= 7 ? now()->year : now()->year - 1;
+        $home = new HomeContent($academicYear . '-' . ($academicYear + 1));
 
-        $slides = Slide::where('status', true)->get();
+        $slides = Slide::where('status', true)->ordered()->get();
         $enterprise = Enterprise::current();
 
         // Filières, regroupées par faculté pour le filtre
@@ -35,6 +36,7 @@ class HomePage extends Component
             ->orderBy('sort')->orderBy('name')
             ->get();
         $faculties = $departments->pluck('faculty')->filter()->unique('id')->values();
+        $home->share(['filieres' => $departments->count(), 'facultes' => $faculties->count()]);
         $degrees = Program::where('status', true)->get(['department_id', 'degree'])->groupBy('department_id')
             ->map(fn ($programs) => $programs->pluck('degree')->unique()->map(fn ($d) => ucfirst($d))->values());
 
@@ -51,14 +53,11 @@ class HomePage extends Component
             ]);
         }
 
-        // La gouvernance prend la parole
-        $leaders = collect([
-            ['slug' => 'william-makiala', 'page' => 'mot-du-president', 'quote' => 'Système LMD, excellence assurée : l\'UPAC trace la voie.'],
-            ['slug' => 'willy-bongo-pasi', 'page' => 'mot-du-recteur', 'quote' => 'L\'éducation est l\'arme la plus puissante pour changer le monde.'],
-        ])->map(function ($leader) {
-            $member = Member::active()->where('slug', $leader['slug'])->first();
+        // La gouvernance prend la parole (membres et citations choisis dans le backoffice)
+        $leaders = collect($home->items('leaders.items'))->map(function ($leader) {
+            $member = filled($leader['member'] ?? null) ? Member::active()->where('slug', $leader['member'])->first() : null;
 
-            return $member ? $leader + ['member' => $member] : null;
+            return $member ? ['member' => $member] + $leader : null;
         })->filter()->values();
 
         $alumni = Alumnus::active()->orderByDesc('is_featured')->ordered()->take(10)->get();
@@ -80,11 +79,9 @@ class HomePage extends Component
             ])->map(fn ($p) => ['src' => asset('storage/pages/seed/' . $p[0] . '.jpg'), 'title' => $p[1]]);
         }
 
-        $academicYear = now()->month >= 7 ? now()->year : now()->year - 1;
-
         return view('livewire.home-page', compact(
             'slides', 'enterprise', 'departments', 'faculties', 'degrees', 'stats', 'leaders',
-            'alumni', 'posts', 'communiques', 'events', 'campus', 'academicYear'
+            'alumni', 'posts', 'communiques', 'events', 'campus', 'academicYear', 'home'
         ));
     }
 }
