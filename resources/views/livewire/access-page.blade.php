@@ -28,12 +28,12 @@
                     <li><i class="ri-time-line"></i><div><strong>{{ __('Accueil') }}</strong><span>{{ __('Service des admissions et secrétariat : du lundi au samedi.') }}</span></div></li>
                 </ul>
                 <div class="upac-acc-actions">
-                    <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" class="upac-acc-btn"><i class="ri-direction-line"></i> {{ __('Calculer mon itinéraire') }}</a>
+                    <a href="{{ $enterprise?->directionsUrl() ?? 'https://www.google.com/maps/dir/?api=1&destination=' . $mapsQuery }}" target="_blank" rel="noopener" class="upac-acc-btn"><i class="ri-direction-line"></i> {{ __('Calculer mon itinéraire') }}</a>
                     <a href="{{ route('contact') }}" class="upac-acc-btn is-ghost"><i class="ri-mail-line"></i> {{ __('Nous écrire') }}</a>
                 </div>
             </div>
             <div class="upac-acc-map">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" title="{{ __('Carte : Université Panafricaine du Congo, Mont-Ngafula') }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                @include('partials.campus-map', ['enterprise' => $enterprise])
             </div>
         </div>
 
@@ -81,7 +81,7 @@
     .upac-acc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 50px; background: var(--upac-yellow, #f5b81c); color: var(--upac-navy, #001F38); font-weight: 700; text-decoration: none; }
     .upac-acc-btn.is-ghost { background: #fff; border: 2px solid #e1e6ee; }
     .upac-acc-map { min-height: 380px; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 40px -26px rgba(0, 31, 56, .5); }
-    .upac-acc-map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+    .upac-acc-map .upac-map { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
     .upac-acc-visit { margin-top: 60px; }
     .upac-acc-kicker { color: #b9860a; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; }
     .upac-acc-visit-head { max-width: 720px; margin-bottom: 24px; }

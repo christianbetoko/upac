@@ -44,7 +44,7 @@
                         <span class="upac-ct-card-icon"><i class="ri-map-pin-2-line" aria-hidden="true"></i></span>
                         <h2>{{ __('Rendez-nous visite') }}</h2>
                         <p>{{ $enterprise?->address ?: 'Mont-Ngafula, Kinshasa — RDC' }}</p>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" class="upac-ct-card-more">{{ __('Itinéraire') }} <i class="ri-direction-line" aria-hidden="true"></i></a>
+                        <a href="{{ $enterprise?->directionsUrl() ?? 'https://www.google.com/maps/dir/?api=1&destination=' . $mapsQuery }}" target="_blank" rel="noopener" class="upac-ct-card-more">{{ __('Itinéraire') }} <i class="ri-direction-line" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -155,14 +155,14 @@
         <section class="upac-ct-map-wrap" wire:ignore>
             <div class="container">
                 <div class="upac-ct-map upac-reveal">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d281.57565507420844!2d15.257819979058826!3d-4.435399576779028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b000d9caacf%3A0xa5b9f38c8cd24f0a!2sUniversit%C3%A9%20Panafricaine%20du%20Congo!5e1!3m2!1sfr!2scd!4v1784116885809!5m2!1sfr!2scd" title="{{ __('Plan d\'accès à l\'Université Panafricaine du Congo') }}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    @include('partials.campus-map', ['enterprise' => $enterprise])
                     <div class="upac-ct-map-card">
                         <img src="{{ $enterprise?->logo_without_bg ? asset('storage/' . $enterprise->logo_without_bg) : asset('storage/pages/seed/logo-upac.png') }}" alt="" width="56" height="56">
                         <div>
                             <strong>{{ __('Campus de Mont-Ngafula') }}</strong>
                             <span>{{ __('Réf. : Paroisse Saint Ignace / Cité verte') }}</span>
                         </div>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ $mapsQuery }}" target="_blank" rel="noopener" aria-label="{{ __('Itinéraire vers l\'UPAC') }}"><i class="ri-direction-fill"></i></a>
+                        <a href="{{ $enterprise?->directionsUrl() ?? 'https://www.google.com/maps/dir/?api=1&destination=' . $mapsQuery }}" target="_blank" rel="noopener" aria-label="{{ __('Itinéraire vers l\'UPAC') }}"><i class="ri-direction-fill"></i></a>
                     </div>
                 </div>
             </div>
@@ -252,8 +252,8 @@
         /* Carte */
         .upac-ct-map-wrap { padding-bottom: 110px; }
         .upac-ct-map { position: relative; height: 460px; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(0,31,56,.7); }
-        .upac-ct-map iframe { width: 100%; height: 100%; border: 0; filter: saturate(.9); }
-        .upac-ct-map-card { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 22px; background: rgba(255,255,255,.95); box-shadow: 0 24px 50px -24px rgba(0,31,56,.6); backdrop-filter: blur(8px); }
+        .upac-ct-map .upac-map { width: 100%; height: 100%; border: 0; filter: saturate(.9); }
+        .upac-ct-map-card { z-index: 1001; position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border-radius: 22px; background: rgba(255,255,255,.95); box-shadow: 0 24px 50px -24px rgba(0,31,56,.6); backdrop-filter: blur(8px); }
         .upac-ct-map-card img { width: 56px; height: 56px; object-fit: contain; }
         .upac-ct-map-card strong { display: block; font-size: 16px; color: var(--ink); }
         .upac-ct-map-card span { display: block; font-size: 13.5px; color: var(--muted); }

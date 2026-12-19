@@ -30,6 +30,30 @@ protected $casts = [
     'show_credit' => 'boolean',
 ];
 
+    /** Position du campus si aucune n'est saisie dans le backoffice (entrée de l'UPAC, Mont-Ngafula). */
+    public const DEFAULT_COORDINATES = [-4.4353996, 15.2578200];
+
+    /** [latitude, longitude] du campus : celles du backoffice si elles sont valides, sinon la position par défaut. */
+    public function coordinates(): array
+    {
+        $lat = is_numeric($this->latitude) ? (float) $this->latitude : null;
+        $lng = is_numeric($this->longitude) ? (float) $this->longitude : null;
+
+        if ($lat !== null && $lng !== null && abs($lat) <= 90 && abs($lng) <= 180 && ($lat != 0 || $lng != 0)) {
+            return [$lat, $lng];
+        }
+
+        return self::DEFAULT_COORDINATES;
+    }
+
+    /** Lien « Itinéraire » (ouvre Google Maps ou l'application GPS du téléphone, hors du site : aucun cookie déposé ici). */
+    public function directionsUrl(): string
+    {
+        [$lat, $lng] = $this->coordinates();
+
+        return 'https://www.google.com/maps/dir/?api=1&destination=' . $lat . ',' . $lng;
+    }
+
     /** Coordonnées de l'université (fiche « Entreprise » du backoffice), partagées par tout le site. */
     public static function current(): ?self
     {
