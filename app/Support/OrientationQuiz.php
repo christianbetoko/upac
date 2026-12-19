@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\Models\Department;
+use Illuminate\Support\Str;
+
 /**
  * Quiz « Quelle filière est faite pour moi ? » : chaque réponse donne des points aux filières
  * (clés = slugs des filières). Le calcul se fait dans le navigateur pour un résultat immédiat,
@@ -85,6 +88,57 @@ class OrientationQuiz
                 ['Non', []],
             ]],
         ];
+    }
+
+    /**
+     * Mots-clés pour retrouver chaque filière du quiz même si son nom ou son adresse a changé
+     * (ex. « Architecture et Urbanisme » → architecture-et-urbanisme).
+     */
+    public const KEYWORDS = [
+        'genie-informatique-ia' => ['informatique', 'intelligence-artificielle'],
+        'architecture' => ['architecture', 'urbanisme'],
+        'droit' => ['droit'],
+        'relations-internationales' => ['relations-internationales', 'diplomatie'],
+        'economie' => ['economie', 'gestion'],
+        'medecine-humaine' => ['medecine'],
+        'sciences-de-sante-biologie-clinique' => ['biologie', 'sciences-de-sante', 'sante'],
+        'communication' => ['communication', 'journalisme'],
+    ];
+
+    /**
+     * Filières actives associées aux clés du quiz : adresse identique d'abord, sinon mots-clés
+     * dans l'adresse ou le nom. Une filière n'est associée qu'à une seule clé.
+     *
+     * @return array<string, Department>
+     */
+    public static function departments(): array
+    {
+        $active = Department::where('status', true)->get();
+        $map = [];
+        $used = [];
+
+        foreach (array_keys(self::KEYWORDS) as $key) {
+            if ($d = $active->firstWhere('slug', $key)) {
+                $map[$key] = $d;
+                $used[] = $d->id;
+            }
+        }
+        foreach (self::KEYWORDS as $key => $words) {
+            if (isset($map[$key])) {
+                continue;
+            }
+            foreach ($words as $word) {
+                $d = $active->first(fn ($d) => ! in_array($d->id, $used, true)
+                    && (str_contains($d->slug, $word) || str_contains(Str::slug($d->name), $word)));
+                if ($d) {
+                    $map[$key] = $d;
+                    $used[] = $d->id;
+                    break;
+                }
+            }
+        }
+
+        return $map;
     }
 
     /** Profil associé à chaque filière, affiché avec le résultat. */

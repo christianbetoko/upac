@@ -49,14 +49,14 @@ class OrientationPage extends Component
     /** Filières actives, avec leurs liens (page de la filière, candidature présélectionnée). */
     public static function departments(): array
     {
-        return Department::where('status', true)->get(['name', 'slug', 'tagline', 'image', 'translations'])
-            ->mapWithKeys(fn ($d) => [$d->slug => [
-                'name' => $d->tr('name'),
-                'tagline' => $d->tr('tagline'),
-                'url' => route('filiere', $d->slug),
-                'apply' => route('admission', ['filiere' => $d->slug]),
-                'image' => $d->image ? asset('storage/' . $d->image) : null,
-            ]])->all();
+        // Clé du quiz => filière réelle (son adresse peut différer, ex. architecture-et-urbanisme)
+        return collect(OrientationQuiz::departments())->map(fn (Department $d) => [
+            'name' => $d->tr('name'),
+            'tagline' => $d->tr('tagline'),
+            'url' => route('filiere', $d->slug),
+            'apply' => route('admission', ['filiere' => $d->slug]),
+            'image' => $d->image ? asset('storage/' . $d->image) : null,
+        ])->all();
     }
 
     /** Enregistre un quiz terminé (anonyme). Renvoie son numéro, utilisé pour l'envoi par e-mail. */

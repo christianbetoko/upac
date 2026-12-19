@@ -2,7 +2,6 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Department;
 use App\Models\OrientationResult;
 use App\Models\User;
 use Filament\Widgets\ChartWidget;
@@ -58,7 +57,7 @@ class OrientationQuizChart extends ChartWidget
             ->orderByDesc('n')
             ->pluck('n', 'top1');
 
-        $names = Department::whereIn('slug', $counts->keys())->pluck('name', 'slug');
+        $names = collect(\App\Support\OrientationQuiz::departments())->map->name;
 
         return [
             'datasets' => [[
