@@ -9,6 +9,12 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 /** Indicateurs Finance : encaissements du jour et du mois, paiements en attente ou à vérifier. */
 class PaymentStats extends StatsOverviewWidget
 {
+    /** Paiements : rôles qui consultent les paiements (Finance, Admissions) et super-administrateurs. */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->canRead(\App\Models\Payment::class);
+    }
+
     protected static ?int $sort = 11;
 
     // Chargé avec la page et sans rafraîchissement automatique : l'hébergeur limite MySQL à 500 connexions/heure.

@@ -108,7 +108,7 @@ class Comments extends Component
         ]);
 
         try {
-            $admins = User::where('is_admin', true)->get();
+            $admins = User::forRole('communication');
             if ($admins->isNotEmpty()) {
                 Notification::send($admins, new CommentSubmittedNotification($comment));
             }

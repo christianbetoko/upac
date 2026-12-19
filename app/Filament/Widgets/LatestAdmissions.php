@@ -11,6 +11,12 @@ use Filament\Widgets\TableWidget;
 /** Les derniers dossiers d'admission reçus. */
 class LatestAdmissions extends TableWidget
 {
+    /** Admissions : rôles qui consultent les dossiers (Admissions, Finance) et super-administrateurs. */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->canRead(\App\Models\Admission::class);
+    }
+
     protected static ?int $sort = 14;
 
     protected static bool $isLazy = false;

@@ -232,7 +232,7 @@ class ProgramRequestPage extends Component
         $request = $this->store('submitted');
 
         try {
-            $admins = User::where('is_admin', true)->get();
+            $admins = User::forRole('academique');
             if ($admins->isNotEmpty()) {
                 Notification::send($admins, new ProgramRequestSubmittedNotification($request));
             }

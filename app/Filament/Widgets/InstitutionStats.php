@@ -24,6 +24,12 @@ use Throwable;
 /** Activité de l'université : admissions, événements, newsletter et contenus publiés. */
 class InstitutionStats extends StatsOverviewWidget
 {
+    /** Vue d'ensemble de l'université : super-administrateurs seulement. */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->isAdmin();
+    }
+
     protected static ?int $sort = 10;
 
     protected static bool $isLazy = false;

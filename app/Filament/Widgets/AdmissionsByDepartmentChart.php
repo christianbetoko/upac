@@ -9,6 +9,12 @@ use Filament\Widgets\ChartWidget;
 /** Dossiers d'admission par filière, empilés par statut. */
 class AdmissionsByDepartmentChart extends ChartWidget
 {
+    /** Admissions : rôles qui consultent les dossiers (Admissions, Finance) et super-administrateurs. */
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->canRead(\App\Models\Admission::class);
+    }
+
     protected static ?int $sort = 13;
 
     protected static bool $isLazy = false;

@@ -93,7 +93,9 @@ class TrackVisit
             return false;
         }
 
-        // Les administrateurs qui consultent le site ne gonflent pas les chiffres.
-        return ! $request->user()?->is_admin;
+        // Les comptes du backoffice (super-administrateurs et rôles) qui consultent le site ne gonflent pas les chiffres.
+        $user = $request->user();
+
+        return ! ($user && ($user->is_admin || ! empty($user->roles)));
     }
 }

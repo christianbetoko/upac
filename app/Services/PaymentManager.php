@@ -317,7 +317,7 @@ class PaymentManager
     protected function notifyFinance(Payment $payment): void
     {
         try {
-            $admins = User::where('is_admin', true)->get();
+            $admins = User::forRole('finance');
             if ($admins->isNotEmpty()) {
                 Notification::send($admins, new PaymentReceivedNotification($payment));
             }

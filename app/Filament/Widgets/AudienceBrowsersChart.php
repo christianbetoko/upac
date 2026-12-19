@@ -8,6 +8,14 @@ use Filament\Widgets\ChartWidget;
 /** Navigateurs utilisés par les visiteurs (30 jours). */
 class AudienceBrowsersChart extends ChartWidget
 {
+    /** Audience du site : super-administrateurs, Communication et Médias. */
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        return $user && ($user->isAdmin() || $user->hasRole('communication') || $user->hasRole('medias'));
+    }
+
     protected static ?int $sort = 7;
 
     protected static bool $isLazy = false;

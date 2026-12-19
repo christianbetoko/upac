@@ -181,7 +181,7 @@ class PaymentResource extends Resource
             ->label('Revérifier')
             ->icon('heroicon-o-arrow-path')
             ->color('warning')
-            ->visible(fn (Payment $record) => $record->provider === 'flexpay' && $record->order_number && in_array($record->status, ['initiated', 'pending', 'expired', 'failed'], true))
+            ->visible(fn (Payment $record) => auth()->user()?->canManage(Payment::class) && $record->provider === 'flexpay' && $record->order_number && in_array($record->status, ['initiated', 'pending', 'expired', 'failed'], true))
             ->action(function (Payment $record) {
                 // Une transaction déjà close peut être rouverte : FlexPay a le dernier mot.
                 if (in_array($record->status, ['expired', 'failed'], true)) {
@@ -212,7 +212,7 @@ class PaymentResource extends Resource
             ->label('Valider')
             ->icon('heroicon-o-check-badge')
             ->color('success')
-            ->visible(fn (Payment $record) => $record->status === 'review')
+            ->visible(fn (Payment $record) => auth()->user()?->canManage(Payment::class) && $record->status === 'review')
             ->requiresConfirmation()
             ->modalHeading('Valider ce paiement ?')
             ->modalDescription(fn (Payment $record) => $record->failure_reason . ' Après vérification, le paiement sera confirmé et le reçu envoyé au payeur.')
